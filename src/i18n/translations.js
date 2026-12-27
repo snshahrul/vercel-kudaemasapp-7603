@@ -48,7 +48,7 @@ export const translations = {
       eyebrow: "Services",
       title: "What We Offer",
       subtitle:
-        "Comprehensive services across civil, electrical, mechanical, supply and cleaning works.",
+        "Comprehensive services across electrical, mechanical, civil and cleaning works.",
       items: [
         { title: "Electrical Wiring", desc: "Electrical wiring works for industrial, commercial and residential use, in compliance with safety standards." },
         { title: "Civil Works", desc: "Civil works including renovation, minor construction and structural maintenance." },
@@ -249,7 +249,7 @@ export const translations = {
       eyebrow: "Perkhidmatan",
       title: "Apa Yang Kami Tawarkan",
       subtitle:
-        "Perkhidmatan menyeluruh dalam bidang sivil, elektrik, mekanikal, pembekalan dan pembersihan.",
+        "Perkhidmatan menyeluruh dalam bidang elektrik, mekanikal, sivil dan pembersihan.",
       items: [
         { title: "Pendawaian Elektrik", desc: "Kerja-kerja pendawaian elektrik untuk industri, komersial dan kediaman dengan pematuhan standard keselamatan." },
         { title: "Kerja Sivil", desc: "Kerja-kerja sivil termasuk ubah suai, pembinaan kecil dan penyelenggaraan struktur." },
