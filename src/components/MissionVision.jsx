@@ -9,6 +9,16 @@ export default function MissionVision() {
   return (
     <section id="mission" className="relative overflow-hidden bg-brand-cream section-pad">
       <div className="pointer-events-none absolute inset-0 bg-grid-light [mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_70%)]" />
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      >
+        <img
+          src="/gallery/mission-vision.jpeg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-15"
+        />
+      </div>
 
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
