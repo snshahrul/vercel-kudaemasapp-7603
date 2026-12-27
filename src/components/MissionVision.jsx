@@ -64,6 +64,26 @@ export default function MissionVision() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal delay={220}>
+          <div className="mt-16 relative overflow-hidden rounded-4xl border border-brand-red/20 bg-brand-black p-8 md:p-12 shadow-lift">
+            <div className="pointer-events-none absolute inset-0 bg-grid-dark" />
+            <div className="absolute -top-4 -left-4 h-12 w-12 rounded-full bg-brand-red/20 blur-3xl" />
+            <div className="relative z-10">
+              <p className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-red">
+                <span className="h-px w-6 bg-brand-red" />
+                {m.objectiveTitle}
+              </p>
+              <ol className="space-y-3 text-gray-300 leading-relaxed md:text-lg list-decimal list-inside">
+                {m.objective.map((item, i) => (
+                  <li key={i} className="text-gray-200">
+                    {item}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -65,6 +65,12 @@ export const translations = {
       missionDesc: "To execute all works successfully according to the time, cost and quality standards set by our clients.",
       visionTitle: "Vision",
       visionDesc: "To become one of Malaysia's leading companies contributing to the nation's economic income in the construction and electrical sectors.",
+      objectiveTitle: "Company Objective:",
+      objective: [
+        "Ensure that the wiring system, electrical installation and maintenance comply with safety standards. (Example: Energy Commission, TNB)",
+        "Provide quality service to customers and complete work according to specifications, on time, neatly and meeting customer requirements. (Houses, factories, commercial buildings)",
+        "Comply with laws and industry standards, including electrical safety regulations, electrical standards, as well as valid licence and certificate requirements",
+      ],
     },
     credentials: {
       eyebrow: "Registration & Credentials",
@@ -260,6 +266,12 @@ export const translations = {
       missionDesc: "Menjalankan segala kerja dengan jayanya mengikut ketetapan masa, kos dan kualiti yang ditetapkan oleh klien.",
       visionTitle: "Visi",
       visionDesc: "Menjadi salah sebuah syarikat utama di Malaysia yang menyumbang kepada pendapatan ekonomi negara dalam bidang pembinaan dan elektrikal.",
+      objectiveTitle: "Objektif Syarikat:",
+      objective: [
+        "Memastikan sistem wayar, pemasangan elektrik dan penyelenggaraan mematuhi standard keselamatan. (Contoh: Suruhanjaya Tenaga, TNB)",
+        "Memberi perkhidmatan berkualiti kepada pelanggan dan menyelesaikan kerja mengikut spesifikasi, tepat waktu, rapi dan memenuhi keperluan pelanggan. (Rumah, kilang, bangunan komersial)",
+        "Mematuhi undang-undang dan standard industri, termasuk peraturan keselamatan elektrik, standard elektrik, serta keuntudukan lesen dan sijah sah",
+      ],
     },
     credentials: {
       eyebrow: "Pendaftaran & Kredensial",
