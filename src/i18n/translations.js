@@ -50,7 +50,7 @@ export const translations = {
       subtitle:
         "Comprehensive services across electrical, mechanical, civil and cleaning works.",
       items: [
-        { title: "Electrical Wiring", desc: "Electrical wiring works for industrial, commercial and residential use, in compliance with safety standards." },
+        { title: "Electrical Work", desc: "Electrical works for industrial, commercial and residential use, in compliance with safety standards. Please click here for more detail." },
         { title: "Civil Works", desc: "Civil works including renovation, minor construction and structural maintenance." },
         { title: "Mechanical", desc: "Installation and maintenance of mechanical systems for various building types." },
         { title: "Supply", desc: "Supplying electrical equipment, cables, accessories and related materials at competitive prices." },
@@ -251,7 +251,7 @@ export const translations = {
       subtitle:
         "Perkhidmatan menyeluruh dalam bidang elektrik, mekanikal, sivil dan pembersihan.",
       items: [
-        { title: "Pendawaian Elektrik", desc: "Kerja-kerja pendawaian elektrik untuk industri, komersial dan kediaman dengan pematuhan standard keselamatan." },
+        { title: "Kerja Elektrik", desc: "Kerja-kerja elektrik untuk industri, komersial dan kediaman dengan pematuhan standard keselamatan. Sila klik sini untuk butiran lanjut." },
         { title: "Kerja Sivil", desc: "Kerja-kerja sivil termasuk ubah suai, pembinaan kecil dan penyelenggaraan struktur." },
         { title: "Mekanikal", desc: "Pemasangan dan penyelenggaraan sistem mekanikal untuk pelbagai jenis bangunan." },
         { title: "Pembekalan", desc: "Membekal perkakas elektrik, kabel, aksesori dan bahan berkaitan dengan harga kompetitif." },

@@ -57,6 +57,56 @@ const SCOPE_DATA = {
       ],
     },
   },
+  "electrical-work": {
+    en: {
+      title: "Electrical Work",
+      items: [
+        "New service upgrades",
+        "Interior lighting design and installation",
+        "Recessed lighting",
+        "Inspection / Code violations repaired",
+        "Fuse to circuit breaker upgrades",
+        "240 wiring for dryers, ranges and air conditioners",
+        "Attic roof & gable fans",
+        "New circuit wiring and outlets",
+        "Hot tubs / Spas",
+        "Exhaust fans and electric heating",
+        "Whole house surge protection",
+        "Remodel and custom home additions",
+        "GFCI Receptacles",
+        "Custom lighting controls / dimmers",
+        "Motion sensors / Security lights",
+        "Telephone and cable repairs",
+        "Tele-data wiring",
+        "Surge suppressors and lightning arrestors",
+        "Preventative maintenance",
+      ],
+    },
+    bm: {
+      title: "Kerja Elektrik",
+      items: [
+        "Naik taraf perkhidmatan baharu",
+        "Rekabesan dan pemasangan penangga lampu dalaman",
+        "Lampu reses",
+        "Pemeriksaan / pelanggaran kod diperbaiki",
+        "Naik taraf pelunguz kepada pemutus litar",
+        "Pendawaian 240 untuk penyerang, renge dan penyenyah udara",
+        "Fan atap & gable loteng",
+        "Pendawaian litar baharu dan soket keluar",
+        "Kolam air panas / Spa",
+        "Fan sisa dan pemanas elektrik",
+        "Perlindungan luncutan keseluruhan rumah",
+        "Renovasi dan tambahan rumah custom",
+        "Resep GFCI",
+        "Kawalan lampu custom / pemeram",
+        "Sensor gerak / lampu selamatan",
+        "Pem telefon dan kabel",
+        "Pendawaian tele-data",
+        "Penindas luncutan dan penangkap petir",
+        "Penyelenggaran pencegahan",
+      ],
+    },
+  },
   "civil-works": {
     en: {
       title: "Civil Works",
@@ -244,7 +294,7 @@ export default function ServiceDetail() {
           </p>
         </Reveal>
 
-        {service === "electrical-wiring" ? (
+        {service === "electrical-wiring" || service === "electrical-work" ? (
           <div className="mt-12 grid gap-8 lg:grid-cols-2 items-start">
             <div className="relative h-[500px] rounded-4xl overflow-hidden border border-brand-sand bg-white shadow-soft">
               <img
