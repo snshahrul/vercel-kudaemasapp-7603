@@ -16,7 +16,7 @@ export default function MissionVision() {
         <img
           src="/gallery/mission-vision.jpeg"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-15"
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
       </div>
 
