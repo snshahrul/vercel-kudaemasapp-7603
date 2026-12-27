@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, startTransition } from "react";
 import { MapPin, Phone, Mail, Building, ArrowUpRight, Send, MessageCircle } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import Reveal from "./Reveal";
@@ -33,7 +33,9 @@ export default function Contact() {
       `${t.whatsapp.message}\n\n${lines.join("\n")}`
     )}`;
     setWaLink(waUrl);
-    setStatus("sending");
+    startTransition(() => {
+      setStatus("sending");
+    });
 
     // Open WhatsApp in a new tab (triggered by the click, so pop-ups are usually allowed)
     const win = window.open(waUrl, "_blank");
