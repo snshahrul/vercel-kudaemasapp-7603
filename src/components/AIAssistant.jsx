@@ -8,8 +8,8 @@ import ChatMessage from "./ChatMessage";
 // -------------------------------------------------------------
 const KNOWLEDGE = {
   services: {
-    en: "We offer 6 core services:\n• Electrical Wiring\n• Civil Works\n• Mechanical\n• Supply (equipment, cables, accessories)\n• Cleaning Services\n• Electrical Equipment & Accessories\n\nVisit the Services section for full details.",
-    bm: "Kami menawarkan 6 perkhidmatan utama:\n• Pendawaian Elektrik\n• Kerja Sivil\n• Mekanikal\n• Pembekalan (perkakas, kabel, aksesori)\n• Perkhidmatan Pembersihan\n• Perkakas & Aksesori Elektrik\n\nLihat bahagian Perkhidmatan untuk butiran penuh.",
+    en: "We offer 6 core services:\n• Electrical Wiring\n• Mechanical Works\n• Civil Works\n• Supply (equipment, cables, accessories)\n• Cleaning Services\n• Electrical Equipment & Accessories\n\nVisit the Services section for full details.",
+    bm: "Kami menawarkan 6 perkhidmatan utama:\n• Pendawaian Elektrik\n• Kerja Mekanikal\n• Kerja Sivil\n• Pembekalan (perkakas, kabel, aksesori)\n• Perkhidmatan Pembersihan\n• Perkakas & Aksesori Elektrik\n\nLihat bahagian Perkhidmatan untuk butiran penuh.",
     keywords: ["service", "services", "what do you do", "offer", "perkhidmatan", "buat apa", "tawarkan", "kerja apa"],
   },
   cidb: {
@@ -78,8 +78,8 @@ const KNOWLEDGE = {
     keywords: ["mission", "vision", "misi", "visi", "goal", "matlamat"],
   },
   about: {
-    en: "ZULHAIQAL RESOURCES is a Bumiputera company established on 10 May 2019, operating in Kuala Lumpur. We are registered with SSM, CIDB (G1) and KKM, active in civil, electrical, mechanical, supply and cleaning services.",
-    bm: "ZULHAIQAL RESOURCES ialah syarikat Bumiputera yang ditubuhkan pada 10 Mei 2019, beroperasi di Kuala Lumpur. Kami berdaftar dengan SSM, CIDB (G1) dan KKM, aktif dalam bidang sivil, elektrik, mekanikal, pembekalan dan pembersihan.",
+    en: "ZULHAIQAL RESOURCES is a Bumiputera company established on 10 May 2019, operating in Kuala Lumpur. We are registered with SSM, CIDB (G1) and KKM, active in electrical, mechanical, civil, supply and cleaning services.",
+    bm: "ZULHAIQAL RESOURCES ialah syarikat Bumiputera yang ditubuhkan pada 10 Mei 2019, beroperasi di Kuala Lumpur. Kami berdaftar dengan SSM, CIDB (G1) dan KKM, aktif dalam bidang elektrik, mekanikal, sivil, pembekalan dan pembersihan.",
     keywords: ["about", "company", "who are you", "tentang", "syarikat", "siapa"],
   },
   fallback: {
