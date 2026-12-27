@@ -244,20 +244,14 @@ export default function ServiceDetail() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {c.items.map((item, i) => (
-            <Reveal key={i} delay={i * 50} className="col-span-1">
-              <div className="relative h-full overflow-hidden rounded-3xl border border-brand-sand bg-white p-6 shadow-soft transition-all duration-300 hover:shadow-lift group">
-                <div className="absolute inset-y-0 left-0 w-1 bg-brand-red" />
-                <span className="pointer-events-none absolute right-5 top-5 font-display text-2xl font-extrabold text-white/[0.05]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-extrabold leading-snug text-brand-black">
-                  {item}
-                </h3>
-              </div>
-            </Reveal>
-          ))}
+        <div className="mt-12 max-w-2xl space-y-3">
+          <ul className="list-disc list-inside space-y-3 text-gray-600 leading-relaxed">
+            {c.items.map((item, i) => (
+              <li key={i} className="text-base">
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
