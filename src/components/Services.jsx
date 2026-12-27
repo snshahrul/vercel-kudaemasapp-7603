@@ -54,21 +54,21 @@ export default function Services() {
               <Reveal key={item.title} delay={(i % 3) * 90}>
                 <Link
                   to={`${base}/services/${slug}`}
-                  className="group relative h-full overflow-hidden rounded-3xl border border-brand-red/20 bg-brand-red/5 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-brand-red/10 hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"
+                  className="block group relative h-full overflow-hidden rounded-3xl border border-white/30 bg-white/10 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-white/20 hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"
                 >
                   {/* Big index number */}
-                  <span className="pointer-events-none absolute right-5 top-4 font-display text-4xl font-extrabold text-white/[0.07] transition-colors duration-300 group-hover:text-brand-red/30">
+                  <span className="pointer-events-none absolute right-5 top-4 font-display text-4xl font-extrabold text-white/[0.15] transition-colors duration-300 group-hover:text-brand-red">
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
                   {/* Corner glow */}
                   <div
-                    className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand-red opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-50"
+                    className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-brand-red opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
                     aria-hidden="true"
                   />
 
                   {/* Icon */}
-                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-red/15 text-red-300 ring-1 ring-brand-red/30 transition-all duration-300 group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red">
+                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-red text-white shadow-glow">
                     <Icon size={22} />
                   </div>
 
@@ -81,7 +81,7 @@ export default function Services() {
 
                   <ArrowUpRight
                     size={18}
-                    className="mt-5 text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-brand-red"
+                    className="mt-5 text-white/50 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-brand-red"
                   />
 
                   {/* Bottom red line */}
