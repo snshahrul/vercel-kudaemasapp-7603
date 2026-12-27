@@ -54,7 +54,7 @@ export default function Services() {
               <Reveal key={item.title} delay={(i % 3) * 90}>
                 <Link
                   to={`${base}/services/${slug}`}
-                  className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"
+                  className="group relative h-full overflow-hidden rounded-3xl border border-brand-red/20 bg-brand-red/5 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-brand-red/10 hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"
                 >
                   {/* Big index number */}
                   <span className="pointer-events-none absolute right-5 top-4 font-display text-4xl font-extrabold text-white/[0.07] transition-colors duration-300 group-hover:text-brand-red/30">
