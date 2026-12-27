@@ -13,6 +13,7 @@ import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import { useLanguage } from "./context/LanguageContext";
 import AIAssistant from "./components/AIAssistant";
+import ServiceDetail from "./components/ServiceDetail";
 
 function HomePage() {
   return (
@@ -57,6 +58,8 @@ export default function App() {
           <Route path="/" element={<Navigate to="/en" replace />} />
           <Route path="/en" element={<HomePage />} />
           <Route path="/bm" element={<HomePage />} />
+          <Route path="/en/services/:service" element={<ServiceDetail />} />
+          <Route path="/bm/services/:service" element={<ServiceDetail />} />
           <Route path="*" element={<Navigate to="/en" replace />} />
         </Routes>
       </main>  

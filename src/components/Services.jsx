@@ -1,12 +1,21 @@
 import { Zap, HardHat, Wrench, Package, Sparkles, Cable, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { Link } from "react-router-dom";
 import Reveal from "./Reveal";
 
 const icons = [Zap, HardHat, Wrench, Package, Sparkles, Cable];
 
+function slugify(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export default function Services() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const s = t.services;
+  const base = lang === "bm" ? "/bm" : "/en";
 
   return (
     <section id="services" className="relative overflow-hidden bg-brand-black section-pad">
@@ -40,9 +49,13 @@ export default function Services() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {s.items.map((item, i) => {
             const Icon = icons[i];
+            const slug = slugify(item.title);
             return (
               <Reveal key={item.title} delay={(i % 3) * 90}>
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]">
+                <Link
+                  to={`${base}/services/${slug}`}
+                  className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-white/[0.09] hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"
+                >
                   {/* Big index number */}
                   <span className="pointer-events-none absolute right-5 top-4 font-display text-4xl font-extrabold text-white/[0.07] transition-colors duration-300 group-hover:text-brand-red/30">
                     {String(i + 1).padStart(2, "0")}
@@ -73,7 +86,7 @@ export default function Services() {
 
                   {/* Bottom red line */}
                   <div className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-brand-red via-red-400 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
-                </div>
+                </Link>
               </Reveal>
             );
           })}
