@@ -244,15 +244,36 @@ export default function ServiceDetail() {
           </p>
         </Reveal>
 
-        <div className="mt-12 max-w-2xl space-y-3">
-          <ul className="list-disc list-inside space-y-3 text-gray-600 leading-relaxed">
-            {c.items.map((item, i) => (
-              <li key={i} className="text-base">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
+        {service === "electrical-wiring" ? (
+          <div className="mt-12 grid gap-8 lg:grid-cols-2 items-start">
+            <div className="relative h-[500px] rounded-4xl overflow-hidden border border-brand-sand bg-white shadow-soft">
+              <img
+                src="/gallery/electrical.jpg"
+                alt="Electrical wiring work"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </div>
+            <div className="space-y-3">
+              <ul className="list-disc list-inside space-y-3 text-gray-600 leading-relaxed">
+                {c.items.map((item, i) => (
+                  <li key={i} className="text-base">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-12 max-w-2xl space-y-3">
+            <ul className="list-disc list-inside space-y-3 text-gray-600 leading-relaxed">
+              {c.items.map((item, i) => (
+                <li key={i} className="text-base">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );
