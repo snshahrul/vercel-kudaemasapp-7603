@@ -137,6 +137,42 @@ const SCOPE_DATA = {
       ],
     },
   },
+  "mechanical-engineering-work": {
+    en: {
+      title: "Mechanical Engineering Work",
+      items: [
+        "Industrial, Commercial and Residential works",
+        "Emergency Repairs",
+        "HVAC Installation",
+        "Ventilation Maintenance",
+        "Mechanical Equipment Installation",
+        "Pump and Motor Servicing",
+        "Ducting and Piping Works",
+        "Fire Protection Systems",
+        "Preventative Maintenance Programmes",
+        "Industrial Machinery Maintenance",
+        "Commissioning and Testing",
+        "Energy Efficiency Upgrades",
+      ],
+    },
+    bm: {
+      title: "Kerja Kejuruteraan Mekanikal",
+      items: [
+        "Kerja Industri, Komersial dan Kediaman",
+        "Baiduri Kecemasan",
+        "Pemasangan HVAC",
+        "Penyelenggaraan Ventilasi",
+        "Pemasangan Peralatan Mekanikal",
+        "Servis Pompa dan Motor",
+        "Kerja Salur dan Pip",
+        "Sistem Perlindungan Kebakaran",
+        "Program Penyelenggaraan Pencegahan",
+        "Penyelenggaraan Mesin Industri",
+        "Pengesanan dan Ujian",
+        "Naik Taraf Kecekapan Tenaga",
+      ],
+    },
+  },
   mechanical: {
     en: {
       title: "Mechanical",
@@ -247,7 +283,7 @@ export default function ServiceDetail() {
   const { service } = useParams();
   const { t, lang } = useLanguage();
   const data = SCOPE_DATA[service];
-  const iconIndex = ["electrical-wiring", "civil-works", "mechanical", "supply", "cleaning-services", "electrical-equipment"].indexOf(service);
+  const iconIndex = ["electrical-work", "civil-works", "mechanical-engineering-work", "mechanical", "supply", "cleaning-services", "electrical-equipment"].indexOf(service);
   const Icon = icons[Math.max(0, iconIndex)];
 
   if (!data) {

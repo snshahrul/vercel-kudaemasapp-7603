@@ -52,7 +52,7 @@ export const translations = {
       items: [
         { title: "Electrical Work", desc: "Electrical works for industrial, commercial and residential use, in compliance with safety standards. Please click here for more detail." },
         { title: "Civil Works", desc: "Civil works including renovation, minor construction and structural maintenance." },
-        { title: "Mechanical", desc: "Installation and maintenance of mechanical systems for various building types." },
+        { title: "Mechanical Engineering Work", desc: "Industrial, Commercial and Residential, emergency Repairs, HVAC Installation, ventilation Maintenance & More. Please click here for detail." },
         { title: "Supply", desc: "Supplying electrical equipment, cables, accessories and related materials at competitive prices." },
         { title: "Cleaning Services", desc: "Professional cleaning services for commercial and industrial spaces." },
         { title: "Electrical Equipment & Accessories", desc: "A complete range of electrical products for your project needs." },
@@ -253,7 +253,7 @@ export const translations = {
       items: [
         { title: "Kerja Elektrik", desc: "Kerja-kerja elektrik untuk industri, komersial dan kediaman dengan pematuhan standard keselamatan. Sila klik sini untuk butiran lanjut." },
         { title: "Kerja Sivil", desc: "Kerja-kerja sivil termasuk ubah suai, pembinaan kecil dan penyelenggaraan struktur." },
-        { title: "Mekanikal", desc: "Pemasangan dan penyelenggaraan sistem mekanikal untuk pelbagai jenis bangunan." },
+        { title: "Kerja Kejuruteraan Mekanikal", desc: "Industri, Komersial dan Kediaman, Baiduri Kecemasan, Pemasangan HVAC, Penyelenggaraan Ventilasi & Lagi. Sila klik sini untuk butiran lanjut." },
         { title: "Pembekalan", desc: "Membekal perkakas elektrik, kabel, aksesori dan bahan berkaitan dengan harga kompetitif." },
         { title: "Perkhidmatan Pembersihan", desc: "Perkhidmatan pembersihan profesional untuk ruang komersial dan industri." },
         { title: "Perkakas & Aksesori Elektrik", desc: "Rangkaian produk elektrik lengkap untuk keperluan projek anda." },
