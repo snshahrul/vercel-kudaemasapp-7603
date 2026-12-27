@@ -14,7 +14,7 @@ export const translations = {
     hero: {
       badge: "Bumiputera Company • Established 2019",
       title1: "Contractor",
-      titleAccent: "Mechanical, Electrical & Civil",
+      titleAccent: "Electrical, Mechanical & Civil",
       title2: "Trusted in Malaysia",
       subtitle:
         "Zulhaiqal Resources is a general contractor in the electrical, mechanical, and civil fields, offering comprehensive services and delivering innovative maintenance solutions across private and government buildings. From east to west, our teams build infrastructure that strengthens communities and keeps government staff moving.",
@@ -215,7 +215,7 @@ export const translations = {
     hero: {
       badge: "Syarikat Bumiputera • Ditubuhkan 2019",
       title1: "Kontraktor",
-      titleAccent: "Mekanikal, Elektrikal & Sivil",
+      titleAccent: "Elektrikal, Mekanikal & Sivil",
       title2: "Dipercayai di Malaysia",
       subtitle:
         "Zulhaiqal Resources ialah kontraktor am didalam bidang elektrik, mekanikal, sivil dan menawarkan perkhidmatan yang lengkap, menyampaikan jalan penyelesaian inovatif bagi penyelengaraan di seluruh bangunan-bangunan swasta and kerajaan. Dari timur ke barat, pasukan kami membina infrastruktur yang memperkukuh komuniti dan memastikan kakitangan kerajaan terus bergerak.",
