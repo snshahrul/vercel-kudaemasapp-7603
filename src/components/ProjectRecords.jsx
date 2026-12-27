@@ -7,20 +7,20 @@ export default function ProjectRecords() {
   const r = t.projectRecords;
 
   return (
-    <section id="records" className="relative overflow-hidden bg-white section-pad">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+    <section id="records" className="relative overflow-hidden bg-brand-black section-pad">
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark" />
 
       <div className="container-x">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow-center">{r.eyebrow}</p>
-          <h2 className="section-title">{r.title}</h2>
-          <p className="section-lead">{r.subtitle}</p>
+          <h2 className="section-title-light">{r.title}</h2>
+          <p className="section-lead text-gray-300">{r.subtitle}</p>
         </Reveal>
 
         <div className="mt-14 space-y-6">
           {r.items.map((item, i) => (
             <Reveal key={item.title} delay={i * 100}>
-              <article className="group relative overflow-hidden rounded-4xl border border-black/[0.06] bg-brand-cream p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/25 hover:shadow-lift md:p-8">
+              <article className="group relative overflow-hidden rounded-4xl border border-white/10 bg-black/40 p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-red/25 hover:bg-black/60 hover:shadow-lift md:p-8">
                 {/* Accent bar */}
                 <span className="absolute inset-y-0 left-0 w-1.5 bg-brand-red" />
 
@@ -30,29 +30,29 @@ export default function ProjectRecords() {
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-red px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
                         <CalendarDays size={13} /> {item.year}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-700">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-gray-300">
                         <Building2 size={13} className="text-brand-red" /> {item.client}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-lg font-extrabold leading-snug text-brand-black md:text-xl">
+                    <h3 className="mt-4 font-display text-lg font-extrabold leading-snug text-white md:text-xl">
                       {item.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-gray-600 md:text-[15px]">
+                    <p className="mt-3 text-sm leading-relaxed text-gray-400 md:text-[15px]">
                       {item.desc}
                     </p>
                   </div>
 
-                  <dl className="grid shrink-0 gap-3 rounded-3xl border border-black/5 bg-white p-4 md:w-72">
+                  <dl className="grid shrink-0 gap-3 rounded-3xl border border-white/10 bg-black/60 p-4 md:w-72">
                     <div className="flex items-start gap-3">
                       <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">
                         <MapPin size={15} />
                       </span>
                       <div>
-                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
+                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
                           {r.locationLabel}
                         </dt>
-                        <dd className="text-[13px] font-semibold text-brand-black">
+                        <dd className="text-[13px] font-semibold text-gray-200">
                           {item.location}
                         </dd>
                       </div>
@@ -63,10 +63,10 @@ export default function ProjectRecords() {
                         <Wallet size={15} />
                       </span>
                       <div>
-                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
+                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
                           {r.valueLabel}
                         </dt>
-                        <dd className="text-[13px] font-semibold text-brand-black">
+                        <dd className="text-[13px] font-semibold text-gray-200">
                           {item.value}
                         </dd>
                       </div>
@@ -77,10 +77,10 @@ export default function ProjectRecords() {
                         <FileCheck2 size={15} />
                       </span>
                       <div>
-                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
+                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
                           {r.statusLabel}
                         </dt>
-                        <dd className="text-[13px] font-semibold text-brand-black">
+                        <dd className="text-[13px] font-semibold text-gray-200">
                           {item.status}
                         </dd>
                       </div>
