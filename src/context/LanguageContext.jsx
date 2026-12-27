@@ -1,0 +1,80 @@
+import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { translations } from "../i18n/translations";
+
+const LanguageContext = createContext(null);
+
+function detectInitialLang() {
+  if (typeof window === "undefined") return "en";
+
+  // 1. URL path wins: /bm/* → BM, /en/* → EN
+  const path = window.location.pathname;
+  if (path.startsWith("/bm")) return "bm";
+  if (path.startsWith("/en")) return "en";
+
+  // 2. Query param: ?lang=bm
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get("lang");
+  if (q === "bm" || q === "en") return q;
+
+  // 3. Saved preference
+  const saved = localStorage.getItem("lang");
+  if (saved === "bm" || saved === "en") return saved;
+
+  // 4. Browser language
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("ms")) return "bm";
+  return "en";
+}
+
+export function LanguageProvider({ children }) {
+  const [lang, setLangState] = useState(detectInitialLang);
+  const [fading, setFading] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Persist + html lang
+  useEffect(() => {
+    localStorage.setItem("lang", lang);
+    document.documentElement.lang = lang === "bm" ? "ms" : "en";
+  }, [lang]);
+
+  // Keep URL in sync with language
+  useEffect(() => {
+    const isBM = location.pathname.startsWith("/bm");
+    const isEN = location.pathname.startsWith("/en");
+    if (lang === "bm" && !isBM) navigate("/bm" + stripPrefix(location.pathname) + location.search, { replace: true });
+    if (lang === "en" && !isEN) navigate("/en" + stripPrefix(location.pathname) + location.search, { replace: true });
+  }, [lang, location.pathname, location.search, navigate]);
+
+  // Language switch with fade
+  const setLang = useCallback((next) => {
+    if (next === lang) return;
+    setFading(true);
+    setTimeout(() => {
+      setLangState(next);
+      setFading(false);
+      window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    }, 180);
+  }, [lang]);
+
+  const toggle = useCallback(() => setLang(lang === "en" ? "bm" : "en"), [lang, setLang]);
+
+  const t = translations[lang];
+
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, toggle, t, fading }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useLanguage() {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
+  return ctx;
+}
+
+function stripPrefix(path) {
+  return path.replace(/^\/(en|bm)/, "") || "/";
+}
