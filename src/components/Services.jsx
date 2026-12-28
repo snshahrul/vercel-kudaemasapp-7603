@@ -47,14 +47,14 @@ export default function Services() {
           <p className="mt-4 text-gray-300">{s.subtitle}</p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 flex flex-wrap justify-center gap-5">
           {s.items.map((item, i) => {
             const Icon = icons[i];
             // Always use the English title for the link, so both languages open the same detail page.
             const enTitle = translations.en.services.items[i]?.title || item.title;
             const slug = slugify(enTitle);
             return (
-              <Reveal key={item.title} delay={(i % 3) * 90}>
+              <Reveal key={item.title} delay={(i % 3) * 90} className="w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
                 <Link
                   to={`${base}/services/${slug}`}
                   className="block group relative h-full overflow-hidden rounded-3xl border border-white/30 bg-white/10 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-white/20 hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"

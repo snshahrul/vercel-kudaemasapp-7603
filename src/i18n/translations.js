@@ -28,8 +28,8 @@ export const translations = {
       },
       feature: {
         label: "Specialisation",
-        title: "Electrical Contractor with mechanical & civil Solutions",
-        desc: "Commercial, Industrial and residential construction & maintenance works.",
+        title: "Electrical Contractor with Mechanical & Civil Solutions",
+        desc: "Commercial, industrial and residential construction & maintenance works.",
       },
     },
     about: {
@@ -52,7 +52,7 @@ export const translations = {
       items: [
         { title: "Electrical Engineering Work", desc: "Electrical works for industrial, commercial and residential use, in compliance with safety standards. Please click here for more detail." },
         { title: "Civil Engineering Work", desc: "Civil works including renovation, minor construction and structural maintenance. Please click here for more detail." },
-        { title: "Mechanical Engineering Work", desc: "Industrial, Commercial and Residential, emergency Repairs, HVAC Installation, ventilation Maintenance & More. Please click here for more detail." },
+        { title: "Mechanical Engineering Work", desc: "Industrial, commercial and residential emergency repairs, HVAC installation, ventilation maintenance & more. Please click here for more detail." },
         { title: "Supply", desc: "Supplying electrical equipment, cables, accessories and related materials at competitive prices. Please click here for more detail." },
         { title: "Cleaning Services", desc: "Professional cleaning services for commercial and industrial spaces. Please click here for more detail." },
       ],
@@ -122,7 +122,7 @@ export const translations = {
           client: "MARA",
           title:
             "Replacement and new installation of ceiling exhaust fans and industrial motor fans in the toilet areas of the Podium and Tower blocks at MARA Headquarters, Kuala Lumpur",
-          desc: "Supply and installation of exhaust fans, main sub cables, control panels, and industrial motor fans on the roof top.",
+          desc: "Supply and installation of exhaust fans, main sub cables, control panels, and industrial motor fans on the rooftop.",
           location: "MARA Headquarters, Kuala Lumpur",
           value: "RM25,000.00",
           status: "Completed",
@@ -217,7 +217,7 @@ export const translations = {
       titleAccent: "Elektrikal, Mekanikal & Sivil",
       title2: "Dipercayai di Malaysia",
       subtitle:
-        "Zulhaiqal Resources ialah kontraktor am didalam bidang elektrik, mekanikal, sivil dan menawarkan perkhidmatan yang lengkap, menyampaikan jalan penyelesaian inovatif bagi penyelengaraan di seluruh bangunan-bangunan swasta and kerajaan. Dari timur ke barat, pasukan kami membina infrastruktur yang memperkukuh komuniti dan memastikan kakitangan kerajaan terus bergerak.",
+        "Zulhaiqal Resources ialah kontraktor am dalam bidang elektrik, mekanikal dan sivil yang menawarkan perkhidmatan lengkap serta penyelesaian penyelenggaraan yang inovatif untuk bangunan swasta dan kerajaan. Dari timur ke barat, pasukan kami membina infrastruktur yang memperkukuh komuniti dan memastikan operasi berjalan lancar.",
       ctaPrimary: "Hubungi Kami",
       ctaPhone: "Telefon",
       stats: {
@@ -235,8 +235,8 @@ export const translations = {
     about: {
       eyebrow: "Pengenalan",
       title: "Kontraktor Bumiputera yang Dipercayai Sejak 2019",
-      p1: "ZULHAIQAL RESOURCES merupakan syarikat BUMIPUTERA yang ditubuhkan pada 10 Mei 2019. Syarikat ini aktif dalam mengendalikan kerja-kerja berkaitan bidang sivil, elektrik, mekanikal, pembekalan dan perkhidmatan pembersihan.",
-      p2: "Kami juga berdaftar dengan Lembaga Pembangunan Industri Malaysia (CIDB) serta Kementerian Kewangan Malaysia (KKM). Perniagaan utama kami tertumpu dalam industri tenaga khususnya sektor pendawaian elektrik, di samping membekalkan perkakas elektrik, kabel, aksesori dan lain-lain yang berkaitan.",
+      p1: "ZULHAIQAL RESOURCES merupakan syarikat BUMIPUTERA yang ditubuhkan pada 10 Mei 2019. Syarikat ini aktif dalam mengendalikan kerja-kerja berkaitan bidang elektrik, mekanikal, sivil, pembekalan dan perkhidmatan pembersihan.",
+      p2: "Kami juga berdaftar dengan Lembaga Pembangunan Industri Pembinaan Malaysia (CIDB) serta Kementerian Kewangan Malaysia (KKM). Perniagaan utama kami tertumpu dalam industri tenaga khususnya sektor pendawaian elektrik, di samping membekalkan perkakas elektrik, kabel, aksesori dan lain-lain yang berkaitan.",
       founded: "Ditubuhkan",
       foundedValue: "10 Mei 2019",
       hq: "Ibu Pejabat",
@@ -251,9 +251,9 @@ export const translations = {
         "Perkhidmatan menyeluruh dalam bidang elektrik, mekanikal, sivil dan pembersihan.",
       items: [
         { title: "Kerja Kejuruteraan Elektrik", desc: "Kerja-kerja elektrik untuk industri, komersial dan kediaman dengan pematuhan standard keselamatan. Sila klik sini untuk butiran lanjut." },
-        { title: "Kerja Kejuruteraan Awam", desc: "Kerja-kerja sivil termasuk ubah suai, pembinaan kecil dan penyelenggaraan struktur. Sila klik sini untuk butiran lanjut." },
-        { title: "Kerja Kejuruteraan Mekanikal", desc: "Industri, Komersial dan Kediaman, Baiduri Kecemasan, Pemasangan HVAC, Penyelenggaraan Ventilasi & Lagi. Sila klik sini untuk butiran lanjut." },
-        { title: "Pembekalan", desc: "Membekal perkakas elektrik, kabel, aksesori dan bahan berkaitan dengan harga kompetitif. Sila klik sini untuk butiran lanjut." },
+        { title: "Kerja Kejuruteraan Sivil", desc: "Kerja-kerja sivil termasuk ubah suai, pembinaan kecil dan penyelenggaraan struktur. Sila klik sini untuk butiran lanjut." },
+        { title: "Kerja Kejuruteraan Mekanikal", desc: "Industri, Komersial dan Kediaman, Pembaikan kecemasan, pemasangan HVAC, penyelenggaraan pengudaraan & banyak lagi. Sila klik sini untuk butiran lanjut." },
+        { title: "Pembekalan", desc: "Membekal peralatan elektrik, kabel, aksesori dan bahan berkaitan pada harga yang kompetitif. Sila klik sini untuk butiran lanjut." },
         { title: "Perkhidmatan Pembersihan", desc: "Perkhidmatan pembersihan profesional untuk ruang komersial dan industri. Sila klik sini untuk butiran lanjut." },
       ],
     },
@@ -263,12 +263,12 @@ export const translations = {
       missionTitle: "Misi",
       missionDesc: "Menjalankan segala kerja dengan jayanya mengikut ketetapan masa, kos dan kualiti yang ditetapkan oleh klien.",
       visionTitle: "Visi",
-      visionDesc: "Menjadi salah sebuah syarikat utama di Malaysia yang menyumbang kepada pendapatan ekonomi negara dalam bidang pembinaan dan elektrikal.",
+      visionDesc: "Menjadi salah sebuah syarikat utama di Malaysia yang menyumbang kepada pendapatan ekonomi negara dalam bidang pembinaan dan kejuruteraan elektrik.",
       objectiveTitle: "Objektif Syarikat:",
       objective: [
         "Memastikan sistem wayar, pemasangan elektrik dan penyelenggaraan mematuhi standard keselamatan. (Contoh: Suruhanjaya Tenaga, TNB)",
         "Memberi perkhidmatan berkualiti kepada pelanggan dan menyelesaikan kerja mengikut spesifikasi, tepat waktu, rapi dan memenuhi keperluan pelanggan. (Rumah, kilang, bangunan komersial)",
-        "Mematuhi undang-undang dan standard industri, termasuk peraturan keselamatan elektrik, standard elektrik, serta keuntudukan lesen dan sijah sah",
+        "Mematuhi undang-undang dan standard industri, termasuk peraturan keselamatan elektrik, standard elektrik, serta kesahihan lesen dan sijil yang sah",
       ],
     },
     credentials: {
@@ -285,7 +285,7 @@ export const translations = {
     gallery: {
       eyebrow: "Hasil Kerja",
       title: "Galeri Projek",
-      subtitle: "Sebahagian projek yang telah kami siapkan dalam bidang elektrik, sivil dan mekanikal.",
+      subtitle: "Sebahagian projek yang telah kami siapkan dalam bidang elektrik, mekanikal dan sivil.",
       items: [
         { src: "/gallery/1.jpg", caption: "Pemasangan panel elektrik — Kuala Lumpur" },
         { src: "/gallery/2.webp", caption: "Projek pendawaian komersial — Selangor" },
@@ -312,7 +312,7 @@ export const translations = {
           client: "MARA",
           title:
             "Kerja-kerja selenggara, pembaikan serta pencucian sesalur sistem penyaman udara berpusat di Wing Kanan Tingkat 26 serta kerja-kerja berkaitan di Bangunan Ibu Pejabat MARA, Kuala Lumpur",
-          desc: "Pencucian sesalur udara sejak dari Air Handling Unit (AHU) di Bangunan MARA, termasuk kerja-kerja pencucian penebat dalaman sesalur udara.",
+          desc: "Pencucian sesalur udara bermula dari Air Handling Unit (AHU), termasuk kerja pembersihan penebat dalaman sesalur udara, di Menara MARA, Kuala Lumpur.",
           location: "Ibu Pejabat MARA, Kuala Lumpur",
           value: "RM147,150.00",
           status: "Siap",
@@ -321,8 +321,8 @@ export const translations = {
           year: "2025",
           client: "MARA",
           title:
-            "Cadangan kerja-kerja menukarganti & pemasangan baru ceiling exhaust fan dan industri motor fan di tandas-tandas Blok Podium & Menara, di Ibu Pejabat MARA Kuala Lumpur",
-          desc: "Kerja membekal dan memasang exhaust fan, kabel sub main dan panel kawalan, serta pemasangan industrial motor fan di aras bumbung (roof top).",
+            "Cadangan kerja-kerja menukar ganti dan pemasangan baharu kipas ekzos siling serta kipas motor industri di tandas-tandas Blok Podium & Menara, Ibu Pejabat MARA Kuala Lumpur",
+          desc: "Kerja membekal dan memasang kipas ekzos, kabel sub-main dan panel kawalan, serta pemasangan kipas motor industri di aras bumbung.",
           location: "Ibu Pejabat MARA, Kuala Lumpur",
           value: "RM25,000.00",
           status: "Siap",
@@ -390,7 +390,7 @@ export const translations = {
       },
     },
     footer: {
-      desc: "Syarikat Bumiputera yang ditubuhkan pada 10 Mei 2019. Aktif dalam kerja sivil, elektrik, mekanikal, pembekalan dan perkhidmatan pembersihan.",
+      desc: "Syarikat Bumiputera yang ditubuhkan pada 10 Mei 2019. Aktif dalam kerja elektrik, mekanikal, sivil, pembekalan dan perkhidmatan pembersihan.",
       quickLinks: "Pautan Pantas",
       contact: "Hubungi",
       rights: "Hak cipta terpelihara.",

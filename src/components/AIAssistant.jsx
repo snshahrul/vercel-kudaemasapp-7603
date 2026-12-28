@@ -8,8 +8,8 @@ import ChatMessage from "./ChatMessage";
 // -------------------------------------------------------------
 const KNOWLEDGE = {
   services: {
-    en: "We offer 6 core services:\n• Electrical Wiring\n• Mechanical Works\n• Civil Works\n• Supply (equipment, cables, accessories)\n• Cleaning Services\n• Electrical Equipment & Accessories\n\nVisit the Services section for full details.",
-    bm: "Kami menawarkan 6 perkhidmatan utama:\n• Pendawaian Elektrik\n• Kerja Mekanikal\n• Kerja Sivil\n• Pembekalan (perkakas, kabel, aksesori)\n• Perkhidmatan Pembersihan\n• Perkakas & Aksesori Elektrik\n\nLihat bahagian Perkhidmatan untuk butiran penuh.",
+    en: "We offer 5 core services:\n? Electrical Engineering Work\n? Civil Engineering Work\n? Mechanical Engineering Work\n? Supply (electrical equipment, cables, accessories & related materials)\n? Cleaning Services\n\nVisit the Services section for full details.",
+    bm: "Kami menawarkan 5 perkhidmatan utama:\n? Kerja Kejuruteraan Elektrik\n? Kerja Kejuruteraan Awam\n? Kerja Kejuruteraan Mekanikal\n? Pembekalan (peralatan elektrik, kabel, aksesori & bahan berkaitan)\n? Perkhidmatan Pembersihan\n\nLihat bahagian Perkhidmatan untuk butiran penuh.",
     keywords: ["service", "services", "what do you do", "offer", "perkhidmatan", "buat apa", "tawarkan", "kerja apa"],
   },
   cidb: {
