@@ -14,6 +14,7 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import { useLanguage } from "./context/LanguageContext";
 import AIAssistant from "./components/AIAssistant";
 import ServiceDetail from "./components/ServiceDetail";
+import { applyPageSeo } from "./seo";
 
 function HomePage() {
   return (
@@ -34,18 +35,21 @@ export default function App() {
   const { fading } = useLanguage();
   const location = useLocation();
 
+  // Set title, description, canonical and social tags for the current page.
+  useEffect(() => {
+    applyPageSeo(location.pathname);
+  }, [location.pathname]);
+
   // Scroll to top on page change, and smooth scroll to section when URL has a hash (#about, #services, etc.)
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace("#", "");
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      const timer = setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 50);
-      return () => clearTimeout(timer);
-    }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const timer = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+    return () => clearTimeout(timer);
   }, [location.hash, location.pathname]);
 
   return (

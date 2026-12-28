@@ -41,11 +41,11 @@ export function LanguageProvider({ children }) {
 
   // Keep URL in sync with language
   useEffect(() => {
-    const isBM = location.pathname.startsWith("/bm");
-    const isEN = location.pathname.startsWith("/en");
-    if (lang === "bm" && !isBM) navigate("/bm" + stripPrefix(location.pathname) + location.search, { replace: true });
-    if (lang === "en" && !isEN) navigate("/en" + stripPrefix(location.pathname) + location.search, { replace: true });
-  }, [lang, location.pathname, location.search, navigate]);
+    const prefix = lang === "bm" ? "/bm" : "/en";
+    if (!location.pathname.startsWith(prefix)) {
+      navigate(toLangPath(prefix, location), { replace: true });
+    }
+  }, [lang, location.pathname, location.search, location.hash, navigate]);
 
   // Language switch with fade (defer non-urgent work to avoid blocking INP)
   const setLang = useCallback((next) => {
@@ -76,6 +76,8 @@ export function useLanguage() {
   return ctx;
 }
 
-function stripPrefix(path) {
-  return path.replace(/^\/(en|bm)/, "") || "/";
+// Swap the /en or /bm prefix but keep the rest of the path, query and #section.
+function toLangPath(prefix, location) {
+  const rest = location.pathname.replace(/^\/(en|bm)/, "");
+  return `${prefix}${rest}${location.search}${location.hash}`;
 }

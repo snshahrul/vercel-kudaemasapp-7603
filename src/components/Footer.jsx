@@ -1,17 +1,19 @@
 import { Phone, Mail, MapPin, ArrowUp } from "lucide-react";
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { useLanguage } from "../context/LanguageContext";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const f = t.footer;
+  const base = lang === "bm" ? "/bm" : "/en";
 
   const links = [
-    ["#about", t.nav.about],
-    ["#services", t.nav.services],
-    ["#mission", t.nav.mission],
-    ["#credentials", t.nav.credentials],
-    ["#contact", t.nav.contact],
+    [`${base}#about`, t.nav.about],
+    [`${base}#services`, t.nav.services],
+    [`${base}#mission`, t.nav.mission],
+    [`${base}#credentials`, t.nav.credentials],
+    [`${base}#contact`, t.nav.contact],
   ];
 
   return (
@@ -36,12 +38,12 @@ export default function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-gray-400">
               {f.desc}
             </p>
-            <a
-              href="#home"
+            <Link
+              to={`${base}#home`}
               className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:border-brand-red/60 hover:bg-brand-red"
             >
               <ArrowUp size={14} /> Top
-            </a>
+            </Link>
           </div>
 
           <div>
@@ -51,13 +53,13 @@ export default function Footer() {
             <ul className="mt-5 space-y-2.5 text-sm">
               {links.map(([href, label]) => (
                 <li key={href}>
-                  <a
-                    href={href}
+                  <Link
+                    to={href}
                     className="inline-flex items-center gap-2 text-gray-400 transition hover:translate-x-0.5 hover:text-brand-red"
                   >
                     <span className="h-1 w-1 rounded-full bg-brand-red" />
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

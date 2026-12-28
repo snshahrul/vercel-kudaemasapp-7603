@@ -1,6 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+
+// Internal routes use Link (fast in-app switch). Phone, email and web links use a normal anchor.
+function SmartLink({ href, className, onClick, children }) {
+  const external = /^(tel:|mailto:|https?:)/.test(href);
+  if (external) {
+    return (
+      <a href={href} className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={href} className={className} onClick={onClick}>
+      {children}
+    </Link>
+  );
+}
 import Logo from "./Logo";
 import LanguageToggle from "./LanguageToggle";
 import { useLanguage } from "../context/LanguageContext";
@@ -127,13 +144,13 @@ export default function Navbar() {
             if (!hasMenu) {
               return (
                 <li key={l.key}>
-                  <a
-                    href={l.href}
+                  <Link
+                    to={l.href}
                     className="group relative block whitespace-nowrap rounded-lg px-3 py-2 text-[13px] font-semibold text-gray-700 transition hover:text-brand-red"
                   >
                     {l.label}
                     <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-brand-red transition-transform duration-300 group-hover:scale-x-100" />
-                  </a>
+                  </Link>
                 </li>
               );
             }
@@ -157,18 +174,18 @@ export default function Navbar() {
 
                 {isOpen && (
                   <div className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 overflow-hidden rounded-2xl border border-black/5 bg-white p-2 shadow-lift">
-                    <a
-                      href={l.href}
+                    <Link
+                      to={l.href}
                       onClick={() => setOpenMenu(null)}
                       className="flex items-center justify-between rounded-xl bg-brand-cream px-3 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-red transition hover:bg-brand-red hover:text-white"
                     >
                       {l.label}
                       <ArrowUpRight size={13} />
-                    </a>
+                    </Link>
                     <ul className="mt-1 max-h-80 overflow-y-auto">
                       {dropdowns[l.key].map((d) => (
                         <li key={d.label}>
-                          <a
+                          <SmartLink
                             href={d.href}
                             onClick={() => setOpenMenu(null)}
                             className="block rounded-xl px-3 py-2 transition hover:bg-brand-cream"
@@ -182,7 +199,7 @@ export default function Navbar() {
                                 {d.desc}
                               </span>
                             )}
-                          </a>
+                          </SmartLink>
                         </li>
                       ))}
                     </ul>
@@ -197,12 +214,12 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-2.5">
           <LanguageToggle />
 
-          <a
-            href={`${base}#contact`}
+          <Link
+            to={`${base}#contact`}
             className="btn-primary hidden !px-4 !py-2.5 !text-[13px] sm:inline-flex"
           >
             {t.nav.cta} <ArrowUpRight size={15} />
-          </a>
+          </Link>
 
           <button
             className="rounded-xl border border-black/10 bg-white p-2 text-brand-black transition hover:border-brand-red/30 hover:text-brand-red lg:hidden"
@@ -229,14 +246,14 @@ export default function Navbar() {
             if (!hasMenu) {
               return (
                 <li key={l.key}>
-                  <a
-                    href={l.href}
+                  <Link
+                    to={l.href}
                     onClick={() => setOpen(false)}
                     className="flex items-center justify-between rounded-xl px-2 py-3 text-sm font-semibold text-gray-700 transition hover:bg-brand-cream hover:text-brand-red"
                   >
                     {l.label}
                     <ArrowUpRight size={15} className="text-gray-400" />
-                  </a>
+                  </Link>
                 </li>
               );
             }
@@ -261,24 +278,24 @@ export default function Navbar() {
                 {isOpen && (
                   <ul className="mb-1 ml-2 space-y-1 border-l-2 border-brand-red/20 pl-3">
                     <li>
-                      <a
-                        href={l.href}
+                      <Link
+                        to={l.href}
                         onClick={() => setOpen(false)}
                         className="flex items-center gap-2 rounded-lg px-2 py-2 text-xs font-bold uppercase tracking-wider text-brand-red"
                       >
                         {l.label} <ArrowUpRight size={13} />
-                      </a>
+                      </Link>
                     </li>
                     {dropdowns[l.key].map((d) => (
                       <li key={d.label}>
-                        <a
+                        <SmartLink
                           href={d.href}
                           onClick={() => setOpen(false)}
                           className="flex items-start gap-2 rounded-lg px-2 py-2 text-[13px] font-semibold leading-snug text-gray-700 hover:text-brand-red"
                         >
                           <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red" />
                           {d.label}
-                        </a>
+                        </SmartLink>
                       </li>
                     ))}
                   </ul>
@@ -287,13 +304,13 @@ export default function Navbar() {
             );
           })}
           <li className="pb-3 pt-2">
-            <a
-              href={`${base}#contact`}
+            <Link
+              to={`${base}#contact`}
               onClick={() => setOpen(false)}
               className="btn-primary w-full"
             >
               {t.nav.cta}
-            </a>
+            </Link>
           </li>
         </ul>
       </div>
