@@ -182,6 +182,8 @@
 
 | Live enquiry form failed ("Something went wrong") during manual retest | FIXED (config) | Added missing `VITE_WEB3FORMS_KEY` in Vercel Production env and redeployed; retest now shows success message + WhatsApp link (email delivery still needs inbox confirmation) |
 
+| SEO metadata on live pointed to wrong domain (`zulhaiqalresources.online`) / broken OG image / missing canonical (and local title had mojibake dashes) | FIXED | Updated `index.html` metadata to production `https://zulhaiqalresources.vercel.app` URLs, added canonical, set `og:image` to reachable `/gallery/hero-specialisation.webp`, fixed title/meta dashes; rebuilt, deployed, pushed (`main`, `99a08fd`) |
+
 ---
 
 ## 6. Deployment / Repo Status
@@ -200,9 +202,9 @@
 ## 7. Remaining Manual Checks (Recommended)
 
 - Confirm the test enquiry email was received in the inbox (Web3Forms delivery) and mark as "received/ignored".
-- Run PageSpeed Insights / Chrome Lighthouse (mobile + desktop) for CWV (INP/LCP/CLS).
+- Run PageSpeed Insights / Chrome Lighthouse (mobile + desktop) for CWV (INP/LCP/CLS). *(Attempted PSI API from shell: 429 rate-limited; `browser.lighthouse` unavailable in this runtime.)*
 - Test on real mobile devices and Safari/Firefox/Edge.
-- Validate social sharing preview (OG title/description/image).
+- Validate social sharing preview rendering in WhatsApp/Facebook/LinkedIn debuggers (OG tags/canonical/image URL were validated as correct/reachable).
 - Client UAT sign-off for final EN/BM content.
 
 ---
