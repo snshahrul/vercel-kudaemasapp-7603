@@ -34,16 +34,18 @@ export default function App() {
   const { fading } = useLanguage();
   const location = useLocation();
 
-  // Smooth scroll to section when URL has a hash (#about, #services, etc.)
+  // Scroll to top on page change, and smooth scroll to section when URL has a hash (#about, #services, etc.)
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace("#", "");
+      window.scrollTo(0, 0);
       const timer = setTimeout(() => {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 50);
       return () => clearTimeout(timer);
     }
+    window.scrollTo(0, 0);
   }, [location.hash, location.pathname]);
 
   return (

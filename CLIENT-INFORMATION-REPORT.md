@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-28 (updated after step-by-step testing)  
+**Report Date:** 2026-12-28 (updated after step-by-step testing, Services navigation fix check, mobile viewport check, and live metadata re-check)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -83,7 +83,8 @@
 ### Step 5 ? Responsive / Layout Check
 **Result: PASS (basic automated check)**
 - No horizontal overflow detected on tested desktop viewport.
-- Manual mobile/tablet device testing still recommended.
+- Mobile viewport check (local preview, 375 px wide): no horizontal overflow on home or service detail page; 5 service cards fit the screen; browser console has no errors. PASS.
+- Real mobile/tablet device testing still recommended.
 
 ### Step 6 ? Cross-Browser Testing
 **Result: PARTIAL**
@@ -110,6 +111,7 @@
 - Canonical added.
 - Placeholder `yourdomain.com` URLs replaced with production URLs.
 - `og:image` set to a real production image URL (`/gallery/hero-specialisation.webp`).
+- Live re-check (2026-12-28): title, meta description, canonical, hreflang (`en`, `ms`, `x-default`) and `og:*` tags are correct; `og:image` (`/gallery/hero-specialisation.webp`) returns HTTP 200 with type `image/webp`. PASS.
 - Social preview validation still recommended.
 
 ### Step 10 ? Security & Basic Technical Checks
@@ -132,7 +134,7 @@
 - Client to confirm final EN/BM copy, images, contact details, and real enquiry flow (Web3Forms email + WhatsApp).
 
 ### Manual #1 ? Real Enquiry Submission (Retest)
-**Result: PASS (site flow) / PARTIAL (delivery confirmation pending)**
+**Result: PASS**
 - Initial test (before fix) failed on live site with: `Something went wrong. Please try again or call 017-367 0403.`
 - Root cause found: `VITE_WEB3FORMS_KEY` was missing in Vercel production env and live bundle did not contain Web3Forms key.
 - Fix applied: added `VITE_WEB3FORMS_KEY` to Vercel Production env and redeployed (`vercel --prod`).
@@ -145,7 +147,17 @@
   - Message: `TEST ENQUIRY (OpenCode browser check) - please ignore. No action required.`
 - UI result after retest: `Thank you! WhatsApp opened with your enquiry. Please press Send in WhatsApp to complete it.` and `Open WhatsApp` link appeared.
 - WhatsApp link generated correctly (wa.me to `60173670403` with prefilled test message).
-- **Still pending manual confirmation:** Web3Forms email was actually received in the inbox (cannot be verified from this environment).
+- **Confirmed (2026-12-28):** Client confirmed the Web3Forms test email was received in the inbox without error.
+
+---
+
+### Step 13 — Services Navigation & Mobile Check (Local Preview)
+**Result: PASS**
+- All 5 service boxes open the detail page at the top of the page (scroll position 0).
+- The back arrow on the detail page returns to the Services section on the home page, not About Us. Works on EN (`/en#services`) and BM (`/bm#services`).
+- Mobile viewport (375 x 812): no horizontal overflow on home or detail page; 5 service cards fit; console has no errors.
+- Live routes re-checked: `/en`, `/bm`, all 5 service detail URLs, `/bm/services/supply`, and an unknown route all return HTTP 200.
+- Note: these two fixes are local only and are not yet deployed or pushed.
 
 ---
 
@@ -183,6 +195,10 @@
 | Live enquiry form failed ("Something went wrong") during manual retest | FIXED (config) | Added missing `VITE_WEB3FORMS_KEY` in Vercel Production env and redeployed; retest now shows success message + WhatsApp link (email delivery still needs inbox confirmation) |
 
 | SEO metadata on live pointed to wrong domain (`zulhaiqalresources.online`) / broken OG image / missing canonical (and local title had mojibake dashes) | FIXED | Updated `index.html` metadata to production `https://zulhaiqalresources.vercel.app` URLs, added canonical, set `og:image` to reachable `/gallery/hero-specialisation.webp`, fixed title/meta dashes; rebuilt, deployed, pushed (`main`, `99a08fd`) |
+| Service detail page opened at the bottom of the page | FIXED (local, not yet deployed/pushed) | `src/App.jsx`: scroll to top on route change; still scrolls to the hash section when the URL has one. Verified in local browser for all 5 service cards. |
+| Service detail back arrow sometimes returned to About Us | FIXED (local, not yet deployed/pushed) | `src/components/ServiceDetail.jsx`: back arrow is now a link to `${base}#services` (EN and BM) instead of browser history back. Verified in local browser. |
+| Mobile viewport check (375 px) | PASS (local) | No horizontal overflow on home or detail page; 5 cards fit; no console errors. Real device testing still pending. |
+| Live metadata re-check | PASS | Title, description, canonical, hreflang and OG tags correct; `og:image` returns HTTP 200. |
 
 ---
 
@@ -196,12 +212,14 @@
 | Recent commits | `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
 | Audit status (local) | `npm audit`: 0 vulnerabilities |
 | Build status (local) | `npm run build`: pass |
+| Pending deploy | Services scroll fix and back-arrow fix are local only (not committed, pushed, or deployed) |
 
 ---
 
 ## 7. Remaining Manual Checks (Recommended)
 
-- Confirm the test enquiry email was received in the inbox (Web3Forms delivery) and mark as "received/ignored".
+- ~~Confirm the test enquiry email was received in the inbox (Web3Forms delivery)~~ — CONFIRMED by client (2026-12-28).
+- Deploy the local Services scroll fix and back-arrow fix, then re-test them on the live site.
 - Run PageSpeed Insights / Chrome Lighthouse (mobile + desktop) for CWV (INP/LCP/CLS). *(Attempted PSI API from shell: 429 rate-limited; `browser.lighthouse` unavailable in this runtime.)*
 - Test on real mobile devices and Safari/Firefox/Edge.
 - Validate social sharing preview rendering in WhatsApp/Facebook/LinkedIn debuggers (OG tags/canonical/image URL were validated as correct/reachable).

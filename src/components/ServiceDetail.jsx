@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import Reveal from "./Reveal";
 import { ArrowLeft, Zap, HardHat, Wrench, Package, Sparkles, Cable } from "lucide-react";
@@ -219,6 +219,7 @@ const SERVICE_PHOTOS = {
 export default function ServiceDetail() {
   const { service } = useParams();
   const { lang } = useLanguage();
+  const base = lang === "bm" ? "/bm" : "/en";
   const data = SCOPE_DATA[service];
   const Icon = icons[Math.max(0, SERVICE_KEYS.indexOf(service))];
 
@@ -260,12 +261,13 @@ export default function ServiceDetail() {
       <div className="pointer-events-none absolute inset-0 bg-grid-light" />
       <div className="container-x relative">
         <div className="mb-8 flex items-center gap-2">
-          <button
-            onClick={() => window.history.back()}
+          <Link
+            to={`${base}#services`}
+            aria-label={lang === "bm" ? "Kembali ke Perkhidmatan" : "Back to Services"}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/20 bg-white text-brand-black hover:bg-brand-red hover:text-white transition-colors"
           >
             <ArrowLeft size={18} />
-          </button>
+          </Link>
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-red text-white shadow-glow">
             <Icon size={20} />
           </div>

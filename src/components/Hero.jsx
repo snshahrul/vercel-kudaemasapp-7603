@@ -111,15 +111,15 @@ export default function Hero() {
 
         {/* Visual */}
         <Reveal delay={180} className="relative hidden md:block">
-          <div className="relative">
+          <div className="relative pl-6 pr-5 pt-5">
             {/* Offset red frame */}
-            <div className="absolute -right-4 -top-4 h-full w-full rounded-4xl border border-brand-red/50" />
+            <div className="absolute bottom-5 left-10 right-0 top-0 rounded-4xl border border-brand-red/50" />
 
             <div className="relative overflow-hidden rounded-4xl shadow-lift ring-1 ring-white/10">
               <img
                 src="/gallery/hero-specialisation.webp"
                 alt={h.feature.title}
-                className="h-[460px] w-full object-cover lg:h-[520px]"
+                className="block h-[460px] w-full object-cover object-center lg:h-[520px]"
                 decoding="async"
                 fetchPriority="high"
                 loading="eager"
@@ -142,7 +142,7 @@ export default function Hero() {
             </div>
 
             {/* Floating badge */}
-            <div className="absolute -left-5 top-8 flex items-center gap-3 rounded-2xl border border-white/10 bg-brand-red px-4 py-3 shadow-glow">
+            <div className="absolute left-0 top-12 z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-brand-red px-4 py-3 shadow-glow">
               <ShieldCheck size={22} />
               <div className="leading-tight">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-red-100">
