@@ -1,9 +1,10 @@
 import { Zap, HardHat, Wrench, Package, Sparkles, Cable, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../i18n/translations";
 import { Link } from "react-router-dom";
 import Reveal from "./Reveal";
 
-const icons = [Zap, HardHat, Wrench, Package, Sparkles, Cable];
+const icons = [Zap, HardHat, Wrench, Package, Sparkles];
 
 function slugify(text) {
   return text
@@ -49,7 +50,9 @@ export default function Services() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {s.items.map((item, i) => {
             const Icon = icons[i];
-            const slug = slugify(item.title);
+            // Always use the English title for the link, so both languages open the same detail page.
+            const enTitle = translations.en.services.items[i]?.title || item.title;
+            const slug = slugify(enTitle);
             return (
               <Reveal key={item.title} delay={(i % 3) * 90}>
                 <Link

@@ -7,9 +7,9 @@ const icons = [Zap, HardHat, Wrench, Package, Sparkles, Cable];
 
 // Detailed scope of work for each service (bilingual)
 const SCOPE_DATA = {
-  "electrical-wiring": {
+  "electrical-engineering-work": {
     en: {
-      title: "Electrical Wiring",
+      title: "Electrical Engineering Work",
       items: [
         "New service upgrades",
         "Interior lighting design and installation",
@@ -33,7 +33,7 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Pendawaian Elektrik",
+      title: "Kerja Kejuruteraan Elektrik",
       items: [
         "Naik taraf perkhidmatan baharu",
         "Rekabesan dan pemasangan penangga lampu dalaman",
@@ -57,59 +57,9 @@ const SCOPE_DATA = {
       ],
     },
   },
-  "electrical-work": {
+  "civil-engineering-work": {
     en: {
-      title: "Electrical Work",
-      items: [
-        "New service upgrades",
-        "Interior lighting design and installation",
-        "Recessed lighting",
-        "Inspection / Code violations repaired",
-        "Fuse to circuit breaker upgrades",
-        "240 wiring for dryers, ranges and air conditioners",
-        "Attic roof & gable fans",
-        "New circuit wiring and outlets",
-        "Hot tubs / Spas",
-        "Exhaust fans and electric heating",
-        "Whole house surge protection",
-        "Remodel and custom home additions",
-        "GFCI Receptacles",
-        "Custom lighting controls / dimmers",
-        "Motion sensors / Security lights",
-        "Telephone and cable repairs",
-        "Tele-data wiring",
-        "Surge suppressors and lightning arrestors",
-        "Preventative maintenance",
-      ],
-    },
-    bm: {
-      title: "Kerja Elektrik",
-      items: [
-        "Naik taraf perkhidmatan baharu",
-        "Rekabesan dan pemasangan penangga lampu dalaman",
-        "Lampu reses",
-        "Pemeriksaan / pelanggaran kod diperbaiki",
-        "Naik taraf pelunguz kepada pemutus litar",
-        "Pendawaian 240 untuk penyerang, renge dan penyenyah udara",
-        "Fan atap & gable loteng",
-        "Pendawaian litar baharu dan soket keluar",
-        "Kolam air panas / Spa",
-        "Fan sisa dan pemanas elektrik",
-        "Perlindungan luncutan keseluruhan rumah",
-        "Renovasi dan tambahan rumah custom",
-        "Resep GFCI",
-        "Kawalan lampu custom / pemeram",
-        "Sensor gerak / lampu selamatan",
-        "Pem telefon dan kabel",
-        "Pendawaian tele-data",
-        "Penindas luncutan dan penangkap petir",
-        "Penyelenggaran pencegahan",
-      ],
-    },
-  },
-  "civil-works": {
-    en: {
-      title: "Civil Works",
+      title: "Civil Engineering Work",
       items: [
         "Renovation and minor construction works",
         "Structural maintenance and repair",
@@ -123,7 +73,7 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Kerja Sivil",
+      title: "Kerja Kejuruteraan Awam",
       items: [
         "Kerja ubah suai dan pembinaan kecil",
         "Penyelenggaraan dan pembaikan struktur",
@@ -154,32 +104,6 @@ const SCOPE_DATA = {
         "Perkhidmatan Baiduri, Pemasangan, Pergantian & Penyelenggaraan Sistem Udara Sejuk Industri, Komersial & Kediaman",
         "Perkhidmatan Baiduri, Pemasangan, Pergantian & Penyelenggaraan Sistem Pendingin Industri, Komersial & Kediaman",
         "Perkhidmatan Penyinggaran, Pemasangan, Pergantian & Penyelenggaraan Pompa & Motor Bangunan Komersil & Industri.",
-      ],
-    },
-  },
-  mechanical: {
-    en: {
-      title: "Mechanical",
-      items: [
-        "Installation of mechanical systems",
-        "HVAC system maintenance",
-        "Pump and motor servicing",
-        "Ventilation and exhaust systems",
-        "Industrial machinery maintenance",
-        "Mechanical equipment repair",
-        "Preventative maintenance programmes",
-      ],
-    },
-    bm: {
-      title: "Mekanikal",
-      items: [
-        "Pemasangan sistem mekanikal",
-        "Penyelenggaraan sistem HVAC",
-        "Servis pompa dan motor",
-        "Sistem ventilasi dan pengap",
-        "Penyelenggaraan mesin industri",
-        "Pemerkataan peralatan mekanikal",
-        "Program penyelenggaran pencegahan",
       ],
     },
   },
@@ -235,7 +159,7 @@ const SCOPE_DATA = {
       ],
     },
   },
-  "electrical-equipment": {
+  "electrical-equipment-accessories": {
     en: {
       title: "Electrical Equipment & Accessories",
       items: [
@@ -263,12 +187,32 @@ const SCOPE_DATA = {
   },
 };
 
+// Service slugs in card order. Services.jsx builds the slug from the English title.
+const SERVICE_KEYS = [
+  "electrical-engineering-work",
+  "civil-engineering-work",
+  "mechanical-engineering-work",
+  "supply",
+  "cleaning-services",
+  "electrical-equipment-accessories",
+];
+
+// Side photos for some detail pages. "left" puts the photo before the list on mobile.
+const SERVICE_PHOTOS = {
+  "electrical-engineering-work": [
+    { src: "/gallery/electrical.jpg", alt: "Electrical wiring work", side: "left", height: "h-[500px]" },
+  ],
+  "mechanical-engineering-work": [
+    { src: "/gallery/ps2.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
+    { src: "/gallery/ps3.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
+  ],
+};
+
 export default function ServiceDetail() {
   const { service } = useParams();
-  const { t, lang } = useLanguage();
+  const { lang } = useLanguage();
   const data = SCOPE_DATA[service];
-  const iconIndex = ["electrical-work", "civil-works", "mechanical-engineering-work", "mechanical", "supply", "cleaning-services", "electrical-equipment"].indexOf(service);
-  const Icon = icons[Math.max(0, iconIndex)];
+  const Icon = icons[Math.max(0, SERVICE_KEYS.indexOf(service))];
 
   if (!data) {
     return (
@@ -284,6 +228,24 @@ export default function ServiceDetail() {
   }
 
   const c = data[lang];
+  const photos = SERVICE_PHOTOS[service] || [];
+  const leftPhotos = photos.filter((p) => p.side === "left");
+  const rightPhotos = photos.filter((p) => p.side === "right");
+
+  const renderPhotos = (list) =>
+    list.length > 0 && (
+      <div className="space-y-4">
+        {list.map((photo, idx) => (
+          <div key={idx} className={`relative ${photo.height} rounded-4xl overflow-hidden border border-brand-sand bg-white shadow-soft`}>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+    );
 
   return (
     <section className="relative overflow-hidden bg-brand-cream section-pad">
@@ -314,27 +276,9 @@ export default function ServiceDetail() {
           </p>
         </Reveal>
 
-        {service === "electrical-wiring" || service === "electrical-work" ? (
-          <div className="mt-12 grid gap-8 lg:grid-cols-2 items-start">
-            <div className="relative h-[500px] rounded-4xl overflow-hidden border border-brand-sand bg-white shadow-soft">
-              <img
-                src="/gallery/electrical.jpg"
-                alt="Electrical wiring work"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </div>
-            <div className="space-y-3">
-              <ul className="list-disc list-inside space-y-3 text-gray-600 leading-relaxed">
-                {c.items.map((item, i) => (
-                  <li key={i} className="text-base">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-12 max-w-2xl space-y-3">
+        <div className={`mt-12 ${photos.length ? "grid gap-8 lg:grid-cols-2 items-start" : "max-w-2xl"}`}>
+          {renderPhotos(leftPhotos)}
+          <div className="space-y-3">
             <ul className="list-disc list-inside space-y-3 text-gray-600 leading-relaxed">
               {c.items.map((item, i) => (
                 <li key={i} className="text-base">
@@ -343,7 +287,8 @@ export default function ServiceDetail() {
               ))}
             </ul>
           </div>
-        )}
+          {renderPhotos(rightPhotos)}
+        </div>
       </div>
     </section>
   );
