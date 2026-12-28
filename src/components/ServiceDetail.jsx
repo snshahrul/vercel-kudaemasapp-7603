@@ -210,6 +210,10 @@ const SERVICE_PHOTOS = {
     { src: "/gallery/ac1.jpeg", alt: "Supply - air conditioning", side: "right", height: "h-[320px]" },
     { src: "/gallery/electrical assessories.jpeg", alt: "Electrical accessories supply", side: "right", height: "h-[320px]" },
   ],
+  "cleaning-services": [
+    { src: "/gallery/cl1.jpeg", alt: "Cleaning services work", side: "right", height: "h-[320px]" },
+    { src: "/gallery/cl2.jpeg", alt: "Cleaning services work", side: "right", height: "h-[320px]" },
+  ],
 };
 
 export default function ServiceDetail() {
