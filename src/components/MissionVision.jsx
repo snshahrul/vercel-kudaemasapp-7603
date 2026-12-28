@@ -17,7 +17,7 @@ export default function MissionVision() {
           src="/gallery/mission-vision.jpeg"
           alt=""
           className="absolute inset-0 w-full h-full object-cover opacity-35"
-        />
+         decoding="async" />
       </div>
 
       <div className="container-x relative">

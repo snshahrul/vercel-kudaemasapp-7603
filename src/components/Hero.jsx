@@ -120,6 +120,11 @@ export default function Hero() {
                 src="/gallery/hero-specialisation.webp"
                 alt={h.feature.title}
                 className="h-[460px] w-full object-cover lg:h-[520px]"
+                decoding="async"
+                fetchPriority="high"
+                loading="eager"
+                width="1200"
+                height="800"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
 
@@ -156,6 +161,10 @@ export default function Hero() {
               src="/gallery/hero-specialisation.webp"
               alt={h.feature.title}
               className="h-64 w-full object-cover"
+              decoding="async"
+              loading="lazy"
+              width="1200"
+              height="800"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
             <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-md">

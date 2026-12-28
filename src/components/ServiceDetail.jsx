@@ -249,7 +249,7 @@ export default function ServiceDetail() {
               src={photo.src}
               alt={photo.alt}
               className="absolute inset-0 w-full h-full object-cover"
-            />
+             decoding="async" />
           </div>
         ))}
       </div>

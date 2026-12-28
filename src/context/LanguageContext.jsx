@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { createContext, useContext, useEffect, useState, useCallback, startTransition } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { translations } from "../i18n/translations";
 
@@ -47,14 +47,15 @@ export function LanguageProvider({ children }) {
     if (lang === "en" && !isEN) navigate("/en" + stripPrefix(location.pathname) + location.search, { replace: true });
   }, [lang, location.pathname, location.search, navigate]);
 
-  // Language switch with fade
+  // Language switch with fade (defer non-urgent work to avoid blocking INP)
   const setLang = useCallback((next) => {
     if (next === lang) return;
     setFading(true);
-    setTimeout(() => {
-      setLangState(next);
-      setFading(false);
-      window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    window.setTimeout(() => {
+      startTransition(() => {
+        setLangState(next);
+        setFading(false);
+      });
     }, 180);
   }, [lang]);
 

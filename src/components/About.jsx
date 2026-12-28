@@ -65,7 +65,7 @@ export default function About() {
                 src="/gallery/about-zr.png"
                 alt="Zulhaiqal Resources team at work"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-              />
+               decoding="async" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
               <div className="relative flex h-full w-full flex-col items-center justify-end p-8 text-center text-white">
@@ -73,7 +73,7 @@ export default function About() {
                   src="/logo.png"
                   alt="Zulhaiqal Resources logo"
                   className="mb-2 h-12 w-auto drop-shadow-lg"
-                />
+                 decoding="async" />
                 <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.3em] drop-shadow">
                   Zulhaiqal Resources
                 </p>

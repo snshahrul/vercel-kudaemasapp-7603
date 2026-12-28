@@ -38,7 +38,7 @@ export default function Contact() {
     });
 
     // Open WhatsApp in a new tab (triggered by the click, so pop-ups are usually allowed)
-    const win = window.open(waUrl, "_blank");
+    const win = window.open(waUrl, "_blank", "noopener,noreferrer");
     if (win) win.opener = null;
     const waOpened = !!win;
 

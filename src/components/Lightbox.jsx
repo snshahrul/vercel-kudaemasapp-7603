@@ -66,6 +66,7 @@ export default function Lightbox({ items, index, onClose, onPrev, onNext, labels
             src={item.src}
             alt={item.caption}
             className="max-h-full max-w-full object-contain"
+            decoding="async"
             onError={(e) => (e.currentTarget.style.display = "none")}
           />
         </div>

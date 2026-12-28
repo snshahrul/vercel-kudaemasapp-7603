@@ -34,6 +34,8 @@ export default function Gallery() {
                   src={item.src}
                   alt={item.caption}
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   onError={(e) => (e.currentTarget.style.display = "none")}
                   className="relative h-full w-full object-cover transition duration-700 group-hover:scale-110"
                 />
