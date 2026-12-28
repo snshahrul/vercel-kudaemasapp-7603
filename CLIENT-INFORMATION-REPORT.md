@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-28  
+**Report Date:** 2026-12-28 (updated after step-by-step testing)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -16,12 +16,12 @@
 | Established | 10 May 2019 |
 | SSM Registration | 201903136886 (SA0516846-P) |
 | CIDB Registration | 0120240813-WP141677 (Grade G1) |
-| CIDB Grades / Categories | B – BO4, CE – CE21, ME – M15 |
+| CIDB Grades / Categories | B ? BO4, CE ? CE21, ME ? M15 |
 | KKM (MOF) Registration | 357-0002409681 |
 | Office Address | Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur |
 | Phone / WhatsApp | 017-367 0403 (+60 17-367 0403) |
 | Email | zulhaiqalresources01@gmail.com |
-| Bank Details | CIMB Bank — 8604662686 (ZULHAIQAL RESOURCES) |
+| Bank Details | CIMB Bank ? 8604662686 (ZULHAIQAL RESOURCES) |
 | Website | https://zulhaiqalresources.vercel.app |
 | Languages | English (EN) and Bahasa Melayu (BM) |
 
@@ -44,47 +44,125 @@
 
 ---
 
-## 3. Website Pages / Sections Checked
+## 3. Step-by-Step Test Results
+
+### Step 1 ? Smoke Test (Live)
+**Result: PASS**
+- Live site loads (`/en`).
+- No browser console errors observed (error level).
+- Hero/title/navigation/service cards/contact form/WhatsApp link render.
+
+### Step 2 ? Functional Testing
+**Result: PASS (with note)**
+- EN/BM routes work (`/en`, `/bm`).
+- Service detail routes work (all 5 services, EN; sampled BM pages).
+- Direct detail URL load works (SPA rewrite).
+- Unknown route fallback works (`/en/does-not-exist` -> `/en`).
+- Contact links validated: `tel:+60173670403`, `mailto:zulhaiqalresources01@gmail.com`, `wa.me/60173670403`.
+- Contact form fields accept input and required validation attributes are present.
+- **Not executed:** real enquiry submission (to avoid sending real WhatsApp/email).
+
+**Note:** Form currently requires Company and Service fields (confirm intended).
+
+### Step 3 ? Content & Localization (EN/BM)
+**Result: PASS (spot-checked)**
+- EN/BM content renders and switches correctly.
+- Service detail content/photos matched on tested EN/BM pages.
+- Company details (SSM/CIDB/KKM/address/contact/bank) present on site.
+- Final word-by-word BM/EN client sign-off still recommended.
+
+### Step 4 ? UI / Visual Testing
+**Result: PASS (spot-checked)**
+- 5 service boxes displayed; last 2 centered.
+- Detail page photos load:
+  - Mechanical: `ps2.webp`, `ps3.webp`
+  - Supply: `ac1.jpeg`, `electrical assessories.jpeg`
+  - Cleaning: `cl1.jpeg`, `cl2.jpeg`
+- Gallery images load (lazy-loaded on scroll).
+
+### Step 5 ? Responsive / Layout Check
+**Result: PASS (basic automated check)**
+- No horizontal overflow detected on tested desktop viewport.
+- Manual mobile/tablet device testing still recommended.
+
+### Step 6 ? Cross-Browser Testing
+**Result: PARTIAL**
+- Tested in OpenCode browser (Chromium-based): PASS.
+- Manual testing still needed: Safari (macOS/iOS), Firefox, Edge, Android Chrome.
+
+### Step 7 ? Performance Testing
+**Result: PARTIAL**
+- `npm run build` passes.
+- INP improvement fixes applied (throttled scroll handler, shared reveal observer, deferred language state update, image loading/decoding hints).
+- Lighthouse not available in this browser runtime; manual PageSpeed Insights / Vercel Speed Insights / Chrome Lighthouse still needed.
+
+### Step 8 ? Accessibility (Basic Check)
+**Result: PASS (basic)**
+- `html lang` present (`en` on EN page).
+- No unnamed buttons/links detected by automated DOM check.
+- Heading structure present.
+- One decorative image uses empty alt (`mission-vision.jpeg`) which is acceptable for decorative background use.
+
+### Step 9 ? SEO & Metadata
+**Result: PASS (after fix)**
+- Title/meta description present and correct.
+- Hreflang tags present.
+- Canonical added.
+- Placeholder `yourdomain.com` URLs replaced with production URLs.
+- `og:image` set to a real production image URL (`/gallery/hero-specialisation.webp`).
+- Social preview validation still recommended.
+
+### Step 10 ? Security & Basic Technical Checks
+**Result: PASS**
+- `npm audit`: 0 vulnerabilities.
+- `npm run build`: passes.
+- `public/access.txt` is ignored and not tracked by git (local file still exists; keep private/delete when no longer needed).
+- SPA rewrites/direct route load confirmed.
+
+### Step 11 ? Regression Testing
+**Result: PASS (key fixes)**
+- Enquiry form UI works.
+- Service detail routing works (including direct URL).
+- Service box 06 remains removed (5 cards).
+- Mechanical/Supply/Cleaning photos load.
+- EN/BM toggle works.
+
+### Step 12 ? UAT (Client Acceptance)
+**Result: PENDING**
+- Client to confirm final EN/BM copy, images, contact details, and real enquiry flow (Web3Forms email + WhatsApp).
+
+---
+
+## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
 |---|---|---|
-| Home (EN) | https://zulhaiqalresources.vercel.app/en | ✅ Loads correctly |
-| Home (BM) | https://zulhaiqalresources.vercel.app/bm/ | ✅ Loads correctly, BM content displays |
-| Services section | Home → #services | ✅ 5 service cards displayed; last 2 cards centered |
-| Electrical detail | /en/services/electrical-engineering-work | ✅ Page loads (link verified) |
-| Civil detail | /en/services/civil-engineering-work | ✅ Page loads (link verified) |
-| Mechanical detail | /en/services/mechanical-engineering-work | ✅ Loads; 2 photos displayed (`ps2.webp`, `ps3.webp`) |
-| Supply detail | /en/services/supply | ✅ Loads; 2 photos displayed (`ac1.jpeg`, `electrical assessories.jpeg`) |
-| Cleaning Services detail | /en/services/cleaning-services | ✅ Loads; 2 photos displayed (`cl1.jpeg`, `cl2.jpeg`) |
-| BM Mechanical detail | /bm/services/mechanical-engineering-work | ✅ BM heading/content/photos display correctly |
-| Gallery | Home → #gallery | ✅ Images load (including lazy-loaded gallery images) |
-| Contact section | Home → #contact | ✅ Form renders (Name, Company, Email, Phone, Service, Message, Send Enquiry) |
-| WhatsApp CTA | Floating/contact links | ✅ WhatsApp link/button present (not submitted) |
-| Language toggle | EN/BM | ✅ Switches language/routes correctly |
+| Home (EN) | https://zulhaiqalresources.vercel.app/en | PASS |
+| Home (BM) | https://zulhaiqalresources.vercel.app/bm/ | PASS |
+| Services section | Home -> #services | PASS (5 cards; last 2 centered) |
+| Electrical detail | /en/services/electrical-engineering-work | PASS |
+| Civil detail | /en/services/civil-engineering-work | PASS |
+| Mechanical detail | /en/services/mechanical-engineering-work | PASS (2 photos load) |
+| Supply detail | /en/services/supply | PASS (2 photos load) |
+| Cleaning Services detail | /en/services/cleaning-services | PASS (2 photos load) |
+| BM Supply detail | /bm/services/supply | PASS |
+| BM Cleaning detail | /bm/services/cleaning-services | PASS |
+| BM Mechanical detail | /bm/services/mechanical-engineering-work | PASS |
+| Gallery | Home -> #gallery | PASS (images load/lazy-load) |
+| Contact section | Home -> #contact | PASS (form renders; submission not sent) |
+| WhatsApp CTA | Floating/contact links | PASS (link present) |
+| Language toggle | EN/BM | PASS |
 
 ---
 
-## 4. Technical / Browser Test Results
-
-| Check | Result | Notes |
-|---|---|---|
-| Console errors (home page load) | ✅ No console errors observed | Checked via browser console (error level) |
-| Page title (live) | ✅ Correct | "ZULHAIQAL RESOURCES — Electrical, Mechanical & Civil Contractor G1 \| Kuala Lumpur" |
-| Meta description (live) | ✅ Correct | Contains CIDB G1/KKM/SSM and service summary |
-| Service card count | ✅ 5 cards | Matches requested removal of box 06 |
-| Service detail images (tested pages) | ✅ Loaded | Mechanical/Supply/Cleaning detail images returned `complete` with valid natural dimensions |
-| Gallery images | ✅ Loaded | Gallery images load when scrolled into view (lazy loading) |
-| Contact form UI | ✅ Renders | Submission not executed during test (to avoid sending real enquiry) |
-| Navigation/routing | ✅ Working | EN/BM routes and service detail routes resolve correctly |
-
----
-
-## 5. Issues Found & Fixed During This Check
+## 5. Issues Found & Fixed During Testing
 
 | Issue | Status | Fix |
 |---|---|---|
-| Page title/meta/OG description showed `?` instead of em dash (`—`) | ✅ Fixed | Updated `index.html`, rebuilt, deployed to Vercel, pushed to GitHub (`main`, commit `dfa66e4`) |
-| INP (Interaction to Next Paint) risk areas (earlier Vercel comment request) | ✅ Improved | Throttled navbar scroll handler (rAF), shared `IntersectionObserver` for reveal animations, deferred language-switch state update with `startTransition`, removed always-on `will-change`, added image decoding/loading hints; deployed + pushed (`main`, commit `27c62f5`) |
+| Page title/meta/OG description showed `?` instead of em dash (`?`) | FIXED | Updated `index.html`, rebuilt, deployed, pushed (`main`, `dfa66e4`) |
+| INP risk areas (scroll/render work) | IMPROVED | Throttled navbar scroll handler (rAF), shared `IntersectionObserver` for reveals, deferred language switch with `startTransition`, removed always-on `will-change`, image loading/decoding hints; deployed/pushed (`main`, `27c62f5`) |
+| SEO metadata placeholders (`yourdomain.com`) / missing canonical | FIXED | Replaced with production URLs, added canonical, set real `og:image`; built/deployed/pushed (`main`, `d9783cf`) |
+| GitHub Dependabot vulnerabilities (reported on push) | FIXED (code) | Upgraded `vite` and `react-router-dom`, updated lockfile, `npm audit` now 0 vulnerabilities, build passes; pushed (`main`, `c27efda`) |
 
 ---
 
@@ -95,18 +173,19 @@
 | GitHub Repo | https://github.com/snshahrul/vercel-kudaemasapp-7603 (branch: `main`) |
 | Vercel Project | `zulhaiqalresources` |
 | Production URL | https://zulhaiqalresources.vercel.app |
-| Latest pushed commits (this session) | `27c62f5` Improve INP: throttle scroll, defer UI updates, optimize images; `dfa66e4` Fix em dash in page title and meta tags |
-| Working tree note | Local uncommitted gallery files exist (`public/gallery/cl2.jpeg`, `public/gallery/ps3.webp`, `public/gallery/ps3.png`) — left untouched |
+| Recent commits | `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
+| Audit status (local) | `npm audit`: 0 vulnerabilities |
+| Build status (local) | `npm run build`: pass |
 
 ---
 
-## 7. Recommendations (Optional Next Steps)
+## 7. Remaining Manual Checks (Recommended)
 
-- **Replace placeholder OG image/domain** in `index.html` (`https://yourdomain.com/...`) with the real domain and a real `og-image.jpg` for better social sharing/SEO.
-- **Submit a real test enquiry** (controlled) to confirm Web3Forms email delivery end-to-end in production (WhatsApp open was not triggered by automated test submission).
-- **Run Vercel Speed Insights / Lighthouse** after deployment propagates to confirm INP improvement on real-user/mobile data.
-- **Review GitHub Dependabot alerts** (14 vulnerabilities reported on GitHub; not changed in this session).
+- Submit one real test enquiry on production (confirm Web3Forms email received and WhatsApp flow works end-to-end).
+- Run PageSpeed Insights / Chrome Lighthouse (mobile + desktop) for CWV (INP/LCP/CLS).
+- Test on real mobile devices and Safari/Firefox/Edge.
+- Validate social sharing preview (OG title/description/image).
+- Client UAT sign-off for final EN/BM content.
 
 ---
-
 *End of report.*
