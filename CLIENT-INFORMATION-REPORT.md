@@ -60,7 +60,7 @@
 - Unknown route fallback works (`/en/does-not-exist` -> `/en`).
 - Contact links validated: `tel:+60173670403`, `mailto:zulhaiqalresources01@gmail.com`, `wa.me/60173670403`.
 - Contact form fields accept input and required validation attributes are present.
-- **Not executed:** real enquiry submission (to avoid sending real WhatsApp/email).
+- Real enquiry submission was tested (see Step 12 / Manual #1 retest).
 
 **Note:** Form currently requires Company and Service fields (confirm intended).
 
@@ -131,6 +131,22 @@
 **Result: PENDING**
 - Client to confirm final EN/BM copy, images, contact details, and real enquiry flow (Web3Forms email + WhatsApp).
 
+### Manual #1 ? Real Enquiry Submission (Retest)
+**Result: PASS (site flow) / PARTIAL (delivery confirmation pending)**
+- Initial test (before fix) failed on live site with: `Something went wrong. Please try again or call 017-367 0403.`
+- Root cause found: `VITE_WEB3FORMS_KEY` was missing in Vercel production env and live bundle did not contain Web3Forms key.
+- Fix applied: added `VITE_WEB3FORMS_KEY` to Vercel Production env and redeployed (`vercel --prod`).
+- Retest submitted with defaults (email adjusted to `test.opencode.zr@gmail.com` due to browser email validation for `+` alias):
+  - Name: `Test OpenCode`
+  - Company: `Test Company`
+  - Email: `test.opencode.zr@gmail.com`
+  - Phone: `0123456789`
+  - Service: `Electrical Engineering Work`
+  - Message: `TEST ENQUIRY (OpenCode browser check) - please ignore. No action required.`
+- UI result after retest: `Thank you! WhatsApp opened with your enquiry. Please press Send in WhatsApp to complete it.` and `Open WhatsApp` link appeared.
+- WhatsApp link generated correctly (wa.me to `60173670403` with prefilled test message).
+- **Still pending manual confirmation:** Web3Forms email was actually received in the inbox (cannot be verified from this environment).
+
 ---
 
 ## 4. Website Pages / Sections Checked (Summary)
@@ -164,6 +180,8 @@
 | SEO metadata placeholders (`yourdomain.com`) / missing canonical | FIXED | Replaced with production URLs, added canonical, set real `og:image`; built/deployed/pushed (`main`, `d9783cf`) |
 | GitHub Dependabot vulnerabilities (reported on push) | FIXED (code) | Upgraded `vite` and `react-router-dom`, updated lockfile, `npm audit` now 0 vulnerabilities, build passes; pushed (`main`, `c27efda`) |
 
+| Live enquiry form failed ("Something went wrong") during manual retest | FIXED (config) | Added missing `VITE_WEB3FORMS_KEY` in Vercel Production env and redeployed; retest now shows success message + WhatsApp link (email delivery still needs inbox confirmation) |
+
 ---
 
 ## 6. Deployment / Repo Status
@@ -181,7 +199,7 @@
 
 ## 7. Remaining Manual Checks (Recommended)
 
-- Submit one real test enquiry on production (confirm Web3Forms email received and WhatsApp flow works end-to-end).
+- Confirm the test enquiry email was received in the inbox (Web3Forms delivery) and mark as "received/ignored".
 - Run PageSpeed Insights / Chrome Lighthouse (mobile + desktop) for CWV (INP/LCP/CLS).
 - Test on real mobile devices and Safari/Firefox/Edge.
 - Validate social sharing preview (OG title/description/image).
