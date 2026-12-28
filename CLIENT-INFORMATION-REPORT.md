@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-28 (updated after step-by-step testing, Services navigation fix check, mobile viewport check, and live metadata re-check)  
+**Report Date:** 2026-12-28 (updated after step-by-step testing, Services navigation fix deploy and live verification, mobile viewport check, and live metadata re-check)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -151,13 +151,16 @@
 
 ---
 
-### Step 13 — Services Navigation & Mobile Check (Local Preview)
+### Step 13 — Services Navigation & Mobile Check (Local Preview, then Live)
 **Result: PASS**
 - All 5 service boxes open the detail page at the top of the page (scroll position 0).
 - The back arrow on the detail page returns to the Services section on the home page, not About Us. Works on EN (`/en#services`) and BM (`/bm#services`).
 - Mobile viewport (375 x 812): no horizontal overflow on home or detail page; 5 service cards fit; console has no errors.
 - Live routes re-checked: `/en`, `/bm`, all 5 service detail URLs, `/bm/services/supply`, and an unknown route all return HTTP 200.
-- Note: these two fixes are local only and are not yet deployed or pushed.
+- **Deployed and verified on live site (2026-12-28):** commits `2c84103` (scroll and back-arrow fix) and `597c3ea` (instant-scroll follow-up). Both `zulhaiqalresources.vercel.app` and `www.zulhaiqalresources.online` serve the new bundle (`index-BUkXboM2.js`).
+- Live browser check, EN: Supply card opened `/en/services/supply` at scroll 0 at once; back arrow returned to `/en#services` with the Services section at the top (below the menu bar).
+- Live browser check, BM: Supply card opened `/bm/services/supply` at scroll 0; back arrow returned to `/bm#services` with the Services section at the top.
+- Instant-scroll follow-up: the site uses smooth scrolling, so the first deploy animated the jump to top slowly. The follow-up uses instant scroll on route change, so the detail page lands at the top at once.
 
 ---
 
@@ -195,8 +198,8 @@
 | Live enquiry form failed ("Something went wrong") during manual retest | FIXED (config) | Added missing `VITE_WEB3FORMS_KEY` in Vercel Production env and redeployed; retest now shows success message + WhatsApp link (email delivery still needs inbox confirmation) |
 
 | SEO metadata on live pointed to wrong domain (`zulhaiqalresources.online`) / broken OG image / missing canonical (and local title had mojibake dashes) | FIXED | Updated `index.html` metadata to production `https://zulhaiqalresources.vercel.app` URLs, added canonical, set `og:image` to reachable `/gallery/hero-specialisation.webp`, fixed title/meta dashes; rebuilt, deployed, pushed (`main`, `99a08fd`) |
-| Service detail page opened at the bottom of the page | FIXED (local, not yet deployed/pushed) | `src/App.jsx`: scroll to top on route change; still scrolls to the hash section when the URL has one. Verified in local browser for all 5 service cards. |
-| Service detail back arrow sometimes returned to About Us | FIXED (local, not yet deployed/pushed) | `src/components/ServiceDetail.jsx`: back arrow is now a link to `${base}#services` (EN and BM) instead of browser history back. Verified in local browser. |
+| Service detail page opened at the bottom of the page | FIXED (deployed, verified live) | `src/App.jsx`: scroll to top on route change; still scrolls to the hash section when the URL has one. Follow-up (`597c3ea`) uses instant scroll so the page lands at top at once. Verified on live site (EN and BM). |
+| Service detail back arrow sometimes returned to About Us | FIXED (deployed, verified live) | `src/components/ServiceDetail.jsx`: back arrow is now a link to `${base}#services` (EN and BM) instead of browser history back. Verified on live site (EN and BM). |
 | Mobile viewport check (375 px) | PASS (local) | No horizontal overflow on home or detail page; 5 cards fit; no console errors. Real device testing still pending. |
 | Live metadata re-check | PASS | Title, description, canonical, hreflang and OG tags correct; `og:image` returns HTTP 200. |
 
@@ -209,17 +212,17 @@
 | GitHub Repo | https://github.com/snshahrul/vercel-kudaemasapp-7603 (branch: `main`) |
 | Vercel Project | `zulhaiqalresources` |
 | Production URL | https://zulhaiqalresources.vercel.app |
-| Recent commits | `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
+| Recent commits | `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
 | Audit status (local) | `npm audit`: 0 vulnerabilities |
 | Build status (local) | `npm run build`: pass |
-| Pending deploy | Services scroll fix and back-arrow fix are local only (not committed, pushed, or deployed) |
+| Services navigation fixes | Deployed and verified live (commits `2c84103` and `597c3ea`; pushed to `main`; deployed with `vercel --prod`) |
 
 ---
 
 ## 7. Remaining Manual Checks (Recommended)
 
 - ~~Confirm the test enquiry email was received in the inbox (Web3Forms delivery)~~ — CONFIRMED by client (2026-12-28).
-- Deploy the local Services scroll fix and back-arrow fix, then re-test them on the live site.
+- ~~Deploy the local Services scroll fix and back-arrow fix, then re-test them on the live site~~ — DONE (deployed and verified on live site, EN and BM).
 - Run PageSpeed Insights / Chrome Lighthouse (mobile + desktop) for CWV (INP/LCP/CLS). *(Attempted PSI API from shell: 429 rate-limited; `browser.lighthouse` unavailable in this runtime.)*
 - Test on real mobile devices and Safari/Firefox/Edge.
 - Validate social sharing preview rendering in WhatsApp/Facebook/LinkedIn debuggers (OG tags/canonical/image URL were validated as correct/reachable).
