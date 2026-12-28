@@ -38,14 +38,14 @@ export default function App() {
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.replace("#", "");
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       const timer = setTimeout(() => {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 50);
       return () => clearTimeout(timer);
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location.hash, location.pathname]);
 
   return (
