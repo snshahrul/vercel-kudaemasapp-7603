@@ -206,6 +206,10 @@ const SERVICE_PHOTOS = {
     { src: "/gallery/ps2.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
     { src: "/gallery/ps3.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
   ],
+  supply: [
+    { src: "/gallery/ac1.jpeg", alt: "Supply - air conditioning", side: "right", height: "h-[320px]" },
+    { src: "/gallery/electrical assessories.jpeg", alt: "Electrical accessories supply", side: "right", height: "h-[320px]" },
+  ],
 };
 
 export default function ServiceDetail() {
