@@ -11,7 +11,7 @@ import ProjectRecords from "./components/ProjectRecords";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
-import { useLanguage } from "./context/LanguageContext";
+import { useFading } from "./context/LanguageContext";
 import AIAssistant from "./components/AIAssistant";
 import ServiceDetail from "./components/ServiceDetail";
 import { applyPageSeo } from "./seo";
@@ -31,8 +31,21 @@ function HomePage() {
   );
 }
 
+// Small wrapper so the fade state change re-renders only this <main>, not the whole app.
+function FadeMain({ children }) {
+  const fading = useFading();
+  return (
+    <main
+      className={`transition-opacity duration-200 ${
+        fading ? "opacity-0" : "opacity-100"
+      }`}
+    >
+      {children}
+    </main>
+  );
+}
+
 export default function App() {
-  const { fading } = useLanguage();
   const location = useLocation();
 
   // Set title, description, canonical and social tags for the current page.
@@ -55,11 +68,7 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <Navbar />
-      <main
-        className={`transition-opacity duration-200 ${
-          fading ? "opacity-0" : "opacity-100"
-        }`}
-      >
+      <FadeMain>
         <Routes>
           <Route path="/" element={<Navigate to="/en" replace />} />
           <Route path="/en" element={<HomePage />} />
@@ -68,7 +77,7 @@ export default function App() {
           <Route path="/bm/services/:service" element={<ServiceDetail />} />
           <Route path="*" element={<Navigate to="/en" replace />} />
         </Routes>
-      </main>  
+      </FadeMain>
       <Footer />
       <WhatsAppButton />
       <AIAssistant />

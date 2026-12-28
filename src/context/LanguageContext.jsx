@@ -1,8 +1,9 @@
-import { createContext, useContext, useEffect, useState, useCallback, startTransition } from "react";
+import { createContext, useContext, useEffect, useState, useCallback, useMemo, startTransition } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { translations } from "../i18n/translations";
 
 const LanguageContext = createContext(null);
+const FadeContext = createContext(false);
 
 function detectInitialLang() {
   if (typeof window === "undefined") return "en";
@@ -63,9 +64,13 @@ export function LanguageProvider({ children }) {
 
   const t = translations[lang];
 
+  // Fade state lives in its own context so a fade change does not re-render
+  // every component that reads the language.
+  const value = useMemo(() => ({ lang, setLang, toggle, t }), [lang, setLang, toggle, t]);
+
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggle, t, fading }}>
-      {children}
+    <LanguageContext.Provider value={value}>
+      <FadeContext.Provider value={fading}>{children}</FadeContext.Provider>
     </LanguageContext.Provider>
   );
 }
@@ -74,6 +79,10 @@ export function useLanguage() {
   const ctx = useContext(LanguageContext);
   if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
   return ctx;
+}
+
+export function useFading() {
+  return useContext(FadeContext);
 }
 
 // Swap the /en or /bm prefix but keep the rest of the path, query and #section.
