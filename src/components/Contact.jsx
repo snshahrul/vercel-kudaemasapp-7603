@@ -20,6 +20,10 @@ export default function Contact() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
+    // Honeypot: people cannot see or fill this field. Bots usually fill it.
+    // Drop the enquiry silently so no email and no WhatsApp window is created.
+    if (data.website_url) return;
+
     const lines = [
       `Name: ${data.name}`,
       data.company ? `Company: ${data.company}` : null,
@@ -136,6 +140,20 @@ export default function Contact() {
                 <Field label={f.phone} name="phone" placeholder={f.phonePh} />
               </div>
               <Field label={f.service} name="service" placeholder={f.servicePh} />
+              {/* Honeypot field: hidden from people, but bots may fill it. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+              >
+                <label htmlFor="website_url">Website</label>
+                <input
+                  id="website_url"
+                  type="text"
+                  name="website_url"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
               <div>
                 <label className="mb-1.5 block text-[13px] font-bold text-gray-700">
                   {f.message}
