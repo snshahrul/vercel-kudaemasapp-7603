@@ -20,10 +20,13 @@ export default function Services() {
 
   return (
     <section id="services" className="relative overflow-hidden bg-brand-black section-pad">
-      {/* Background photo */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/gallery/services-bg.jpg')" }}
+      {/* Background photo (lazy-loaded because this section is below the fold) */}
+      <img
+        src="/gallery/services-bg.jpg"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover object-center"
         aria-hidden="true"
       />
       <div
