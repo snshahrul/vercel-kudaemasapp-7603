@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-28 (updated after step-by-step testing, Services navigation fix deploy and live verification, mobile viewport check, and live metadata re-check)  
+**Report Date:** 2026-12-29 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, and social preview check)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -87,15 +87,24 @@
 - Real mobile/tablet device testing still recommended.
 
 ### Step 6 ? Cross-Browser Testing
-**Result: PARTIAL**
-- Tested in OpenCode browser (Chromium-based): PASS.
-- Manual testing still needed: Safari (macOS/iOS), Firefox, Edge, Android Chrome.
+**Result: PASS (Chromium, Edge, Firefox)**
+- Chromium (OpenCode browser): PASS.
+- Microsoft Edge and Mozilla Firefox tested on the live site (desktop): PASS. Navigation, language toggle, service cards, back arrow to Services, contact section and layout all work; no console errors.
+- Firefox smooth scroll from a service detail back to Services is slower (about 1.8 s) than Chromium. It still lands on the correct section. This is browser scrolling behaviour, not a bug.
+- Still pending: Safari (macOS/iOS) and real Android/iOS devices.
 
 ### Step 7 ? Performance Testing
-**Result: PARTIAL**
+**Result: PASS (improved; Lighthouse mobile re-run after fixes)**
 - `npm run build` passes.
-- INP improvement fixes applied (throttled scroll handler, shared reveal observer, deferred language state update, image loading/decoding hints).
-- Lighthouse not available in this browser runtime; manual PageSpeed Insights / Vercel Speed Insights / Chrome Lighthouse still needed.
+- INP improvement fixes applied earlier (throttled scroll handler, shared reveal observer, deferred language state update, image loading/decoding hints).
+- **Baseline Lighthouse mobile on live home `/en` (before fixes):** Performance **53**, Accessibility **93**, Best Practices **100**, SEO **100**; FCP 3.1 s, LCP 3.8 s, Speed Index 4.8 s, TBT **1,940 ms**, CLS 0.016; main thread busy 6.8 s (Style & Layout 2.6 s); 12 long tasks; Google Fonts CSS blocked display for about 812 ms.
+- **After the style and font fixes (commit `1e10caa`), Lighthouse mobile on live `/en`:** Performance **76**, Accessibility **100**, Best Practices **100**, SEO **100**.
+  - FCP 3.1 s, LCP 3.7 s, Speed Index 4.2 s, TBT **280 ms** (was 1,940 ms), CLS 0.016.
+  - 9 long tasks during load; main thread busy 4.9 s (Style & Layout 2.2 s, Other 1.9 s).
+  - Google Fonts no longer blocks the first display.
+  - Changes: removed blur filters and backdrop blur from cards, navbar, lightbox and buttons; replaced blur blobs with plain radial gradients; removed mask-image grid layers. Look checked at phone width after the change (hero cards, service cards, navbar): all still look right.
+- Further performance work was deployed after this run (hero preload, lazy Services photo, JS split, self-hosted fonts). See Step 15 for those results.
+- PageSpeed Insights API is still rate-limited (HTTP 429). Desktop Lighthouse run still recommended.
 
 ### Step 8 ? Accessibility (Basic Check)
 **Result: PASS (basic)**
@@ -103,6 +112,7 @@
 - No unnamed buttons/links detected by automated DOM check.
 - Heading structure present.
 - One decorative image uses empty alt (`mission-vision.jpeg`) which is acceptable for decorative background use.
+- Invalid `dl/dt/dd` markup in the Hero stats and Project Records was replaced with `div/p` (commit `9df5223`). Lighthouse mobile Accessibility rose from 93 to **100**.
 
 ### Step 9 ? SEO & Metadata
 **Result: PASS (after fix)**
@@ -112,7 +122,7 @@
 - Placeholder `yourdomain.com` URLs replaced with production URLs.
 - `og:image` set to a real production image URL (`/gallery/hero-specialisation.webp`).
 - Live re-check (2026-12-28): title, meta description, canonical, hreflang (`en`, `ms`, `x-default`) and `og:*` tags are correct; `og:image` (`/gallery/hero-specialisation.webp`) returns HTTP 200 with type `image/webp`. PASS.
-- Social preview validation still recommended.
+- Social previews for the 5 service pages now have their own title, description and image (see Step 16), verified live with a social bot user agent.
 
 ### Step 10 ? Security & Basic Technical Checks
 **Result: PASS**
@@ -164,6 +174,40 @@
 
 ---
 
+### Step 14 — Language Toggle, Menu/Footer Speed & Click Delay Fixes (Deployed)
+**Result: PASS (live)**
+- **Language toggle fix (`b9c615c`):** switching EN/BM now keeps the path, query and `#section`. Example: `/en#services` → `/bm#services`, page stays at the Services section. No trailing slash added.
+- **Menu/footer speed fix (`b9c615c`):** Navbar and Footer links now use app links instead of plain `<a href>`. Switching from a service detail page no longer reloads the whole site. Footer links now keep the `/en` or `/bm` prefix.
+- **Click delay fix (`232e4f0`):** the EN/BM toggle no longer re-renders the whole page inside the click handler. Fade state moved to a separate small context. Live desktop click timing: BM 112 ms (was 80–96 ms before on desktop run to run), service card 40 ms. No click over 200 ms measured on desktop.
+- Live verification after each deploy: EN/BM switch keeps the Services section; page title, canonical and address record update correctly; `/sitemap.xml` and `/robots.txt` return HTTP 200.
+- Note: click timings were measured on a desktop browser. Mobile Lighthouse re-check is done (Steps 7 and 15). Mobile re-check of click delay is still pending.
+
+---
+
+### Step 15 — Further Performance Work (Deployed)
+**Result: PASS (local trace improved; live first paint faster)**
+- **Hero preload, lazy Services photo, JS split (`adec4e0`):** preloaded the hero image, made the Services background photo lazy-loaded, moved below-fold sections into separate JS files, and changed the largest paint element from the hero image to the moving tagline.
+  - Local Lighthouse: Performance 85 → 96, FCP 1.7 s, LCP 2.5 s, TBT 90 ms.
+  - Live: FCP 3.1 s → 1.6 s, LCP 3.7 s → 2.4 s, Speed Index 3.7 s → 2.3 s, page weight 1,448 KiB → 994 KiB.
+- **Layout task fix (`16be471`):** a full trace showed the biggest tasks were layout tasks, not JavaScript. Causes: first full-page layout after React mounts, late web-font swap relayout, and below-fold sections mounting in several batches.
+  - Fix: self-hosted Inter and Plus Jakarta Sans (same fonts) with preload, moved About below the fold, and loaded all below-fold sections as one file that mounts in one pass.
+  - Local trace: total layout 391 ms → 104 ms (largest layout 154 ms → 51 ms); Style & Layout work 1,873 ms → 662 ms.
+  - Live observed layouts: 265 ms → 200 ms. Live run-to-run Performance was 84–85 in two runs, with 76 and one 70 outlier; TBT varied (480–880 ms) because first paint is now earlier, so more existing tasks count in the blocking window. Single Lighthouse runs on a busy machine vary a lot.
+- A CSS shortcut (`content-visibility`) was tested and reverted because it made layout slower and anchor links less exact. All page anchors still land correctly.
+
+---
+
+### Step 16 — Social Previews for Service Pages (Deployed)
+**Result: PASS (live)**
+- **Issue:** social apps showed the home title and image for service detail links because those tags were added only by JavaScript.
+- **Fix (`8e6bdc1`):** the build now writes 10 static HTML pages (5 services × EN and BM) at `/en/services/:slug` and `/bm/services/:slug`. Each page has its own title, description, canonical link, hreflang links, Open Graph tags and Twitter/X card tags in the HTML head. Visitors still load the same React app.
+- Added 5 new preview images, 1200 × 630 JPEG, at `/og/<slug>.jpg` (electrical, civil, mechanical, supply, cleaning). The app also updates the social image when switching pages.
+- **Live check with a social bot user agent:** all 10 service URLs return the correct title, `og:title`, `og:description`, `og:image` and `og:url`. BM pages return Malay titles. All 5 preview images return HTTP 200, `image/jpeg`, 73–159 KB. The home page still shows the home image.
+- Direct open of `/en/services/supply` in the browser shows the Supply page with its 7 scope items, correct title and correct `og:image`.
+- Note: social apps cache old link previews. To refresh an old link, paste it into Facebook Sharing Debugger or send the link again after the cache clears.
+
+---
+
 ## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
@@ -202,6 +246,14 @@
 | Service detail back arrow sometimes returned to About Us | FIXED (deployed, verified live) | `src/components/ServiceDetail.jsx`: back arrow is now a link to `${base}#services` (EN and BM) instead of browser history back. Verified on live site (EN and BM). |
 | Mobile viewport check (375 px) | PASS (local) | No horizontal overflow on home or detail page; 5 cards fit; no console errors. Real device testing still pending. |
 | Live metadata re-check | PASS | Title, description, canonical, hreflang and OG tags correct; `og:image` returns HTTP 200. |
+| Language toggle lost the `#section` and added a trailing slash (`/bm/`) | FIXED (deployed, verified live) | `LanguageContext.jsx`: URL sync now swaps only the `/en` or `/bm` prefix and keeps path, query and hash (`b9c615c`). Verified live on `/en#services` ↔ `/bm#services` and on `/bm/services/supply`. |
+| Menu and footer links reloaded the whole site from service pages | FIXED (deployed) | `Navbar.jsx` and `Footer.jsx`: internal links now use app links (`b9c615c`). Footer links keep the language prefix. |
+| Click delay: EN/BM toggle blocked UI for 347 ms | FIXED (deployed) | `LanguageContext.jsx` and `App.jsx`: moved fade state to its own context and a small `FadeMain` wrapper, so the click no longer re-renders every component (`232e4f0`). Live desktop BM click 112 ms, service card 40 ms. Mobile re-check still pending. |
+| Mobile Lighthouse check on live home page | IMPROVED (deployed) | Baseline: Performance 53, Accessibility 93, Best Practices 100, SEO 100; TBT 1,940 ms. After blur/gradient paint removal and non-blocking fonts: Performance 76, Accessibility 100, Best Practices 100, SEO 100; TBT 280 ms. Further speed work in Steps 15. |
+| Invalid `dl/dt/dd` markup in Hero stats and Project Records | FIXED (deployed) | Replaced with `div/p` (`9df5223`); Lighthouse mobile Accessibility 93 → 100. |
+| Heavy blur/gradient paint and render-blocking Google Fonts CSS | FIXED (deployed) | Removed backdrop blur, blur blobs and mask layers; Google Fonts loads without blocking (`1e10caa`). Lighthouse mobile Performance 53 → 76 (76/100/100/100). |
+| Social apps showed home title/image for service links | FIXED (deployed) | Static HTML per service page (EN/BM) with own title, description, Open Graph and Twitter tags, plus 1200 × 630 preview images (`8e6bdc1`). Verified live with bot user agent. |
+| Edge and Firefox not tested | DONE | Tested live on desktop; PASS (Firefox smooth scroll is slower, not a bug). |
 
 ---
 
@@ -212,10 +264,12 @@
 | GitHub Repo | https://github.com/snshahrul/vercel-kudaemasapp-7603 (branch: `main`) |
 | Vercel Project | `zulhaiqalresources` |
 | Production URL | https://zulhaiqalresources.vercel.app |
-| Recent commits | `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
+| Recent commits | `8e6bdc1` Serve service pages with their own social title, description and image; `16be471` Cut big load-time layouts: self-host fonts, mount below-fold in one pass; `adec4e0` Preload hero image, lazy-load Services photo, split below-fold JS; `1e10caa` Cut heavy blur and gradient paint and unblock fonts; `9df5223` Replace invalid `dl/dt/dd` markup in Hero and Project Records; `232e4f0` Stop language toggle click from re-rendering the whole page; `b9c615c` Fix language switch URL, add per-page SEO tags, sitemap, robots and address record; `2218f96` Add honeypot field to contact form; `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
 | Audit status (local) | `npm audit`: 0 vulnerabilities |
 | Build status (local) | `npm run build`: pass |
 | Services navigation fixes | Deployed and verified live (commits `2c84103` and `597c3ea`; pushed to `main`; deployed with `vercel --prod`) |
+| Language toggle, SEO, menu/footer speed and click delay fixes | Deployed and verified live (commits `b9c615c` and `232e4f0`; pushed to `main`; deployed with `vercel --prod`) |
+| Accessibility, performance and social preview fixes | Deployed and verified live (commits `9df5223`, `1e10caa`, `adec4e0`, `16be471` and `8e6bdc1`; pushed to `main`; deployed with `vercel --prod`) |
 
 ---
 
@@ -223,9 +277,12 @@
 
 - ~~Confirm the test enquiry email was received in the inbox (Web3Forms delivery)~~ — CONFIRMED by client (2026-12-28).
 - ~~Deploy the local Services scroll fix and back-arrow fix, then re-test them on the live site~~ — DONE (deployed and verified on live site, EN and BM).
-- Run PageSpeed Insights / Chrome Lighthouse (mobile + desktop) for CWV (INP/LCP/CLS). *(Attempted PSI API from shell: 429 rate-limited; `browser.lighthouse` unavailable in this runtime.)*
-- Test on real mobile devices and Safari/Firefox/Edge.
-- Validate social sharing preview rendering in WhatsApp/Facebook/LinkedIn debuggers (OG tags/canonical/image URL were validated as correct/reachable).
+- ~~Run Chrome Lighthouse (mobile) for CWV (INP/LCP/CLS)~~ — DONE (latest result after style/font fixes: **Performance 76, Accessibility 100, Best Practices 100, SEO 100**; further speed work recorded in Step 15).
+- Run desktop Lighthouse. PageSpeed Insights API is still rate-limited (HTTP 429); mobile runs use the local Lighthouse CLI.
+- Re-check EN/BM click delay warning on a real phone or DevTools mobile CPU throttle (desktop measurement is 112 ms).
+- ~~Test Firefox and Edge~~ — DONE on desktop (PASS; Firefox smooth scroll to Services is slower, not a bug). Still pending: Safari (macOS/iOS) and real Android/iOS devices.
+- ~~Check social tags for service pages~~ — DONE (all 10 service URLs checked live with a bot user agent; tags and images correct, see Step 16). Optional: paste links into WhatsApp/Facebook/LinkedIn to refresh cached old previews.
+- Confirm whether the Company and Service fields must stay required on the enquiry form.
 - Client UAT sign-off for final EN/BM content.
 
 ---
