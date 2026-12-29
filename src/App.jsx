@@ -2,34 +2,22 @@ import { useEffect, lazy, Suspense } from "react";
 import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 import { useFading } from "./context/LanguageContext";
 import AIAssistant from "./components/AIAssistant";
 import { applyPageSeo } from "./seo";
 
-// Sections below the first screen load in separate files, so less JS is needed for first view.
-const Services = lazy(() => import("./components/Services"));
-const MissionVision = lazy(() => import("./components/MissionVision"));
-const Credentials = lazy(() => import("./components/Credentials"));
-const Gallery = lazy(() => import("./components/Gallery"));
-const ProjectRecords = lazy(() => import("./components/ProjectRecords"));
-const Contact = lazy(() => import("./components/Contact"));
+// Sections below the first screen load in one separate file, so less JS is needed for first view.
+const BelowFold = lazy(() => import("./components/BelowFold"));
 const ServiceDetail = lazy(() => import("./components/ServiceDetail"));
 
 function HomePage() {
   return (
     <>
       <Hero />
-      <About />
       <Suspense fallback={null}>
-        <Services />
-        <MissionVision />
-        <Credentials />
-        <Gallery />
-        <ProjectRecords />
-        <Contact />
+        <BelowFold />
       </Suspense>
     </>
   );
