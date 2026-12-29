@@ -43,18 +43,18 @@ export default function ProjectRecords() {
                     </p>
                   </div>
 
-                  <dl className="grid shrink-0 gap-3 rounded-3xl border border-white/10 bg-black/60 p-4 md:w-72">
+                  <div className="grid shrink-0 gap-3 rounded-3xl border border-white/10 bg-black/60 p-4 md:w-72">
                     <div className="flex items-start gap-3">
                       <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-red/10 text-brand-red">
                         <MapPin size={15} />
                       </span>
                       <div>
-                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
                           {r.locationLabel}
-                        </dt>
-                        <dd className="text-[13px] font-semibold text-gray-200">
+                        </p>
+                        <p className="text-[13px] font-semibold text-gray-200">
                           {item.location}
-                        </dd>
+                        </p>
                       </div>
                     </div>
 
@@ -63,12 +63,12 @@ export default function ProjectRecords() {
                         <Wallet size={15} />
                       </span>
                       <div>
-                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
                           {r.valueLabel}
-                        </dt>
-                        <dd className="text-[13px] font-semibold text-gray-200">
+                        </p>
+                        <p className="text-[13px] font-semibold text-gray-200">
                           {item.value}
-                        </dd>
+                        </p>
                       </div>
                     </div>
 
@@ -77,15 +77,15 @@ export default function ProjectRecords() {
                         <FileCheck2 size={15} />
                       </span>
                       <div>
-                        <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500">
                           {r.statusLabel}
-                        </dt>
-                        <dd className="text-[13px] font-semibold text-gray-200">
+                        </p>
+                        <p className="text-[13px] font-semibold text-gray-200">
                           {item.status}
-                        </dd>
+                        </p>
                       </div>
                     </div>
-                  </dl>
+                  </div>
                 </div>
               </article>
             </Reveal>

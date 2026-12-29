@@ -87,7 +87,7 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={260}>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-3">
+            <div className="mt-12 grid max-w-lg grid-cols-3 gap-3">
               {[
                 { label: h.stats.cidb, value: "G1" },
                 { label: h.stats.founded, value: "2019" },
@@ -97,15 +97,15 @@ export default function Hero() {
                   key={s.label}
                   className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-4 backdrop-blur-sm"
                 >
-                  <dd className="font-display text-2xl font-extrabold leading-none text-white">
+                  <p className="font-display text-2xl font-extrabold leading-none text-white">
                     {s.value}
-                  </dd>
-                  <dt className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-400">
+                  </p>
+                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-400">
                     {s.label}
-                  </dt>
+                  </p>
                 </div>
               ))}
-            </dl>
+            </div>
           </Reveal>
         </div>
 
