@@ -24,7 +24,7 @@ export default function Lightbox({ items, index, onClose, onPrev, onNext, labels
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

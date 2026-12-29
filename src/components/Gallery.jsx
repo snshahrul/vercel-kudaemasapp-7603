@@ -42,7 +42,7 @@ export default function Gallery() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
 
                 {/* Expand icon */}
-                <span className="absolute right-3 top-3 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white/90 text-brand-black opacity-0 shadow-lg backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="absolute right-3 top-3 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white/90 text-brand-black opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   <Expand size={16} />
                 </span>
 

@@ -32,11 +32,11 @@ export default function Services() {
       />
       <div className="pointer-events-none absolute inset-0 bg-grid-dark" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-brand-red opacity-25 blur-[120px]"
+        className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(176,17,22,0.28),transparent_65%)]"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-brand-red opacity-20 blur-[120px]"
+        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(176,17,22,0.22),transparent_65%)]"
         aria-hidden="true"
       />
 
@@ -57,7 +57,7 @@ export default function Services() {
               <Reveal key={item.title} delay={(i % 3) * 90} className="w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
                 <Link
                   to={`${base}/services/${slug}`}
-                  className="block group relative h-full overflow-hidden rounded-3xl border border-white/30 bg-white/10 p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-white/20 hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"
+                  className="block group relative h-full overflow-hidden rounded-3xl border border-white/30 bg-white/10 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-red/50 hover:bg-white/20 hover:shadow-[0_24px_60px_-24px_rgba(176,17,22,0.6)]"
                 >
                   {/* Big index number */}
                   <span className="pointer-events-none absolute right-5 top-4 font-display text-4xl font-extrabold text-white/[0.15] transition-colors duration-300 group-hover:text-brand-red">

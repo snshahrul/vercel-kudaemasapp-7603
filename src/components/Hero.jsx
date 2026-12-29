@@ -39,14 +39,14 @@ export default function Hero() {
       </div>
 
       {/* Decorative background */}
-      <div className="pointer-events-none absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)]" />
-      <div className="pointer-events-none absolute -left-40 -top-32 h-[28rem] w-[28rem] rounded-full bg-brand-red/30 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-48 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-brand-red/20 blur-[140px]" />
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-50" />
+      <div className="pointer-events-none absolute -left-40 -top-32 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(176,17,22,0.3),transparent_65%)]" />
+      <div className="pointer-events-none absolute -bottom-48 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(176,17,22,0.2),transparent_65%)]" />
 
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-24 lg:py-28">
         <div>
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-2 pr-4 text-[11px] font-bold uppercase tracking-[0.16em] text-red-200 backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-2 pr-4 text-[11px] font-bold uppercase tracking-[0.16em] text-red-200">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-red text-white">
                 <ShieldCheck size={14} />
               </span>
@@ -95,7 +95,7 @@ export default function Hero() {
               ].map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-4 backdrop-blur-sm"
+                  className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-4"
                 >
                   <p className="font-display text-2xl font-extrabold leading-none text-white">
                     {s.value}
@@ -128,7 +128,7 @@ export default function Hero() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
 
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-black/55 p-5 backdrop-blur-md">
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-black/70 p-5">
                 <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-red-300">
                   <CheckCircle2 size={14} /> {h.feature.label}
                 </p>
@@ -167,7 +167,7 @@ export default function Hero() {
               height="800"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-            <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-md">
+            <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/10 bg-black/70 p-4">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-red-300">
                 {h.feature.label}
               </p>

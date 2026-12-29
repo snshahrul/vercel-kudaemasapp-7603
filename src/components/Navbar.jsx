@@ -120,8 +120,8 @@ export default function Navbar() {
       ref={navRef}
       className={`sticky top-0 z-40 border-b transition-all duration-300 ${
         scrolled
-          ? "border-black/[0.06] bg-white/85 shadow-[0_8px_30px_-18px_rgba(13,13,13,0.35)] backdrop-blur-xl"
-          : "border-transparent bg-brand-cream/80 backdrop-blur-md"
+          ? "border-black/[0.06] bg-white/95 shadow-[0_8px_30px_-18px_rgba(13,13,13,0.35)]"
+          : "border-transparent bg-brand-cream/95"
       }`}
     >
       <nav className="container-x flex items-center justify-between gap-4 py-3.5">
@@ -234,7 +234,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-t border-black/5 bg-white/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+        className={`overflow-hidden border-t border-black/5 bg-white transition-all duration-300 lg:hidden ${
           open ? "max-h-[85vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
         }`}
       >
