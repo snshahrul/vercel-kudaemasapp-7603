@@ -224,7 +224,7 @@
 | BM Cleaning detail | /bm/services/cleaning-services | PASS |
 | BM Mechanical detail | /bm/services/mechanical-engineering-work | PASS |
 | Gallery | Home -> #gallery | PASS (images load/lazy-load) |
-| Contact section | Home -> #contact | PASS (form renders; submission not sent) |
+| Contact section | Home -> #contact | PASS (test enquiry submitted; email received; see Manual #1) |
 | WhatsApp CTA | Floating/contact links | PASS (link present) |
 | Language toggle | EN/BM | PASS |
 
