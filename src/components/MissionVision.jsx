@@ -7,7 +7,7 @@ export default function MissionVision() {
   const m = t.mission;
 
   return (
-    <section id="mission" className="relative overflow-hidden bg-brand-cream section-pad">
+    <section id="mission" className="relative overflow-hidden bg-brand-sand section-pad">
       <div className="pointer-events-none absolute inset-0 bg-grid-light opacity-60" />
       <div
         className="pointer-events-none absolute inset-0"

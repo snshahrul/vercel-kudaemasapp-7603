@@ -10,7 +10,7 @@ export default function Gallery() {
   const [index, setIndex] = useState(null);
 
   return (
-    <section id="gallery" className="relative overflow-hidden bg-brand-cream section-pad">
+    <section id="gallery" className="relative overflow-hidden bg-brand-sand section-pad">
       <div className="container-x">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow-center">{g.eyebrow}</p>
