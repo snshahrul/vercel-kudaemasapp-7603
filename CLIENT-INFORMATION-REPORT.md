@@ -300,6 +300,21 @@
 
 ---
 
+### Step 23 — Civil Detail Photos, White About Heading & Two-Pass Below-Fold Mount (2026-12-31)
+**Result: PASS (local build; live bundle `index-C7twVO8A.js` matches commit `b52ba64`)**
+
+- **Civil Engineering Work detail photos (`fb65d24`, `b52ba64`):** added two photos to the Civil Engineering Work detail page: `/gallery/re1.jpeg` (before/after room renovation) and `/gallery/re2.jpeg` (renovated hall). They sit in the right column at the same size as the other service photos (`h-[320px]`). Local browser check on `/en/services/civil-engineering-work`: both photos loaded (`naturalWidth > 0`). `/gallery/re1.jpeg` also returns HTTP 200 on the live site.
+- **About Us heading in white (`b52ba64`):** the heading “A Trusted Bumiputera Contractor Since 2019” (and the BM heading) now uses `text-white` on the About photo background. The white text rule comes after the dark title rule in the built CSS, so it overrides it. The heading is white in both languages. Visual check on a phone is still pending.
+- **Below-fold two-pass mount (`b52ba64`):** `BelowFold.jsx` now mounts About, Services and MissionVision first. Credentials, Gallery, ProjectRecords and Contact mount in a second pass when the browser is idle (`requestIdleCallback`, deadline 1200 ms; `setTimeout` 60 ms where idle callbacks are not supported). The lower four sections stay in the same JS file, so there is still one request.
+  - Long-task test before the change (local production build, 390 × 844 phone viewport, 4× CPU slowdown, slow mobile network, 5 runs): longest task **115–189 ms**, total long-task time **94–267 ms** per load.
+  - Long-task test after the change (same settings, 5 runs): longest task **60–139 ms**, total **60–139 ms** per load.
+  - Tap check on the home page during load (same settings): tap on the page stayed at **70–90 ms**.
+  - Scroll and layout check: all 6 anchors (`#about`, `#services`, `#mission`, `#credentials`, `#gallery`, `#contact`) opened fresh on mobile (390 px, 4× CPU) and desktop (1366 px) landed **88 px** from the top (below the sticky navbar), layout shift **0** in all 12 cases, and all 6 sections were present after about 1.8 s. The 1200 ms idle deadline is well inside the 3 s hash-scroll retry window in `App.jsx`.
+  - PageSpeed Insights API was still HTTP 429 (daily quota), so these numbers come from the local build. Field data on PageSpeed updates over about 28 days.
+- A small cleanup to `BelowFold.jsx` (merged the idle callback into one line, shortened the comment) is not committed yet. It does not change behavior.
+
+---
+
 ## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
@@ -308,7 +323,7 @@
 | Home (BM) | https://zulhaiqalresources.vercel.app/bm/ | PASS |
 | Services section | Home -> #services | PASS (5 cards; last 2 centered) |
 | Electrical detail | /en/services/electrical-engineering-work | PASS |
-| Civil detail | /en/services/civil-engineering-work | PASS |
+| Civil detail | /en/services/civil-engineering-work | PASS (2 photos load: re1.jpeg, re2.jpeg; see Step 23) |
 | Mechanical detail | /en/services/mechanical-engineering-work | PASS (2 photos load) |
 | Supply detail | /en/services/supply | PASS (2 photos load) |
 | Cleaning Services detail | /en/services/cleaning-services | PASS (2 photos load) |
@@ -318,7 +333,7 @@
 | Gallery | Home -> #gallery | PASS (images load/lazy-load) |
 | Contact section | Home -> #contact | PASS (test enquiry submitted; Web3Forms email received; WhatsApp flow and honeypot verified; see Manual #1 and Step 19) |
 | WhatsApp CTA | Floating/contact links | PASS (link present) |
-| About section | Home -> #about | PASS (building photo as lighter section background + Google Maps in card; see Step 22) |
+| About section | Home -> #about | PASS (building photo as lighter section background + Google Maps in card; white heading; see Steps 22–23) |
 | Language toggle | EN/BM | PASS (pill alignment fixed; see Step 17) |
 | Hero specialization photo | Home -> hero card | PASS (photo and badge contained inside border; see Step 17) |
 | AI Assistant | Bottom-left floating button | PASS (OpenAI `gpt-4.1-mini` via `/api/chat`, EN/BM, rate limit and fallback verified; see Step 18) |
@@ -356,6 +371,9 @@
 | Navbar logo alt text repeats the brand text (`image-redundant-alt`) | FIXED (deployed, verified live) | `Logo.jsx` (`b91b5b7`): `alt=""` since adjacent text names the brand; `Navbar.jsx` (`a701a51`): added `aria-label="Zulhaiqal Resources — Home"` to the home link so mobile has an accessible name. Desktop and mobile Lighthouse Accessibility now **100**. |
 | Horizontal overflow at 1024 px (EN +119 px, BM +224 px) | FIXED (deployed, verified live) | `Navbar.jsx` (`3215080`): moved desktop menu/hamburger/mobile menu breakpoint from `lg` to `xl` (1280 px). Responsive sweep now 32/32 with zero overflow. |
 | About section background too dark after moving building photo to background | FIXED (deployed, verified live) | `About.jsx` (`2317e57`, `dcfc19d`): final overlay 25–35% tint + light frosted panel behind the text, so the building photo is clearly visible while text stays legible; map card also slightly reduced; see Step 22. |
+| Civil Engineering Work detail had no project photos | ADDED (deployed) | `ServiceDetail.jsx` (`b52ba64`): added `/gallery/re1.jpeg` and `/gallery/re2.jpeg` to the detail page in the right column, same size as the other service photos. Local check: both photos load; see Step 23. |
+| About Us heading was dark on the photo background | FIXED (deployed) | `About.jsx` (`b52ba64`): added `text-white` to the heading, so it matches the white body text on the photo. Visual check on a phone still pending; see Step 23. |
+| INP: below-fold sections mounted all at once, making one long task on load | IMPROVED (deployed) | `BelowFold.jsx` (`b52ba64`): first three sections mount at once, the lower four mount in a second idle pass. Longest load task 115–189 ms → 60–139 ms (local, 4× CPU, slow mobile network); anchors and layout shift unaffected; see Step 23. |
 
 ---
 
@@ -366,7 +384,7 @@
 | GitHub Repo | https://github.com/snshahrul/vercel-kudaemasapp-7603 (branch: `main`) |
 | Vercel Project | `zulhaiqalresources` |
 | Production URL | https://zulhaiqalresources.vercel.app |
-| Recent commits | `dcfc19d` Lighten About background overlay, add frosted text panel, and slightly reduce map box size; `abe2d5d` Add website development and 12-month maintenance quotation; `2317e57` Lighten About background overlay while keeping text readable; `b7d0e84` Add Google Maps to About section and move building photo to section background; `a701a51` Add accessible label to navbar home logo link; `3215080` Move desktop navbar breakpoint to xl to prevent overflow at 1024px; `b91b5b7` Use empty alt on logo image to avoid duplicating brand text; `5f1d7dd` Polish client report notes and fix issues table formatting; `e2b5986` Update client report with AI assistant, Web3Forms, and remaining test items; `78cf8ca` Tighten AI assistant rate limit to 10 requests per minute; `eb95a10` Upgrade AI assistant to server-side OpenAI chat with offline fallback; `90d99b0` Cut interaction latency by removing always-on ping animations and broad transitions; `263416e` Align EN/BM toggle pill and keep hero photo inside its border; `965af24` Update client report with Lighthouse and mobile click-delay results; `8e6bdc1` Serve service pages with their own social title, description and image; `16be471` Cut big load-time layouts: self-host fonts, mount below-fold in one pass; `adec4e0` Preload hero image, lazy-load Services photo, split below-fold JS; `1e10caa` Cut heavy blur and gradient paint and unblock fonts; `9df5223` Replace invalid `dl/dt/dd` markup in Hero and Project Records; `232e4f0` Stop language toggle click from re-rendering the whole page; `b9c615c` Fix language switch URL, add per-page SEO tags, sitemap, robots and address record; `2218f96` Add honeypot field to contact form; `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
+| Recent commits | `b52ba64` Add civil detail photos, white About heading, two-pass below-fold mount (and BM click local check); `fb65d24` Add civil detail photos (re1.jpeg, re2.jpeg); `dcfc19d` Lighten About background overlay, add frosted text panel, and slightly reduce map box size; `abe2d5d` Add website development and 12-month maintenance quotation; `2317e57` Lighten About background overlay while keeping text readable; `b7d0e84` Add Google Maps to About section and move building photo to section background; `a701a51` Add accessible label to navbar home logo link; `3215080` Move desktop navbar breakpoint to xl to prevent overflow at 1024px; `b91b5b7` Use empty alt on logo image to avoid duplicating brand text; `5f1d7dd` Polish client report notes and fix issues table formatting; `e2b5986` Update client report with AI assistant, Web3Forms, and remaining test items; `78cf8ca` Tighten AI assistant rate limit to 10 requests per minute; `eb95a10` Upgrade AI assistant to server-side OpenAI chat with offline fallback; `90d99b0` Cut interaction latency by removing always-on ping animations and broad transitions; `263416e` Align EN/BM toggle pill and keep hero photo inside its border; `965af24` Update client report with Lighthouse and mobile click-delay results; `8e6bdc1` Serve service pages with their own social title, description and image; `16be471` Cut big load-time layouts: self-host fonts, mount below-fold in one pass; `adec4e0` Preload hero image, lazy-load Services photo, split below-fold JS; `1e10caa` Cut heavy blur and gradient paint and unblock fonts; `9df5223` Replace invalid `dl/dt/dd` markup in Hero and Project Records; `232e4f0` Stop language toggle click from re-rendering the whole page; `b9c615c` Fix language switch URL, add per-page SEO tags, sitemap, robots and address record; `2218f96` Add honeypot field to contact form; `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
 | Vercel environment variables | `VITE_WEB3FORMS_KEY` (Production; Web3Forms form delivery); `OPENAI_API_KEY` (encrypted, all targets; server-side AI only); `OPENAI_MODEL=gpt-4.1-mini` (all targets). `public/access.txt` and `.env.local` are gitignored and never deployed as public files. |
 | Commercial documents | `CLIENT-INFORMATION-REPORT.md` (testing & status); `QUOTATION-WEBSITE-MAINTENANCE.md` (development scope, 12-month maintenance & monitoring contract, and charge / no-charge breakdown including AI assistant, Web3Forms, WhatsApp, maps and third-party costs) |
 | Audit status (local) | `npm audit`: 0 vulnerabilities |
@@ -377,6 +395,7 @@
 | Hero/toggle alignment, interaction latency, AI Assistant and Web3Forms | Deployed and verified live (commits `263416e`, `90d99b0`, `eb95a10`, `78cf8ca`; pushed to `main`; deployed with `vercel --prod`) |
 | Accessibility 100, 1024 px overflow fix, final automated checks | Deployed and verified live (commits `b91b5b7`, `3215080`, `a701a51`; pushed to `main`; deployed with `vercel --prod`; see Step 21) |
 | About Us location map & background photo | Deployed and verified live (commits `b7d0e84`, `2317e57`, `dcfc19d`; pushed to `main`; deployed with `vercel --prod`; see Step 22) |
+| Civil detail photos, white About heading, two-pass below-fold mount | Deployed (commits `fb65d24`, `b52ba64`; live bundle `index-C7twVO8A.js`; see Step 23) |
 
 ---
 
@@ -399,6 +418,7 @@ All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and
 | Hero/hero-photo containment & EN/BM toggle pill alignment | PASS | Live measurements; see Step 17 |
 | Interaction latency under 4× CPU throttle (INP) | PASS | 56–152 ms, no long tasks on taps; see Step 17 |
 | Social tags & OG images (10 service pages) + photos + sitemap/robots | PASS | Bot user-agent audit; see Steps 16 and 20 |
+| Civil detail photos, white About heading, two-pass below-fold mount | PASS | Both civil photos load; heading is white; longest load task 60–139 ms (was 115–189 ms); all 6 hash anchors land 88 px from top with layout shift 0; see Step 23 |
 | PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 21 |
 
 ### B. Manual by client / physical device — STILL PENDING

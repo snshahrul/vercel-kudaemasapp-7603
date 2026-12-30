@@ -8,18 +8,17 @@ import ProjectRecords from "./ProjectRecords";
 import Contact from "./Contact";
 
 // All below-fold sections load in one file. The first three mount at once.
-// The rest mount in a second, idle pass, so one render is shorter and does not
-// block a tap on the page while it loads.
+// The lower four mount in a second, idle pass, so the first render is shorter.
+// The 1200 ms deadline keeps them well inside the 3 s hash-scroll retry window.
 export default function BelowFold() {
   const [showRest, setShowRest] = useState(false);
 
   useEffect(() => {
-    const run = () => setShowRest(true);
     if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(run, { timeout: 1200 });
+      const id = window.requestIdleCallback(() => setShowRest(true), { timeout: 1200 });
       return () => window.cancelIdleCallback(id);
     }
-    const id = window.setTimeout(run, 60);
+    const id = window.setTimeout(() => setShowRest(true), 60);
     return () => window.clearTimeout(id);
   }, []);
 
