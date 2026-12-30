@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, final live checks, the latest PageSpeed retry, the Escape-closes-mobile-menu fix, and the service-page WhatsApp button)  
+**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, final live checks, the latest PageSpeed retry, the Escape-closes-mobile-menu fix, the service-page WhatsApp button, and the floating WhatsApp service message)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -417,6 +417,26 @@
 
 ---
 
+### Step 29 — Floating WhatsApp Button Sends the Service Message (2026-12-31)
+**Result: UPDATED, deployed to Vercel (auto-deploy) and the Sites preview, live phone-width check PASS**
+
+- **Change:** on a service detail page, the floating WhatsApp button now sends the same pre-filled message as the page button: "Hi ZULHAIQAL RESOURCES, I'd like to enquire about {service}." (BM: "Hai ZULHAIQAL RESOURCES, saya ingin bertanya tentang {service}."). On other pages it keeps the general message.
+- **Files:** new `src/data/serviceTitles.js` (one shared list of service titles); `src/components/ServiceDetail.jsx` and `src/components/WhatsAppButton.jsx` now read titles from it.
+- **Commit:** `25d4466` "Use the service pre-filled WhatsApp message in the floating button on service pages", pushed to `main`. `npm run build` passed (new bundle `index-DK2cC6c-.js`).
+- **Vercel:** the push started a Production deploy by itself. The live site serves `index-DK2cC6c-.js`.
+- **Live phone-width check** (headless Chrome, 390 × 844, touch mode; this is an emulated phone, not a real phone, 0 console errors):
+
+| Page | Floating button message | Same as page button | Floating button visible |
+|---|---|---|---|
+| `/en/services/cleaning-services` | "…enquire about Cleaning Services." | yes | yes (56 × 56) |
+| `/bm/services/electrical-engineering-work` | "…bertanya tentang Kerja Kejuruteraan Elektrik." | yes | yes (56 × 56) |
+| `/en/services/supply` | "…enquire about Supply." | yes | yes (56 × 56) |
+| `/en` (home) | "…enquire about your services." (general message) | n/a | yes (56 × 56) |
+
+  - A real-phone tap to open WhatsApp is still pending (see section 7B).
+
+---
+
 ## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
@@ -425,7 +445,7 @@
 | Home (BM) | https://zulhaiqalresources.vercel.app/bm/ | PASS |
 | Mission & Vision section | Home -> #mission | PASS (sand background `#EAE5DD`; see Step 25) |
 | Services section | Home -> #services | PASS (5 cards; last 2 centered) |
-| Service detail pages | All 6 EN/BM service pages | PASS (scope list, photos and pre-filled WhatsApp button; see Step 28) |
+| Service detail pages | All 6 EN/BM service pages | PASS (scope list, photos, pre-filled WhatsApp button and matching floating WhatsApp message; see Steps 28 and 29) |
 | Electrical detail | /en/services/electrical-engineering-work | PASS |
 | Civil detail | /en/services/civil-engineering-work | PASS (2 photos load: re1.jpeg, re2.jpeg; see Step 23) |
 | Mechanical detail | /en/services/mechanical-engineering-work | PASS (2 photos load) |
@@ -506,6 +526,7 @@
 | Sand backgrounds and lighter Contact overlay (plus header, Contact photo, logo/footer from Step 24 work) | Deployed and verified live (commits `57ea393`, `b537b77`, `da4cc94`; live bundle `index-DPUDNjnW.js` on Vercel and Freebuff Sites preview; see Step 25) |
 | Escape key closes the mobile menu | Deployed and verified live (commit `dcddccf`; live bundle `index-CJCW6L26.js` on Vercel and Freebuff Sites preview; see Step 27) |
 | Service-page WhatsApp button | Deployed and verified (commit `abd6e32`; live bundle `index-Bzi7j1ij.js` on Vercel by auto-deploy and on the Freebuff Sites preview; see Step 28) |
+| Floating WhatsApp service message | Deployed and verified live (commit `25d4466`; live bundle `index-DK2cC6c-.js` on Vercel by auto-deploy; Sites preview updated; see Step 29) |
 
 ---
 
@@ -534,6 +555,7 @@ All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and
 | PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 26 |
 | Escape key closes the mobile menu | PASS | Live phone-width check (390 × 844) on Vercel and the Sites preview: menu opens on tap, closes on Escape, 0 console errors; live bundle `index-CJCW6L26.js`; see Step 27 |
 | Service-page WhatsApp button | PASS | Preview phone-width check (390 × 844): button visible on EN and BM service pages, pre-filled message correct, no overflow, 0 console errors; live bundle `index-Bzi7j1ij.js`; see Step 28 |
+| Floating WhatsApp service message | PASS | Live phone-width check (390 × 844): floating button sends the same service message as the page button on EN and BM service pages, general message on home, 0 console errors; live bundle `index-DK2cC6c-.js`; see Step 29 |
 
 ### B. Manual by client / physical device — STILL PENDING
 These cannot be done from this Windows environment (no Safari/WebKit, no physical devices, no client accounts) and need you or the client:
@@ -563,6 +585,7 @@ These cannot be done from this Windows environment (no Safari/WebKit, no physica
 - ~~PageSpeed Insights API re-run~~ — ATTEMPTED again 2026-12-31, API returned HTTP 429; local Lighthouse CLI and tap-delay test used, no regression (see Step 26).
 - ~~Make Escape close the mobile menu~~ — DONE (commit `dcddccf`; deployed to Vercel and the Sites preview; live phone-width check PASS; see Step 27).
 - ~~Add a pre-filled WhatsApp button to service detail pages~~ — DONE (commit `abd6e32`; Vercel auto-deploy and Sites preview deploy; preview phone-width check PASS; see Step 28).
+- ~~Make the floating WhatsApp button send the service message on service pages~~ — DONE (commit `25d4466`; Vercel auto-deploy and Sites preview deploy; live phone-width check PASS; see Step 29).
 
 ---
 *End of report.*
