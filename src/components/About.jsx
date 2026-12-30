@@ -22,20 +22,18 @@ export default function About() {
         decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/70 via-brand-ink/60 to-brand-ink/70" />
-      {/* Extra scrim behind the text for readability, keeping the photo visible elsewhere */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/80 via-brand-ink/55 to-transparent md:bg-gradient-to-r md:from-brand-ink/80 md:via-brand-ink/55 md:to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/35 via-brand-ink/25 to-brand-ink/35" />
 
-      <div className="container-x relative grid gap-12 md:grid-cols-2 md:items-center">
-        <div>
+      <div className="container-x relative grid gap-10 md:grid-cols-[1.08fr_0.92fr] md:items-center">
+        <div className="rounded-4xl bg-brand-cream/90 p-6 shadow-lift ring-1 ring-white/50 backdrop-blur-sm sm:p-8">
           <Reveal>
             <p className="eyebrow">{a.eyebrow}</p>
-            <h2 className="section-title-light">{a.title}</h2>
+            <h2 className="section-title">{a.title}</h2>
           </Reveal>
 
           <Reveal delay={80}>
-            <p className="mt-6 text-lg leading-relaxed text-gray-200">{a.p1}</p>
-            <p className="mt-4 text-base leading-relaxed text-gray-300 md:text-lg">
+            <p className="mt-6 text-lg leading-relaxed text-gray-700">{a.p1}</p>
+            <p className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg">
               {a.p2}
             </p>
           </Reveal>
@@ -76,7 +74,7 @@ export default function About() {
         <Reveal delay={120} className="relative">
           <div className="relative">
             {/* Location map card */}
-            <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-white shadow-lift ring-1 ring-white/15">
+            <div className="relative aspect-[4/4.2] overflow-hidden rounded-4xl bg-white shadow-lift ring-1 ring-white/50">
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between gap-2 bg-white px-4 py-3.5 sm:px-5">
                   <div className="flex items-center gap-2.5">
