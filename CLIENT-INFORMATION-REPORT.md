@@ -18,7 +18,7 @@
 | CIDB Registration | 0120240813-WP141677 (Grade G1) |
 | CIDB Grades / Categories | B — BO4, CE — CE21, ME — M15 |
 | KKM (MOF) Registration | 357-0002409681 |
-| Office Address | Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur |
+| Office Address | Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur |
 | Phone / WhatsApp | 017-367 0403 (+60 17-367 0403) |
 | Email | zulhaiqalresources01@gmail.com |
 | Bank Details | CIMB Bank — 8604662686 (ZULHAIQAL RESOURCES) |
@@ -294,7 +294,7 @@
 **Result: PASS (live)**
 
 - **Building photo moved to background (`b7d0e84`, `2317e57`, `dcfc19d`):** `/gallery/about-zr.png` is now a full-section background image (`alt=""`, `aria-hidden="true"`, lazy-loaded) instead of a photo inside the right-hand card. After feedback that the overlay still looked dark, the final design uses only a **25–35%** tint over the photo and places the About copy on a light frosted panel (`bg-brand-cream/90`, `backdrop-blur-sm`) with dark text, so the building is clearly visible and text contrast remains high.
-- **Location map in the card (`b7d0e84`, `dcfc19d`):** the right-hand card now contains a lazy-loaded Google Maps embed for **Menara Arina Uniti, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur**, with bilingual headings (`Find Our Office` / `Lokasi Pejabat Kami`), an `Open in Google Maps` / `Buka dalam Google Maps` link (`noopener,noreferrer`), and the full office address below the map. No Google Maps API key is required. The card was slightly reduced in size on request (desktop 584×730 → 541×568 px; mobile 350×438 → 350×368 px).
+- **Location map in the card (`b7d0e84`, `dcfc19d`):** the right-hand card now contains a lazy-loaded Google Maps embed for **Menara Arina Uniti, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur**, with bilingual headings (`Find Our Office` / `Lokasi Pejabat Kami`), an `Open in Google Maps` / `Buka dalam Google Maps` link (`noopener,noreferrer`), and the full office address below the map. No Google Maps API key is required. The card was slightly reduced in size on request (desktop 584×730 → 541×568 px; mobile 350×438 → 350×368 px).
 - **Live checks (EN 1280 px, BM 390 px):** background photo loaded, map embed returned HTTP 200 and rendered, bilingual titles/labels correct, no horizontal overflow, no console errors.
 - **Post-change Lighthouse:** desktop **100 / 100 / 100 / 100** (TBT 20 ms, LCP 0.6 s); mobile **91–97 / 100 / 100 / 100** (TBT 130–280 ms, LCP 2.1–2.5 s), zero failing binary audits.
 

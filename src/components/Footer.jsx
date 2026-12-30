@@ -76,7 +76,7 @@ export default function Footer() {
                 </span>
                 <span className="leading-relaxed text-gray-400">
                   Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda
-                  Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur
+                  Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur
                 </span>
               </li>
               <li className="flex items-center gap-3">

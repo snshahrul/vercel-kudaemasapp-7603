@@ -33,13 +33,13 @@ const KNOWLEDGE = {
     keywords: ["quote", "quotation", "price", "pricing", "cost", "how much", "sebut harga", "harga", "berapa", "kos"],
   },
   contact: {
-    en: "You can reach us at:\n📞 017-367 0403\n✉️ zulhaiqalresources01@gmail.com\n📍 Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur",
-    bm: "Anda boleh hubungi kami di:\n📞 017-367 0403\n✉️ zulhaiqalresources01@gmail.com\n📍 Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur",
+    en: "You can reach us at:\n📞 017-367 0403\n✉️ zulhaiqalresources01@gmail.com\n📍 Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur",
+    bm: "Anda boleh hubungi kami di:\n📞 017-367 0403\n✉️ zulhaiqalresources01@gmail.com\n📍 Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur",
     keywords: ["contact", "phone", "email", "call", "reach", "hubungi", "telefon", "nombor", "emel", "alamat"],
   },
   address: {
-    en: "Our office is at Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur.",
-    bm: "Pejabat kami terletak di Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur.",
+    en: "Our office is at Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur.",
+    bm: "Pejabat kami terletak di Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur.",
     keywords: ["address", "location", "where", "office", "alamat", "lokasi", "di mana", "pejabat"],
   },
   hours: {

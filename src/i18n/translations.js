@@ -161,7 +161,7 @@ export const translations = {
       address: [
         "Menara Arina Uniti, Unit 12-01A,",
         "Tingkat 12, Jalan Raja Muda Abdul Aziz,",
-        "Kampung Bharu, 50300 Kuala Lumpur",
+        "Kampung Baru, 50300 Kuala Lumpur",
       ],
       phoneLabel: "Phone",
       emailLabel: "Email",
@@ -363,7 +363,7 @@ export const translations = {
       address: [
         "Menara Arina Uniti, Unit 12-01A,",
         "Tingkat 12, Jalan Raja Muda Abdul Aziz,",
-        "Kampung Bharu, 50300 Kuala Lumpur",
+        "Kampung Baru, 50300 Kuala Lumpur",
       ],
       phoneLabel: "Telefon",
       emailLabel: "E-mel",

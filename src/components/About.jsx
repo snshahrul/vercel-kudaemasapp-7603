@@ -3,7 +3,7 @@ import { useLanguage } from "../context/LanguageContext";
 import Reveal from "./Reveal";
 
 const ADDRESS_QUERY =
-  "Menara Arina Uniti, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur";
+  "Menara Arina Uniti, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur";
 const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_QUERY)}&output=embed`;
 const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_QUERY)}`;
 
@@ -108,7 +108,7 @@ export default function About() {
                 <div className="bg-brand-ink px-5 py-4 text-center text-xs leading-relaxed text-gray-200">
                   Menara Arina Uniti, Unit 12-01A, Tingkat 12,
                   <br />
-                  Jalan Raja Muda Abdul Aziz, Kampung Bharu,
+                  Jalan Raja Muda Abdul Aziz, Kampung Baru,
                   <br />
                   50300 Kuala Lumpur
                 </div>

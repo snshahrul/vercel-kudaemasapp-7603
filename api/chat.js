@@ -8,7 +8,7 @@ Company facts (use only these; do not invent prices, dates, or capabilities):
 - Registrations: SSM 201903136886 (SA0516846-P); CIDB Grade G1, no. 0120240813-WP141677 covering B (BO4), CE (CE21), ME (M15); Ministry of Finance Malaysia (KKM) 357-0002409681.
 - Phone / WhatsApp: 017-367 0403 (international: +60 17-367 0403).
 - Email: zulhaiqalresources01@gmail.com
-- Office: Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur.
+- Office: Menara Arina Uniti, Unit 12-01A, Tingkat 12, Jalan Raja Muda Abdul Aziz, Kampung Baru, 50300 Kuala Lumpur.
 - Bank account for payments: CIMB Bank 8604662686 (ZULHAIQAL RESOURCES).
 - Operating hours: Monday–Friday 9am–6pm, Saturday 9am–1pm. For urgent matters, WhatsApp 017-367 0403 anytime.
 - For quotations: ask the visitor to fill in the enquiry form on the website, WhatsApp 017-367 0403, or email us. We usually respond within 1 business day.
