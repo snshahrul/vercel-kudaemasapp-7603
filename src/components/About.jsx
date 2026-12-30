@@ -25,7 +25,7 @@ export default function About() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/35 via-brand-ink/25 to-brand-ink/35" />
 
       <div className="container-x relative grid gap-10 md:grid-cols-[1.08fr_0.92fr] md:items-center">
-        <div className="rounded-4xl bg-brand-cream/90 p-6 shadow-lift ring-1 ring-white/50 backdrop-blur-sm sm:p-8">
+        <div className="rounded-4xl bg-brand-cream/10 p-6 shadow-lift ring-1 ring-white/50 backdrop-blur-sm sm:p-8">
           <Reveal>
             <p className="eyebrow">{a.eyebrow}</p>
             <h2 className="section-title">{a.title}</h2>
