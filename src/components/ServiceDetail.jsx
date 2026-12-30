@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import { SERVICE_TITLES } from "../data/serviceTitles";
 import Reveal from "./Reveal";
 import { ArrowLeft, Zap, HardHat, Wrench, Package, Sparkles, Cable, MessageCircle } from "lucide-react";
 
@@ -9,7 +10,6 @@ const icons = [Zap, HardHat, Wrench, Package, Sparkles, Cable];
 const SCOPE_DATA = {
   "electrical-engineering-work": {
     en: {
-      title: "Electrical Engineering Work",
       items: [
         "New service upgrades",
         "Interior lighting design and installation",
@@ -33,7 +33,6 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Kerja Kejuruteraan Elektrik",
       items: [
         "Naik taraf perkhidmatan baharu",
         "Reka bentuk dan pemasangan lampu dalaman",
@@ -59,7 +58,6 @@ const SCOPE_DATA = {
   },
   "civil-engineering-work": {
     en: {
-      title: "Civil Engineering Work",
       items: [
         "Renovation and minor construction works",
         "Structural maintenance and repair",
@@ -73,7 +71,6 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Kerja Kejuruteraan Sivil",
       items: [
         "Kerja ubah suai dan pembinaan kecil",
         "Penyelenggaraan dan pembaikan struktur",
@@ -89,7 +86,6 @@ const SCOPE_DATA = {
   },
   "mechanical-engineering-work": {
     en: {
-      title: "Mechanical Engineering Work",
       items: [
         "Industrial, Commercial and Residential Ventilation & HVAC Repair, Installation & Maintenance Services",
         "Industrial, Commercial and Residential Air Conditioning Repair, Installation, Replacement & Maintenance Services",
@@ -98,7 +94,6 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Kerja Kejuruteraan Mekanikal",
       items: [
         "Perkhidmatan Pembaikan, Pemasangan & Penyelenggaraan Pengudaraan & HVAC Industri, Komersial & Kediaman",
         "Perkhidmatan Pembaikan, Pemasangan, Penggantian & Penyelenggaraan Penyaman Udara Industri, Komersial & Kediaman",
@@ -109,7 +104,6 @@ const SCOPE_DATA = {
   },
   supply: {
     en: {
-      title: "Supply",
       items: [
         "Electrical equipment supply",
         "Cables and wiring accessories",
@@ -121,7 +115,6 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Pembekalan",
       items: [
         "Pembekalan peralatan elektrik",
         "Kabel dan aksesori pendawaian",
@@ -135,7 +128,6 @@ const SCOPE_DATA = {
   },
   "cleaning-services": {
     en: {
-      title: "Cleaning Services",
       items: [
         "Commercial office cleaning",
         "Industrial facility cleaning",
@@ -147,7 +139,6 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Perkhidmatan Pembersihan",
       items: [
         "Pembersihan pejabat komersial",
         "Pembersihan fasiliti industri",
@@ -161,7 +152,6 @@ const SCOPE_DATA = {
   },
   "electrical-equipment-accessories": {
     en: {
-      title: "Electrical Equipment & Accessories",
       items: [
         "Switchgear and control panels",
         "Cables, wires and conduits",
@@ -173,7 +163,6 @@ const SCOPE_DATA = {
       ],
     },
     bm: {
-      title: "Perkakas & Aksesori Elektrik",
       items: [
         "Peranti pemutus dan panel kawalan",
         "Kabel, wayar dan salur",
@@ -242,7 +231,7 @@ export default function ServiceDetail() {
     );
   }
 
-  const c = data[lang];
+  const c = { ...data[lang], title: SERVICE_TITLES[service]?.[lang] || data[lang].title };
   const photos = SERVICE_PHOTOS[service] || [];
   const leftPhotos = photos.filter((p) => p.side === "left");
   const rightPhotos = photos.filter((p) => p.side === "right");

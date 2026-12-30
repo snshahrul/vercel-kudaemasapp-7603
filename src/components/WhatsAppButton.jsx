@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { MessageCircle, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
+import { SERVICE_TITLES } from "../data/serviceTitles";
 
 const PHONE = "60173670403"; // 017-367 0403 with country code
 
 export default function WhatsAppButton() {
   const { t, lang } = useLanguage();
+  const { pathname } = useLocation();
   const [expanded, setExpanded] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -21,7 +24,12 @@ export default function WhatsAppButton() {
 
   if (dismissed) return null;
 
-  const message = encodeURIComponent(t.whatsapp.message);
+  // On a service detail page, send the same pre-filled service message as the page button.
+  const serviceSlug = pathname.match(/^\/(?:en|bm)\/services\/([^/]+)/)?.[1];
+  const serviceTitle = serviceSlug ? SERVICE_TITLES[serviceSlug]?.[lang] : null;
+  const message = encodeURIComponent(
+    serviceTitle ? t.whatsapp.serviceMessage.replace("{service}", serviceTitle) : t.whatsapp.message
+  );
   const href = `https://wa.me/${PHONE}?text=${message}`;
 
   return (
