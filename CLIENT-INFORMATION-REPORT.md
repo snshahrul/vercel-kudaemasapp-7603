@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, final live checks, the latest PageSpeed retry, and the Escape-closes-mobile-menu fix)  
+**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, final live checks, the latest PageSpeed retry, the Escape-closes-mobile-menu fix, and the service-page WhatsApp button)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -396,6 +396,27 @@
 
 ---
 
+### Step 28 — Pre-filled WhatsApp Button on Service Detail Pages (2026-12-31)
+**Result: ADDED, deployed to Vercel (auto-deploy) and the Sites preview, preview phone-width check PASS**
+
+- **Change:** each service detail page now has a button under the scope list. It opens WhatsApp (`wa.me/60173670403`) with the service name already in the message. The visitor does not need to type the service name.
+- **Files:** `src/components/ServiceDetail.jsx` (button and message link), `src/i18n/translations.js` (new English and Malay label and message text).
+- **Commit:** `abd6e32` "Add a pre-filled WhatsApp enquiry button to each service detail page", pushed to `main`. `npm run build` passed (new bundle `index-Bzi7j1ij.js`).
+- **Vercel:** the push started a Production deploy by itself (13 s, Ready). This also confirmed that the Vercel project is linked to GitHub `main`, so a push is enough for the live site.
+- **Sites preview:** deployed with `sites.manifest.json`; `sites inspect` shows it as published with deploy time 2026-12-30 23:15:24 UTC. The preview serves bundle `index-Bzi7j1ij.js`.
+- **Preview phone-width check** (headless Chrome, 390 × 844, touch mode; this is an emulated phone, not a real phone):
+
+| Page | Button text | Visible | Pre-filled message | Overflow | Console errors |
+|---|---|---|---|---|---|
+| `/en/services/cleaning-services` | Chat on WhatsApp about this service | yes (350 × 48) | "…enquire about Cleaning Services." | none | 0 |
+| `/bm/services/electrical-engineering-work` | Sembang di WhatsApp tentang perkhidmatan ini | yes (350 × 68) | "…bertanya tentang Kerja Kejuruteraan Elektrik." | none | 0 |
+| `/en/services/supply` | Chat on WhatsApp about this service | yes (350 × 48) | "…enquire about Supply." | none | 0 |
+
+  - The same button was also checked on a local build before the push: same text, same messages, 0 console errors.
+  - A real-phone tap to open WhatsApp is still pending (see section 7B).
+
+---
+
 ## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
@@ -404,6 +425,7 @@
 | Home (BM) | https://zulhaiqalresources.vercel.app/bm/ | PASS |
 | Mission & Vision section | Home -> #mission | PASS (sand background `#EAE5DD`; see Step 25) |
 | Services section | Home -> #services | PASS (5 cards; last 2 centered) |
+| Service detail pages | All 6 EN/BM service pages | PASS (scope list, photos and pre-filled WhatsApp button; see Step 28) |
 | Electrical detail | /en/services/electrical-engineering-work | PASS |
 | Civil detail | /en/services/civil-engineering-work | PASS (2 photos load: re1.jpeg, re2.jpeg; see Step 23) |
 | Mechanical detail | /en/services/mechanical-engineering-work | PASS (2 photos load) |
@@ -483,6 +505,7 @@
 | Civil detail photos, white About heading, two-pass below-fold mount | Deployed (commits `fb65d24`, `b52ba64`, `a0111b6`; live bundle `index-CEChykV7.js`; see Step 23) |
 | Sand backgrounds and lighter Contact overlay (plus header, Contact photo, logo/footer from Step 24 work) | Deployed and verified live (commits `57ea393`, `b537b77`, `da4cc94`; live bundle `index-DPUDNjnW.js` on Vercel and Freebuff Sites preview; see Step 25) |
 | Escape key closes the mobile menu | Deployed and verified live (commit `dcddccf`; live bundle `index-CJCW6L26.js` on Vercel and Freebuff Sites preview; see Step 27) |
+| Service-page WhatsApp button | Deployed and verified (commit `abd6e32`; live bundle `index-Bzi7j1ij.js` on Vercel by auto-deploy and on the Freebuff Sites preview; see Step 28) |
 
 ---
 
@@ -510,6 +533,7 @@ All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and
 | PageSpeed Insights retry, Lighthouse fallback and tap-delay comparison | PSI BLOCKED (HTTP 429); fallback PASS, no regression | Lighthouse mobile 79 / 100 / 100 / 100 (was 76 / 100 / 100 / 100); FCP 1.6 s, LCP 2.3 s, TBT 660 ms, CLS 0.016; tap delay 56–88 ms (was 32–64 ms); see Step 26 |
 | PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 26 |
 | Escape key closes the mobile menu | PASS | Live phone-width check (390 × 844) on Vercel and the Sites preview: menu opens on tap, closes on Escape, 0 console errors; live bundle `index-CJCW6L26.js`; see Step 27 |
+| Service-page WhatsApp button | PASS | Preview phone-width check (390 × 844): button visible on EN and BM service pages, pre-filled message correct, no overflow, 0 console errors; live bundle `index-Bzi7j1ij.js`; see Step 28 |
 
 ### B. Manual by client / physical device — STILL PENDING
 These cannot be done from this Windows environment (no Safari/WebKit, no physical devices, no client accounts) and need you or the client:
@@ -538,6 +562,7 @@ These cannot be done from this Windows environment (no Safari/WebKit, no physica
 - ~~Navbar logo `alt` / `link-name` accessibility polish~~ — DONE (deployed and verified live; Accessibility 100 on desktop and mobile; see Step 21).
 - ~~PageSpeed Insights API re-run~~ — ATTEMPTED again 2026-12-31, API returned HTTP 429; local Lighthouse CLI and tap-delay test used, no regression (see Step 26).
 - ~~Make Escape close the mobile menu~~ — DONE (commit `dcddccf`; deployed to Vercel and the Sites preview; live phone-width check PASS; see Step 27).
+- ~~Add a pre-filled WhatsApp button to service detail pages~~ — DONE (commit `abd6e32`; Vercel auto-deploy and Sites preview deploy; preview phone-width check PASS; see Step 28).
 
 ---
 *End of report.*
