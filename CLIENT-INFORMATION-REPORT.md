@@ -49,7 +49,7 @@
 ### Step 1 — Smoke Test (Live)
 **Result: PASS**
 - Live site loads (`/en`).
-- No browser console errors observed (error level).
+- No browser console errors observed (error level) from the site itself. A one-off log `index.js:62 Target website not loaded` from `670.*.js?dpl=...` was traced to a third-party Vercel injected overlay/toolbar, not to this website's code; the clean live page showed no console errors.
 - Hero/title/navigation/service cards/contact form/WhatsApp link render.
 
 ### Step 2 — Functional Testing
@@ -103,7 +103,7 @@
   - 9 long tasks during load; main thread busy 4.9 s (Style & Layout 2.2 s, Other 1.9 s).
   - Google Fonts no longer blocks the first display.
   - Changes: removed blur filters and backdrop blur from cards, navbar, lightbox and buttons; replaced blur blobs with plain radial gradients; removed mask-image grid layers. Look checked at phone width after the change (hero cards, service cards, navbar): all still look right.
-- Further performance work was deployed after this run (hero preload, lazy Services photo, JS split, self-hosted fonts). See Step 15 for those results.
+- Further performance work was deployed after this run (hero preload, lazy Services photo, JS split, self-hosted fonts, ping/transition cleanup). See Steps 15, 17 and 20 for the latest results.
 - **Desktop Lighthouse on live home `/en` (2026-12-29, current live build, Lighthouse 12.8.2 desktop preset):** Performance **96**, Accessibility **99**, Best Practices **100**, SEO **100**.
   - FCP 0.8 s, LCP 0.9 s, Speed Index 1.6 s, TBT 50 ms, CLS 0.003, Time to Interactive 1.0 s, page weight 994 KiB.
   - Accessibility 99 (one point below 100) because of one `image-redundant-alt` finding: the navbar logo image `alt="Zulhaiqal Resources"` repeats the brand text next to it. The logo has no other issue.
@@ -255,7 +255,7 @@
 **How it works for visitors**
 - `src/components/Contact.jsx` collects Name, Company, Email, Phone, Service and Message (all `required`), plus a hidden `website_url` honeypot field that is invisible to people and off-tab.
 - On submit, the form builds a prefilled WhatsApp message and opens `https://wa.me/60173670403` directly from the click (`noopener,noreferrer`), and in parallel POSTs the enquiry JSON to `https://api.web3forms.com/submit` using `VITE_WEB3FORMS_KEY` (Web3Forms access key embedded at build time in the lazy-loaded `BelowFold` JS chunk), with `replyto` set to the visitor's email and subject `New Enquiry — <Service> (<Name>)`.
-- Result states: success when **both** email and WhatsApp succeed, success when **either** succeeds, and an error message only when **both** fail. A "Open WhatsApp" fallback link is shown after success, and the form resets only on success. The `sending` state uses `startTransition` so typing the form stays responsive.
+- Result states: success when **both** email and WhatsApp succeed, success when **either** succeeds, and an error message only when **both** fail. A "Open WhatsApp" fallback link is shown after success, and the form resets only on success. The `sending` state uses `startTransition` (commit `e63e190`) so typing the form stays responsive and avoids React UI-blocking warnings on submit.
 - Honeypot: if `website_url` is filled (typical bot behaviour), the submit is silently dropped — no email, no WhatsApp popup, no status message.
 
 **Tests performed**
@@ -306,13 +306,11 @@
 
 | Issue | Status | Fix |
 |---|---|---|
-| Page title/meta/OG description showed `?` instead of em dash (`?`) | FIXED | Updated `index.html`, rebuilt, deployed, pushed (`main`, `dfa66e4`) |
+| Page title/meta/OG description showed `?` instead of an em dash (`—`) | FIXED | Updated `index.html`, rebuilt, deployed, pushed (`main`, `dfa66e4`) |
 | INP risk areas (scroll/render work) | IMPROVED | Throttled navbar scroll handler (rAF), shared `IntersectionObserver` for reveals, deferred language switch with `startTransition`, removed always-on `will-change`, image loading/decoding hints; deployed/pushed (`main`, `27c62f5`) |
 | SEO metadata placeholders (`yourdomain.com`) / missing canonical | FIXED | Replaced with production URLs, added canonical, set real `og:image`; built/deployed/pushed (`main`, `d9783cf`) |
 | GitHub Dependabot vulnerabilities (reported on push) | FIXED (code) | Upgraded `vite` and `react-router-dom`, updated lockfile, `npm audit` now 0 vulnerabilities, build passes; pushed (`main`, `c27efda`) |
-
 | Live enquiry form failed ("Something went wrong") during manual retest | FIXED (config) | Added missing `VITE_WEB3FORMS_KEY` in Vercel Production env and redeployed; retest shows success message + WhatsApp link and client confirmed the Web3Forms email was received (2026-12-28) |
-
 | SEO metadata on live pointed to wrong domain (`zulhaiqalresources.online`) / broken OG image / missing canonical (and local title had mojibake dashes) | FIXED | Updated `index.html` metadata to production `https://zulhaiqalresources.vercel.app` URLs, added canonical, set `og:image` to reachable `/gallery/hero-specialisation.webp`, fixed title/meta dashes; rebuilt, deployed, pushed (`main`, `99a08fd`) |
 | Service detail page opened at the bottom of the page | FIXED (deployed, verified live) | `src/App.jsx`: scroll to top on route change; still scrolls to the hash section when the URL has one. Follow-up (`597c3ea`) uses instant scroll so the page lands at top at once. Verified on live site (EN and BM). |
 | Service detail back arrow sometimes returned to About Us | FIXED (deployed, verified live) | `src/components/ServiceDetail.jsx`: back arrow is now a link to `${base}#services` (EN and BM) instead of browser history back. Verified on live site (EN and BM). |
