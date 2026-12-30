@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, and About Us location map + background photo)  
+**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, and final live checks)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -332,12 +332,26 @@
 
 ---
 
+### Step 25 — Sand Backgrounds & Lighter Contact Overlay (2026-12-31)
+**Result: PASS (deployed; live bundle `index-DPUDNjnW.js` on Vercel and Freebuff Sites preview)**
+
+- **Mission & Vision and Gallery backgrounds (`b537b77`):** both sections changed from cream `#FBFAF8` to warm sand `#EAE5DD` (`bg-brand-sand` in `MissionVision.jsx` and `Gallery.jsx`). The pages are less white and now match the sand header.
+- **Contact background (`da4cc94`):** the dark overlay on the skyline photo was lightened from 90/85/90% to 65/55/65% (`from-brand-ink/65 via-brand-ink/55 to-brand-dark/65` in `Contact.jsx`). The subtitle is now `text-gray-100`. The text stays white and easy to read on the photo.
+- **Deploy:** both changes were built, pushed to `main`, deployed with `vercel --prod`, and published to the Freebuff Sites preview. The live Vercel site and the preview serve the same bundle, `index-DPUDNjnW.js`.
+- **Final live checks (phone width 390 px, EN and BM):** no horizontal overflow and no console errors. Contact photo loads and the heading is white. Menu and language toggle work.
+- **Speed re-check on live `/en`:** local Lighthouse mobile scores Performance 76, Accessibility 100, Best Practices 100, SEO 100; FCP 1.8 s, LCP 2.5 s, TBT 750 ms, CLS 0.016. Tap delay (INP, 4× CPU slowdown): max 64 ms (language toggle 64 ms, menu 32 ms, AI open 56 ms). PageSpeed Insights API was still HTTP 429 (daily quota).
+- **Device emulation (not real phones):** Pixel 7 (Chromium profile) and iPhone 14 (WebKit profile) passed on the live site: sand header, transparent logo, EN↔BM toggle, Contact photo, and the two civil detail photos (`re1.jpeg`, `re2.jpeg`) on EN and BM pages.
+- **Real iPhone Safari check:** still pending (see section 7B). Playwright WebKit on Windows showed thin variable-font text, but this comes from that test build. Both live font files return HTTP 200 as `font/woff2`, and all 18 `font-display` headings use weight 800 inside Plus Jakarta Sans 600–800.
+
+---
+
 ## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
 |---|---|---|
 | Home (EN) | https://zulhaiqalresources.vercel.app/en | PASS |
 | Home (BM) | https://zulhaiqalresources.vercel.app/bm/ | PASS |
+| Mission & Vision section | Home -> #mission | PASS (sand background `#EAE5DD`; see Step 25) |
 | Services section | Home -> #services | PASS (5 cards; last 2 centered) |
 | Electrical detail | /en/services/electrical-engineering-work | PASS |
 | Civil detail | /en/services/civil-engineering-work | PASS (2 photos load: re1.jpeg, re2.jpeg; see Step 23) |
@@ -347,8 +361,8 @@
 | BM Supply detail | /bm/services/supply | PASS |
 | BM Cleaning detail | /bm/services/cleaning-services | PASS |
 | BM Mechanical detail | /bm/services/mechanical-engineering-work | PASS |
-| Gallery | Home -> #gallery | PASS (images load/lazy-load) |
-| Contact section | Home -> #contact | PASS (test enquiry submitted; Web3Forms email received; WhatsApp flow and honeypot verified; see Manual #1 and Step 19) |
+| Gallery | Home -> #gallery | PASS (sand background `#EAE5DD`; images load/lazy-load; see Step 25) |
+| Contact section | Home -> #contact | PASS (skyline photo with lighter 65/55/65% overlay and white text; test enquiry submitted; Web3Forms email received; WhatsApp flow and honeypot verified; see Manual #1, Step 19 and Step 25) |
 | WhatsApp CTA | Floating/contact links | PASS (link present) |
 | About section | Home -> #about | PASS (building photo as lighter section background + Google Maps in card; white heading; see Steps 22–23) |
 | Language toggle | EN/BM | PASS (pill alignment fixed; see Step 17) |
@@ -391,6 +405,8 @@
 | Civil Engineering Work detail had no project photos | ADDED (deployed) | `ServiceDetail.jsx` (`b52ba64`): added `/gallery/re1.jpeg` and `/gallery/re2.jpeg` to the detail page in the right column, same size as the other service photos. Local check: both photos load; see Step 23. |
 | About Us heading was dark on the photo background | FIXED (deployed) | `About.jsx` (`b52ba64`): added `text-white` to the heading, so it matches the white body text on the photo. Visual check on a phone still pending; see Step 23. |
 | INP: below-fold sections mounted all at once, making one long task on load | IMPROVED (deployed) | `BelowFold.jsx` (`b52ba64`): first three sections mount at once, the lower four mount in a second idle pass. Longest load task 115–189 ms → 60–139 ms (local, 4× CPU, slow mobile network); anchors and layout shift unaffected; see Step 23. |
+| Mission & Vision and Gallery backgrounds looked too white (cream) | FIXED (deployed, verified live) | `MissionVision.jsx`, `Gallery.jsx` (`b537b77`): background changed from cream `#FBFAF8` to sand `#EAE5DD`, matching the header; see Step 25. |
+| Contact background photo was too dark | FIXED (deployed, verified live) | `Contact.jsx` (`da4cc94`): overlay lightened from 90/85/90% to 65/55/65%; subtitle set to `text-gray-100`; see Step 25. |
 
 ---
 
@@ -413,6 +429,7 @@
 | Accessibility 100, 1024 px overflow fix, final automated checks | Deployed and verified live (commits `b91b5b7`, `3215080`, `a701a51`; pushed to `main`; deployed with `vercel --prod`; see Step 21) |
 | About Us location map & background photo | Deployed and verified live (commits `b7d0e84`, `2317e57`, `dcfc19d`; pushed to `main`; deployed with `vercel --prod`; see Step 22) |
 | Civil detail photos, white About heading, two-pass below-fold mount | Deployed (commits `fb65d24`, `b52ba64`, `a0111b6`; live bundle `index-CEChykV7.js`; see Step 23) |
+| Sand backgrounds and lighter Contact overlay (plus header, Contact photo, logo/footer from Step 24 work) | Deployed and verified live (commits `57ea393`, `b537b77`, `da4cc94`; live bundle `index-DPUDNjnW.js` on Vercel and Freebuff Sites preview; see Step 25) |
 
 ---
 
@@ -436,6 +453,7 @@ All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and
 | Interaction latency under 4× CPU throttle (INP) | PASS | 56–152 ms, no long tasks on taps; see Step 17 |
 | Social tags & OG images (10 service pages) + photos + sitemap/robots | PASS | Bot user-agent audit; see Steps 16 and 20 |
 | Civil detail photos, white About heading, two-pass below-fold mount | PASS | Both civil photos load; heading is white; longest load task 60–139 ms (was 115–189 ms); all 6 hash anchors land 88 px from top with layout shift 0; see Step 23 |
+| Sand backgrounds (Mission & Vision, Gallery), lighter Contact overlay, final live checks | PASS | Live bundle `index-DPUDNjnW.js` on Vercel and preview; 390 px EN/BM with no overflow or errors; INP max 64 ms; see Step 25 |
 | PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 21 |
 
 ### B. Manual by client / physical device — STILL PENDING
