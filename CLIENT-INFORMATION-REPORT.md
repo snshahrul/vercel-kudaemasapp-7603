@@ -104,7 +104,10 @@
   - Google Fonts no longer blocks the first display.
   - Changes: removed blur filters and backdrop blur from cards, navbar, lightbox and buttons; replaced blur blobs with plain radial gradients; removed mask-image grid layers. Look checked at phone width after the change (hero cards, service cards, navbar): all still look right.
 - Further performance work was deployed after this run (hero preload, lazy Services photo, JS split, self-hosted fonts). See Step 15 for those results.
-- PageSpeed Insights API is still rate-limited (HTTP 429). Desktop Lighthouse run still recommended.
+- **Desktop Lighthouse on live home `/en` (2026-12-29, current live build, Lighthouse 12.8.2 desktop preset):** Performance **96**, Accessibility **99**, Best Practices **100**, SEO **100**.
+  - FCP 0.8 s, LCP 0.9 s, Speed Index 1.6 s, TBT 50 ms, CLS 0.003, Time to Interactive 1.0 s, page weight 994 KiB.
+  - Accessibility 99 (one point below 100) because of one `image-redundant-alt` finding: the navbar logo image `alt="Zulhaiqal Resources"` repeats the brand text next to it. The logo has no other issue.
+- PageSpeed Insights API is still rate-limited (HTTP 429). Both mobile and desktop runs use the local Lighthouse CLI.
 
 ### Step 8 ? Accessibility (Basic Check)
 **Result: PASS (basic)**
@@ -180,7 +183,11 @@
 - **Menu/footer speed fix (`b9c615c`):** Navbar and Footer links now use app links instead of plain `<a href>`. Switching from a service detail page no longer reloads the whole site. Footer links now keep the `/en` or `/bm` prefix.
 - **Click delay fix (`232e4f0`):** the EN/BM toggle no longer re-renders the whole page inside the click handler. Fade state moved to a separate small context. Live desktop click timing: BM 112 ms (was 80–96 ms before on desktop run to run), service card 40 ms. No click over 200 ms measured on desktop.
 - Live verification after each deploy: EN/BM switch keeps the Services section; page title, canonical and address record update correctly; `/sitemap.xml` and `/robots.txt` return HTTP 200.
-- Note: click timings were measured on a desktop browser. Mobile Lighthouse re-check is done (Steps 7 and 15). Mobile re-check of click delay is still pending.
+- **Mobile CPU throttle re-check (2026-12-29, live site):** measured on the live home page with a 390 × 844 phone viewport and 4× CPU slowdown (the DevTools mobile setting), using the browser Event Timing API (the same measure as INP).
+  - EN/BM toggle: click response 40–88 ms over 16 recorded clicks (2 runs of 8). Typical value about 56–64 ms. No click went over 100 ms.
+  - Service card click to open the detail page: 112–152 ms.
+  - The new language text appears after the click in 215–659 ms. This includes the built-in 180 ms fade delay, so the text change looks smooth, not slow.
+  - Detail page shows its content 0.6–1.5 s after the card click. This is page load time, not click delay.
 
 ---
 
@@ -248,12 +255,14 @@
 | Live metadata re-check | PASS | Title, description, canonical, hreflang and OG tags correct; `og:image` returns HTTP 200. |
 | Language toggle lost the `#section` and added a trailing slash (`/bm/`) | FIXED (deployed, verified live) | `LanguageContext.jsx`: URL sync now swaps only the `/en` or `/bm` prefix and keeps path, query and hash (`b9c615c`). Verified live on `/en#services` ↔ `/bm#services` and on `/bm/services/supply`. |
 | Menu and footer links reloaded the whole site from service pages | FIXED (deployed) | `Navbar.jsx` and `Footer.jsx`: internal links now use app links (`b9c615c`). Footer links keep the language prefix. |
+| Mobile click delay under 4× CPU throttle | PASS (live, 2026-12-29) | Toggle click 40–88 ms (16 clicks); service card click 112–152 ms. New text shows after the 180 ms fade, 215–659 ms after the click. |
 | Click delay: EN/BM toggle blocked UI for 347 ms | FIXED (deployed) | `LanguageContext.jsx` and `App.jsx`: moved fade state to its own context and a small `FadeMain` wrapper, so the click no longer re-renders every component (`232e4f0`). Live desktop BM click 112 ms, service card 40 ms. Mobile re-check still pending. |
 | Mobile Lighthouse check on live home page | IMPROVED (deployed) | Baseline: Performance 53, Accessibility 93, Best Practices 100, SEO 100; TBT 1,940 ms. After blur/gradient paint removal and non-blocking fonts: Performance 76, Accessibility 100, Best Practices 100, SEO 100; TBT 280 ms. Further speed work in Steps 15. |
 | Invalid `dl/dt/dd` markup in Hero stats and Project Records | FIXED (deployed) | Replaced with `div/p` (`9df5223`); Lighthouse mobile Accessibility 93 → 100. |
 | Heavy blur/gradient paint and render-blocking Google Fonts CSS | FIXED (deployed) | Removed backdrop blur, blur blobs and mask layers; Google Fonts loads without blocking (`1e10caa`). Lighthouse mobile Performance 53 → 76 (76/100/100/100). |
 | Social apps showed home title/image for service links | FIXED (deployed) | Static HTML per service page (EN/BM) with own title, description, Open Graph and Twitter tags, plus 1200 × 630 preview images (`8e6bdc1`). Verified live with bot user agent. |
 | Edge and Firefox not tested | DONE | Tested live on desktop; PASS (Firefox smooth scroll is slower, not a bug). |
+| Navbar logo alt text repeats the brand text (`image-redundant-alt`) | OPEN (desktop Lighthouse) | Desktop Lighthouse Accessibility 99. The navbar logo `alt="Zulhaiqal Resources"` duplicates the brand text next to it. Option: use empty alt for the logo, since the link text already names the brand. |
 
 ---
 
@@ -278,8 +287,8 @@
 - ~~Confirm the test enquiry email was received in the inbox (Web3Forms delivery)~~ — CONFIRMED by client (2026-12-28).
 - ~~Deploy the local Services scroll fix and back-arrow fix, then re-test them on the live site~~ — DONE (deployed and verified on live site, EN and BM).
 - ~~Run Chrome Lighthouse (mobile) for CWV (INP/LCP/CLS)~~ — DONE (latest result after style/font fixes: **Performance 76, Accessibility 100, Best Practices 100, SEO 100**; further speed work recorded in Step 15).
-- Run desktop Lighthouse. PageSpeed Insights API is still rate-limited (HTTP 429); mobile runs use the local Lighthouse CLI.
-- Re-check EN/BM click delay warning on a real phone or DevTools mobile CPU throttle (desktop measurement is 112 ms).
+- ~~Run desktop Lighthouse~~ — DONE (2026-12-29): **Performance 96, Accessibility 99, Best Practices 100, SEO 100**; FCP 0.8 s, LCP 0.9 s, TBT 50 ms, CLS 0.003 (see Step 7).
+- ~~Re-check EN/BM click delay on a phone or with mobile CPU throttle~~ — DONE (2026-12-29, 4× CPU throttle on live site: toggle click 40–88 ms, card click 112–152 ms; see Step 14). Real-phone spot check still useful.
 - ~~Test Firefox and Edge~~ — DONE on desktop (PASS; Firefox smooth scroll to Services is slower, not a bug). Still pending: Safari (macOS/iOS) and real Android/iOS devices.
 - ~~Check social tags for service pages~~ — DONE (all 10 service URLs checked live with a bot user agent; tags and images correct, see Step 16). Optional: paste links into WhatsApp/Facebook/LinkedIn to refresh cached old previews.
 - Confirm whether the Company and Service fields must stay required on the enquiry form.
