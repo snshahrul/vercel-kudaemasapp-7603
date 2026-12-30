@@ -61,7 +61,10 @@ export default function Navbar() {
       if (navRef.current && !navRef.current.contains(e.target)) setOpenMenu(null);
     };
     const onKey = (e) => {
-      if (e.key === "Escape") setOpenMenu(null);
+      if (e.key === "Escape") {
+        setOpenMenu(null);
+        setOpen(false);
+      }
     };
     document.addEventListener("mousedown", onClick);
     document.addEventListener("keydown", onKey);
