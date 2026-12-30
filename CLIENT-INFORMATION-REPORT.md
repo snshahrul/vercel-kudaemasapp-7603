@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, final live checks, and the latest PageSpeed retry)  
+**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, final live checks, the latest PageSpeed retry, and the Escape-closes-mobile-menu fix)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -439,6 +439,7 @@
 | INP: below-fold sections mounted all at once, making one long task on load | IMPROVED (deployed) | `BelowFold.jsx` (`b52ba64`): first three sections mount at once, the lower four mount in a second idle pass. Longest load task 115–189 ms → 60–139 ms (local, 4× CPU, slow mobile network); anchors and layout shift unaffected; see Step 23. |
 | Mission & Vision and Gallery backgrounds looked too white (cream) | FIXED (deployed, verified live) | `MissionVision.jsx`, `Gallery.jsx` (`b537b77`): background changed from cream `#FBFAF8` to sand `#EAE5DD`, matching the header; see Step 25. |
 | Contact background photo was too dark | FIXED (deployed, verified live) | `Contact.jsx` (`da4cc94`): overlay lightened from 90/85/90% to 65/55/65%; subtitle set to `text-gray-100`; see Step 25. |
+| Mobile menu stayed open when Escape was pressed | FIXED (deployed, verified live) | `Navbar.jsx` (`dcddccf`): Escape key handler now also closes the mobile menu; live phone-width check PASS on Vercel and the Sites preview; see Step 27. |
 
 ---
 
@@ -462,6 +463,7 @@
 | About Us location map & background photo | Deployed and verified live (commits `b7d0e84`, `2317e57`, `dcfc19d`; pushed to `main`; deployed with `vercel --prod`; see Step 22) |
 | Civil detail photos, white About heading, two-pass below-fold mount | Deployed (commits `fb65d24`, `b52ba64`, `a0111b6`; live bundle `index-CEChykV7.js`; see Step 23) |
 | Sand backgrounds and lighter Contact overlay (plus header, Contact photo, logo/footer from Step 24 work) | Deployed and verified live (commits `57ea393`, `b537b77`, `da4cc94`; live bundle `index-DPUDNjnW.js` on Vercel and Freebuff Sites preview; see Step 25) |
+| Escape key closes the mobile menu | Deployed and verified live (commit `dcddccf`; live bundle `index-CJCW6L26.js` on Vercel and Freebuff Sites preview; see Step 27) |
 
 ---
 
@@ -488,6 +490,7 @@ All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and
 | Sand backgrounds (Mission & Vision, Gallery), lighter Contact overlay, final live checks | PASS | Live bundle `index-DPUDNjnW.js` on Vercel and preview; 390 px EN/BM with no overflow or errors; INP max 64 ms; see Step 25 |
 | PageSpeed Insights retry, Lighthouse fallback and tap-delay comparison | PSI BLOCKED (HTTP 429); fallback PASS, no regression | Lighthouse mobile 79 / 100 / 100 / 100 (was 76 / 100 / 100 / 100); FCP 1.6 s, LCP 2.3 s, TBT 660 ms, CLS 0.016; tap delay 56–88 ms (was 32–64 ms); see Step 26 |
 | PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 26 |
+| Escape key closes the mobile menu | PASS | Live phone-width check (390 × 844) on Vercel and the Sites preview: menu opens on tap, closes on Escape, 0 console errors; live bundle `index-CJCW6L26.js`; see Step 27 |
 
 ### B. Manual by client / physical device — STILL PENDING
 These cannot be done from this Windows environment (no Safari/WebKit, no physical devices, no client accounts) and need you or the client:
@@ -515,6 +518,7 @@ These cannot be done from this Windows environment (no Safari/WebKit, no physica
 - ~~Web3Forms usage, delivery, honeypot and bundle check~~ — DONE (deployed and verified live; see Step 19).
 - ~~Navbar logo `alt` / `link-name` accessibility polish~~ — DONE (deployed and verified live; Accessibility 100 on desktop and mobile; see Step 21).
 - ~~PageSpeed Insights API re-run~~ — ATTEMPTED again 2026-12-31, API returned HTTP 429; local Lighthouse CLI and tap-delay test used, no regression (see Step 26).
+- ~~Make Escape close the mobile menu~~ — DONE (commit `dcddccf`; deployed to Vercel and the Sites preview; live phone-width check PASS; see Step 27).
 
 ---
 *End of report.*
