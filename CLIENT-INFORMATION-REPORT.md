@@ -316,7 +316,7 @@
 ---
 
 ### Step 24 — Freebuff Sites Preview & Security Clean-up (2026-12-31)
-**Result: PASS (preview live; one manual security item still pending)**
+**Result: PASS (preview live; leaked tokens deleted, git push works again)**
 
 - **Freebuff Sites preview:** new site `zulhaiqal-resources` (ID `f5e0b755-2bce-45e1-ba2d-737400bf88de`, kept in `SITE.md`) at **https://zulhaiqal-resources-vbg8l8-preview.freebuff.site**. It was checked against the existing sites first; only an unrelated site existed, so a new site was made.
 - **PDF size fix:** the first Publish attempt failed with “Each site file may be at most 25 MiB”. The cause was `public/PROFIL SYARIKAT ZULHAIQAL RESOURCES_20260123_034918_0000 (edited).pdf` (69.7 MB), which Vite copied into `dist/`. The PDF was moved to `docs/` (still in the repo, still in git history) and is no longer in `dist/`. `dist/` is now 3.7 MB. The PDF returns HTTP 404 on the live Vercel site.
@@ -326,7 +326,8 @@
 - **Security finding — `/access.txt` was public:** `public/access.txt` held a Vercel token and a GitHub personal access token. Vite copied it into `dist/`, so the live Vercel site served it at `/access.txt` (HTTP 200). The file was deleted from `public/` and from `dist/`.
   - **Vercel token:** revoked (token named `opend-zr`); the old token now returns HTTP 403. Other Vercel tokens, including the CLI login, were kept.
   - **Vercel site:** rebuilt and redeployed; `/access.txt` now returns HTTP 404 on both `zulhaiqalresources.vercel.app` and `www.zulhaiqalresources.online`.
-  - **GitHub token:** still valid at the time of this note. GitHub has no API to revoke a classic `ghp_` token from a script, so it must be deleted by hand at https://github.com/settings/tokens (classic token starting `ghp_4awN`). The next `git push` may ask to sign in again after that.
+  - **GitHub token:** the leaked classic token `ghp_4awN` (token named `openzr`, scope `repo`) was deleted by hand in GitHub settings → Developer settings → Personal access tokens → Tokens (classic). The token now returns HTTP 401. GitHub has no API to delete a classic token, so this step is manual. A leftover copy of the file in the local gitignored `freebuff-sites-build/assets/access.txt` was also deleted.
+  - **Git push:** after the delete, the old token saved in Windows Credential Manager no longer worked. The old entry was removed, and git was signed in again through the browser sign-in from Git Credential Manager (GitHub account `snshahrul`). No new token was made by hand. `git push origin main` works again. The other classic token `open-zr` (scope `repo`, never used) is still in the account; delete it if it is not needed.
 - **Note:** `public/access.txt` was gitignored and never in git, so no commit records its removal. Put credentials only in env files or secret stores, never in `public/`.
 
 ---
