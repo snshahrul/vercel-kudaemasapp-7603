@@ -270,7 +270,7 @@
 ### Step 20 — Final Live Audit (2026-12-31)
 **Result: PASS**
 - All **10 service detail URLs** (5 EN + 5 BM) return HTTP 200 with their own title, canonical, hreflang, `og:title`, `og:description` and `og:image`.
-- All **7 checked hero/service photos** (`hero-specialisation.webp`, `ps2.webp`, `ps3.webp`, `ac1.jpeg`, `electrical assessories.jpeg`, `cl1.jpeg`, `cl2.jpeg`) return HTTP 200.
+- All **9 checked hero/service photos** (`hero-specialisation.webp`, `ps2.webp`, `ps3.webp`, `ac1.jpeg`, `electrical assessories.jpeg`, `cl1.jpeg`, `cl2.jpeg`, `re1.jpeg`, `re2.jpeg`) return HTTP 200. The two civil detail photos (`re1.jpeg`, `re2.jpeg`) were added on 2026-12-31 (see Step 23) and checked live: both return HTTP 200, `image/jpeg`.
 - `/sitemap.xml` and `/robots.txt` return HTTP 200; `/api-key.txt` returns 404.
 - **Desktop Lighthouse:** Performance **98–100**, Accessibility **100**, Best Practices **100**, SEO **100**; TBT 10–20 ms, LCP 0.6–0.8 s, CLS 0.003.
 - **Mobile Lighthouse:** Performance **87–97** (TBT 130–190 ms, LCP 2.1–3.5 s, CLS 0.016), Accessibility **100**, Best Practices **100**, SEO **100** (no failing binary audits). Earlier runs measured 88–99 Performance; variation comes from local machine load, all above the 76 baseline.
@@ -301,7 +301,7 @@
 ---
 
 ### Step 23 — Civil Detail Photos, White About Heading & Two-Pass Below-Fold Mount (2026-12-31)
-**Result: PASS (local build; live bundle `index-C7twVO8A.js` matches commit `b52ba64`)**
+**Result: PASS (live; live bundle `index-CEChykV7.js` matches commit `a0111b6`)**
 
 - **Civil Engineering Work detail photos (`fb65d24`, `b52ba64`):** added two photos to the Civil Engineering Work detail page: `/gallery/re1.jpeg` (before/after room renovation) and `/gallery/re2.jpeg` (renovated hall). They sit in the right column at the same size as the other service photos (`h-[320px]`). Local browser check on `/en/services/civil-engineering-work`: both photos loaded (`naturalWidth > 0`). `/gallery/re1.jpeg` also returns HTTP 200 on the live site.
 - **About Us heading in white (`b52ba64`):** the heading “A Trusted Bumiputera Contractor Since 2019” (and the BM heading) now uses `text-white` on the About photo background. The white text rule comes after the dark title rule in the built CSS, so it overrides it. The heading is white in both languages. Visual check on a phone is still pending.
@@ -311,7 +311,7 @@
   - Tap check on the home page during load (same settings): tap on the page stayed at **70–90 ms**.
   - Scroll and layout check: all 6 anchors (`#about`, `#services`, `#mission`, `#credentials`, `#gallery`, `#contact`) opened fresh on mobile (390 px, 4× CPU) and desktop (1366 px) landed **88 px** from the top (below the sticky navbar), layout shift **0** in all 12 cases, and all 6 sections were present after about 1.8 s. The 1200 ms idle deadline is well inside the 3 s hash-scroll retry window in `App.jsx`.
   - PageSpeed Insights API was still HTTP 429 (daily quota), so these numbers come from the local build. Field data on PageSpeed updates over about 28 days.
-- A small cleanup to `BelowFold.jsx` (merged the idle callback into one line, shortened the comment) is not committed yet. It does not change behavior.
+- A small cleanup to `BelowFold.jsx` (merged the idle callback into one line, shortened the comment) is pushed to `main` in `a0111b6` and live. It does not change behavior.
 
 ---
 
@@ -395,7 +395,7 @@
 | Hero/toggle alignment, interaction latency, AI Assistant and Web3Forms | Deployed and verified live (commits `263416e`, `90d99b0`, `eb95a10`, `78cf8ca`; pushed to `main`; deployed with `vercel --prod`) |
 | Accessibility 100, 1024 px overflow fix, final automated checks | Deployed and verified live (commits `b91b5b7`, `3215080`, `a701a51`; pushed to `main`; deployed with `vercel --prod`; see Step 21) |
 | About Us location map & background photo | Deployed and verified live (commits `b7d0e84`, `2317e57`, `dcfc19d`; pushed to `main`; deployed with `vercel --prod`; see Step 22) |
-| Civil detail photos, white About heading, two-pass below-fold mount | Deployed (commits `fb65d24`, `b52ba64`; live bundle `index-C7twVO8A.js`; see Step 23) |
+| Civil detail photos, white About heading, two-pass below-fold mount | Deployed (commits `fb65d24`, `b52ba64`, `a0111b6`; live bundle `index-CEChykV7.js`; see Step 23) |
 
 ---
 
