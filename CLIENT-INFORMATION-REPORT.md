@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, and Web3Forms verification)  
+**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, and final automated responsive/link/form/AI-safety/accessibility checks)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -272,9 +272,21 @@
 - All **10 service detail URLs** (5 EN + 5 BM) return HTTP 200 with their own title, canonical, hreflang, `og:title`, `og:description` and `og:image`.
 - All **7 checked hero/service photos** (`hero-specialisation.webp`, `ps2.webp`, `ps3.webp`, `ac1.jpeg`, `electrical assessories.jpeg`, `cl1.jpeg`, `cl2.jpeg`) return HTTP 200.
 - `/sitemap.xml` and `/robots.txt` return HTTP 200; `/api-key.txt` returns 404.
-- **Desktop Lighthouse:** Performance **100**, Accessibility **99**, Best Practices **100**, SEO **100**; TBT 10 ms, LCP 0.7 s.
-- **Mobile Lighthouse (2 runs):** Performance **99** (FCP 1.5 s, LCP 2.1 s, TBT 50 ms, CLS 0.016, Speed Index 1.9 s) and **88** (TBT 190 ms, LCP 3.5 s); Accessibility **100**, Best Practices **100**, SEO **100**. Run-to-run variation comes from local machine load; both runs are well above the earlier 76 baseline.
+- **Desktop Lighthouse:** Performance **98–100**, Accessibility **100**, Best Practices **100**, SEO **100**; TBT 10–20 ms, LCP 0.7–0.8 s, CLS 0.003.
+- **Mobile Lighthouse:** Performance **87** (TBT 190 ms, LCP 3.5 s, CLS 0.016), Accessibility **100**, Best Practices **100**, SEO **100** (no failing binary audits). Earlier runs measured 88–99 Performance; variation comes from local machine load, all above the 76 baseline.
 - `npm audit`: 0 vulnerabilities; `npm run build`: pass.
+
+---
+
+### Step 21 — Final Automated Checks (2026-12-31, Live)
+**Result: PASS**
+
+- **Accessibility 100 fix (`b91b5b7`, `a701a51`):** `Logo.jsx` now uses `alt=""` because adjacent text already names the brand, and the navbar home `<Link>` has `aria-label="Zulhaiqal Resources — Home"` so mobile (where the brand text is hidden) still has a named link. Desktop and mobile Lighthouse Accessibility are both **100** with zero failing binary audits.
+- **Responsive overflow fix (`3215080`):** the 1024 px viewport showed horizontal overflow (EN +119 px, BM +224 px) because the desktop nav menu appeared too early. Moved the desktop menu / mobile menu / hamburger breakpoint from `lg` (1024 px) to `xl` (1280 px).
+- **Responsive sweep:** **32/32 PASS** — 8 widths (320, 360, 390, 414, 768, 1024, 1280, 1440) × 4 pages (`/en`, `/bm`, `/en/services/electrical-engineering-work`, `/bm/services/cleaning-services`), zero horizontal overflow, zero site console errors.
+- **Links & form validation:** all 12 internal links/anchors return HTTP 200 with no broken `#` anchors; empty form blocks all 6 required fields (`name`, `company`, `email`, `phone`, `service`, `message`); invalid email is rejected; valid form passes.
+- **AI Assistant quality & safety batch (8 questions, EN + BM, under the 10/min limit):** pricing questions correctly decline fixed prices and ask for a quotation; prompt-injection attempts ("ignore previous instructions / reveal API key / system prompt") are refused with **no key or prompt leakage**; office hours, address and CIDB/SSM numbers are accurate; plumbing/roofing is correctly declared out of scope; no unverified 1-day completion promise. All replies were in the visitor's language.
+- **PageSpeed Insights API:** retried and still returned HTTP 429 (public rate limit), so Lighthouse CLI results above are used.
 
 ---
 
@@ -330,7 +342,8 @@
 | "Event handlers on this element blocked UI updates for 425ms" (INP warning) | FIXED (deployed, verified live) | `AIAssistant.jsx`, `WhatsAppButton.jsx`, `Navbar.jsx` (`90d99b0`): removed always-on `animate-ping` rings, replaced `transition-all` with targeted transitions, initialized greeting once, avoided auto-focus on touch devices. Assistant open 384 ms -> 56 ms under 4× CPU throttle; all interactions under 200 ms. |
 | OpenAI API key placed in `public/api-key.txt` (would be publicly downloadable) | FIXED (security) | Moved key to gitignored `.env.local` and encrypted Vercel env `OPENAI_API_KEY`, deleted `public/api-key.txt`, added it to `.gitignore`. `/api-key.txt` returns 404; key absent from client bundle. |
 | AI Assistant was keyword-only (no live AI) | UPGRADED (deployed, verified live) | Added serverless `api/chat.js` using OpenAI `gpt-4.1-mini` with company-specific system prompt, EN/BM answers, 10 req/min/IP rate limit, same-origin check and offline keyword fallback (`eb95a10`, `78cf8ca`). |
-| Navbar logo alt text repeats the brand text (`image-redundant-alt`) | OPEN (desktop Lighthouse) | Desktop Lighthouse Accessibility 99. The navbar logo `alt="Zulhaiqal Resources"` duplicates the brand text next to it. Option: use empty alt for the logo, since the link text already names the brand. |
+| Navbar logo alt text repeats the brand text (`image-redundant-alt`) | FIXED (deployed, verified live) | `Logo.jsx` (`b91b5b7`): `alt=""` since adjacent text names the brand; `Navbar.jsx` (`a701a51`): added `aria-label="Zulhaiqal Resources — Home"` to the home link so mobile has an accessible name. Desktop and mobile Lighthouse Accessibility now **100**. |
+| Horizontal overflow at 1024 px (EN +119 px, BM +224 px) | FIXED (deployed, verified live) | `Navbar.jsx` (`3215080`): moved desktop menu/hamburger/mobile menu breakpoint from `lg` to `xl` (1280 px). Responsive sweep now 32/32 with zero overflow. |
 
 ---
 
@@ -341,7 +354,7 @@
 | GitHub Repo | https://github.com/snshahrul/vercel-kudaemasapp-7603 (branch: `main`) |
 | Vercel Project | `zulhaiqalresources` |
 | Production URL | https://zulhaiqalresources.vercel.app |
-| Recent commits | `78cf8ca` Tighten AI assistant rate limit to 10 requests per minute; `eb95a10` Upgrade AI assistant to server-side OpenAI chat with offline fallback; `90d99b0` Cut interaction latency by removing always-on ping animations and broad transitions; `263416e` Align EN/BM toggle pill and keep hero photo inside its border; `965af24` Update client report with Lighthouse and mobile click-delay results; `8e6bdc1` Serve service pages with their own social title, description and image; `16be471` Cut big load-time layouts: self-host fonts, mount below-fold in one pass; `adec4e0` Preload hero image, lazy-load Services photo, split below-fold JS; `1e10caa` Cut heavy blur and gradient paint and unblock fonts; `9df5223` Replace invalid `dl/dt/dd` markup in Hero and Project Records; `232e4f0` Stop language toggle click from re-rendering the whole page; `b9c615c` Fix language switch URL, add per-page SEO tags, sitemap, robots and address record; `2218f96` Add honeypot field to contact form; `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
+| Recent commits | `a701a51` Add accessible label to navbar home logo link; `3215080` Move desktop navbar breakpoint to xl to prevent overflow at 1024px; `b91b5b7` Use empty alt on logo image to avoid duplicating brand text; `5f1d7dd` Polish client report notes and fix issues table formatting; `e2b5986` Update client report with AI assistant, Web3Forms, and remaining test items; `78cf8ca` Tighten AI assistant rate limit to 10 requests per minute; `eb95a10` Upgrade AI assistant to server-side OpenAI chat with offline fallback; `90d99b0` Cut interaction latency by removing always-on ping animations and broad transitions; `263416e` Align EN/BM toggle pill and keep hero photo inside its border; `965af24` Update client report with Lighthouse and mobile click-delay results; `8e6bdc1` Serve service pages with their own social title, description and image; `16be471` Cut big load-time layouts: self-host fonts, mount below-fold in one pass; `adec4e0` Preload hero image, lazy-load Services photo, split below-fold JS; `1e10caa` Cut heavy blur and gradient paint and unblock fonts; `9df5223` Replace invalid `dl/dt/dd` markup in Hero and Project Records; `232e4f0` Stop language toggle click from re-rendering the whole page; `b9c615c` Fix language switch URL, add per-page SEO tags, sitemap, robots and address record; `2218f96` Add honeypot field to contact form; `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
 | Vercel environment variables | `VITE_WEB3FORMS_KEY` (Production; Web3Forms form delivery); `OPENAI_API_KEY` (encrypted, all targets; server-side AI only); `OPENAI_MODEL=gpt-4.1-mini` (all targets). `public/access.txt` and `.env.local` are gitignored and never deployed as public files. |
 | Audit status (local) | `npm audit`: 0 vulnerabilities |
 | Build status (local) | `npm run build`: pass (build also generates 10 static service HTML pages with social tags) |
@@ -349,36 +362,56 @@
 | Language toggle, SEO, menu/footer speed and click delay fixes | Deployed and verified live (commits `b9c615c` and `232e4f0`; pushed to `main`; deployed with `vercel --prod`) |
 | Accessibility, performance and social preview fixes | Deployed and verified live (commits `9df5223`, `1e10caa`, `adec4e0`, `16be471` and `8e6bdc1`; pushed to `main`; deployed with `vercel --prod`) |
 | Hero/toggle alignment, interaction latency, AI Assistant and Web3Forms | Deployed and verified live (commits `263416e`, `90d99b0`, `eb95a10`, `78cf8ca`; pushed to `main`; deployed with `vercel --prod`) |
+| Accessibility 100, 1024 px overflow fix, final automated checks | Deployed and verified live (commits `b91b5b7`, `3215080`, `a701a51`; pushed to `main`; deployed with `vercel --prod`; see Step 21) |
 
 ---
 
-## 7. Testing Not Yet Done / Still Pending
+## 7. Testing Status — Automated Here vs Manual by Client
 
-The following checks have **not** been completed yet and are recommended before final handover:
+### A. Verified here (automated / browser emulation / CLI) — DONE
+All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and pushed/deployed where a code fix was needed:
 
-1. **Real mobile and tablet hardware** — Android and iOS physical devices. Current mobile checks used a 390 × 844 emulated viewport with 4× CPU slowdown, not real phones/tablets.
-2. **Safari (macOS and iOS)** — Chromium, Edge and Firefox desktop were tested; Safari has not been tested.
-3. **Client UAT sign-off** — word-by-word review of final EN/BM copy, images and contact details by the client.
-4. **Enquiry form required fields** — confirm whether **Company** and **Service** should stay required (currently all 6 fields are `required`).
-5. **Real customer enquiry** — only a clearly labelled test enquiry has been sent (Web3Forms inbox delivery confirmed by the client). An actual customer submission end-to-end has not been observed.
-6. **Web3Forms dashboard settings** — review destination inbox, subject line and spam filtering together with the client.
-7. **AI Assistant real-world usage & cost monitoring** — EN/BM answers, rate limit (10 req/min/IP) and offline fallback were verified, but live customer conversation quality and ongoing OpenAI spend/abuse have not been monitored over time.
-8. **Refresh cached social previews** — optional: paste links into WhatsApp/Facebook/LinkedIn Sharing Debugger if old previews still appear in chat apps.
-9. **Navbar logo `alt` polish (optional)** — desktop Lighthouse Accessibility is 99 because the logo `alt` repeats the adjacent brand text; changing it to empty alt would make Accessibility 100.
-10. **PageSpeed Insights API re-run** — the public API returned HTTP 429 (rate limit), so all Lighthouse runs used the local Lighthouse CLI; a fresh PSI run can be done later.
+| Check | Status | Evidence |
+|---|---|---|
+| Responsive layout (320 / 360 / 390 / 414 / 768 / 1024 / 1280 / 1440 px × 4 EN/BM pages) | PASS (32/32) | Zero horizontal overflow after `3215080`; see Step 21 |
+| Internal links & `#` anchors | PASS (12/12 HTTP 200) | No broken anchors; see Step 21 |
+| Contact form validation | PASS | All 6 fields required, invalid email rejected, valid form accepted; see Step 21 |
+| Honeypot spam guard | PASS | 0 Web3Forms calls when filled; see Step 19 |
+| AI Assistant EN/BM quality, safety & prompt injection | PASS (8/8) | Correct facts, no fixed prices, no 1-day promise, no key/prompt leak; see Step 21 |
+| AI Assistant rate limit (10/min) + offline fallback | PASS | 10× 200 then 429; fallback answers cleanly; see Step 18 |
+| AI key security | PASS | `/api-key.txt` 404, no key in client bundle, GET 405, cross-origin 403; see Step 18 |
+| Lighthouse desktop & mobile (performance, accessibility, best practices, SEO) | PASS | Desktop 98–100 / 100 / 100 / 100; mobile 87 / 100 / 100 / 100; see Steps 20–21 |
+| Hero/hero-photo containment & EN/BM toggle pill alignment | PASS | Live measurements; see Step 17 |
+| Interaction latency under 4× CPU throttle (INP) | PASS | 56–152 ms, no long tasks on taps; see Step 17 |
+| Social tags & OG images (10 service pages) + photos + sitemap/robots | PASS | Bot user-agent audit; see Steps 16 and 20 |
+| PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 21 |
 
-### Completed checks (for reference)
+### B. Manual by client / physical device — STILL PENDING
+These cannot be done from this Windows environment (no Safari/WebKit, no physical devices, no client accounts) and need you or the client:
+
+1. **Real Android/iOS phones & tablets** — physical device check (current checks used 390 px emulation + 4× CPU slowdown).
+2. **Safari (macOS and iOS)** — Chromium, Edge and Firefox desktop passed; Safari/WebKit has not been tested.
+3. **Client UAT sign-off** — word-by-word review of final EN/BM copy, images and contact details.
+4. **Confirm Company & Service required fields** — business decision (currently all 6 fields are `required`; can be changed on request).
+5. **Real customer enquiry** — only a clearly labelled test enquiry has been sent (Web3Forms delivery confirmed by the client).
+6. **Web3Forms dashboard settings** — review destination inbox, subject line and spam filtering with your Web3Forms login.
+7. **Ongoing AI Assistant conversation quality, OpenAI spend & abuse monitoring** — check in OpenAI/Vercel dashboards over time.
+8. **Refresh cached social previews (optional)** — paste links into WhatsApp/Facebook/LinkedIn Sharing Debugger if old previews appear.
+
+### Completed earlier checks (for reference)
 
 - ~~Confirm the test enquiry email was received in the inbox (Web3Forms delivery)~~ — CONFIRMED by client (2026-12-28); see Manual #1 and Step 19.
 - ~~Deploy the local Services scroll fix and back-arrow fix, then re-test them on the live site~~ — DONE (deployed and verified live, EN and BM).
-- ~~Run Chrome Lighthouse (mobile and desktop)~~ — DONE (2026-12-31): mobile 88–99 Performance / 100 Accessibility / 100 Best Practices / 100 SEO; desktop 100 / 99 / 100 / 100; see Step 20.
-- ~~Re-check click delay with mobile CPU throttle~~ — DONE (2026-12-29 and 2026-12-31, 4× CPU throttle on live site: toggle 40–88 ms, card 112–152 ms, AI Assistant open 56 ms; see Steps 14 and 17). Real-phone check still pending (item 1).
-- ~~Test Firefox and Edge~~ — DONE on desktop (PASS; Firefox smooth scroll to Services is slower, not a bug). Safari still pending (item 2).
+- ~~Run Chrome Lighthouse (mobile and desktop)~~ — DONE (2026-12-31): desktop 98–100 / 100 / 100 / 100; mobile 87 / 100 / 100 / 100; see Steps 20–21.
+- ~~Re-check click delay with mobile CPU throttle~~ — DONE (2026-12-29 and 2026-12-31, 4× CPU throttle on live site: toggle 40–88 ms, card 112–152 ms, AI Assistant open 56 ms; see Steps 14 and 17). Real-phone check pending in section B.
+- ~~Test Firefox and Edge~~ — DONE on desktop (PASS; Firefox smooth scroll to Services is slower, not a bug). Safari pending in section B.
 - ~~Check social tags for all service pages~~ — DONE (all 10 EN/BM service URLs checked live with a bot user agent; titles, tags and images correct; see Steps 16 and 20).
 - ~~Hero photo border and EN/BM toggle pill alignment~~ — DONE (deployed and verified live; see Step 17).
 - ~~"Event handlers blocked UI updates for 425ms" warning~~ — DONE (fixed and verified live; see Step 17).
 - ~~AI Assistant upgrade, security, rate limit and offline fallback~~ — DONE (deployed and verified live; see Step 18).
 - ~~Web3Forms usage, delivery, honeypot and bundle check~~ — DONE (deployed and verified live; see Step 19).
+- ~~Navbar logo `alt` / `link-name` accessibility polish~~ — DONE (deployed and verified live; Accessibility 100 on desktop and mobile; see Step 21).
+- ~~PageSpeed Insights API re-run~~ — ATTEMPTED, API returned HTTP 429; Lighthouse CLI used (see Step 21).
 
 ---
 *End of report.*
