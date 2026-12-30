@@ -93,12 +93,23 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-white section-pad">
-      <div className="container-x">
+    <section id="contact" className="relative overflow-hidden bg-brand-ink section-pad">
+      {/* Kuala Lumpur skyline as the section background */}
+      <img
+        src="/gallery/contact-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/90 via-brand-ink/85 to-brand-dark/90" />
+      <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60" aria-hidden="true" />
+      <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow-center">{c.eyebrow}</p>
-          <h2 className="section-title">{c.title}</h2>
-          <p className="section-lead">{c.subtitle}</p>
+          <p className="eyebrow-center text-red-300">{c.eyebrow}</p>
+          <h2 className="section-title-light">{c.title}</h2>
+          <p className="section-lead text-gray-300">{c.subtitle}</p>
         </Reveal>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
@@ -121,7 +132,7 @@ export default function Contact() {
 
           <Reveal delay={120}>
             <form
-              className="relative space-y-5 overflow-hidden rounded-4xl border border-brand-sand bg-brand-cream/50 p-6 shadow-soft md:p-8"
+              className="relative space-y-5 overflow-hidden rounded-4xl border border-brand-sand bg-white/95 p-6 shadow-lift md:p-8"
               onSubmit={handleSubmit}
             >
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-red via-brand-dark to-transparent" />
@@ -213,7 +224,7 @@ export default function Contact() {
 
 function InfoCard({ icon: Icon, title, lines, href }) {
   const Content = (
-    <div className="group flex items-start gap-4 rounded-3xl border border-brand-sand bg-brand-cream/50 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-red/30 hover:bg-white hover:shadow-soft">
+    <div className="group flex items-start gap-4 rounded-3xl border border-brand-sand bg-white/95 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-red/30 hover:bg-white hover:shadow-soft">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-brand-red shadow-soft ring-1 ring-black/5 transition-all duration-300 group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red">
         <Icon size={20} />
       </div>

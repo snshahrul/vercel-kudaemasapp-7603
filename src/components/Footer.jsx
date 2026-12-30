@@ -25,7 +25,9 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.2fr_0.7fr_1.1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <Logo className="h-12 w-auto" />
+              <span className="inline-flex shrink-0 rounded-xl bg-brand-cream p-1.5">
+                <Logo className="h-11 w-auto" />
+              </span>
               <div>
                 <p className="font-display text-lg font-extrabold leading-tight text-white">
                   ZULHAIQAL

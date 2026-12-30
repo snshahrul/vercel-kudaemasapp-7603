@@ -120,8 +120,8 @@ export default function Navbar() {
       ref={navRef}
       className={`sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
-          ? "border-black/[0.06] bg-white/95 shadow-[0_8px_30px_-18px_rgba(13,13,13,0.35)]"
-          : "border-transparent bg-brand-cream/95"
+          ? "border-black/[0.06] bg-brand-sand/95 shadow-[0_8px_30px_-18px_rgba(13,13,13,0.35)]"
+          : "border-transparent bg-brand-sand/85"
       }`}
     >
       <nav className="container-x flex items-center justify-between gap-4 py-3.5">
