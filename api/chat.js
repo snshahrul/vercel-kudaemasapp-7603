@@ -22,7 +22,7 @@ Behaviour:
 // Simple in-memory rate limit per serverless instance.
 const hits = new Map();
 const WINDOW_MS = 60_000;
-const MAX_REQUESTS = 20;
+const MAX_REQUESTS = 10;
 
 function isRateLimited(ip) {
   const now = Date.now();
