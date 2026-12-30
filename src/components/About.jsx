@@ -22,7 +22,9 @@ export default function About() {
         decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/95 via-brand-ink/85 to-brand-ink/95" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/70 via-brand-ink/60 to-brand-ink/70" />
+      {/* Extra scrim behind the text for readability, keeping the photo visible elsewhere */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/80 via-brand-ink/55 to-transparent md:bg-gradient-to-r md:from-brand-ink/80 md:via-brand-ink/55 md:to-transparent" />
 
       <div className="container-x relative grid gap-12 md:grid-cols-2 md:items-center">
         <div>
