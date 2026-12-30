@@ -200,23 +200,22 @@ const SERVICE_KEYS = [
 // Side photos for some detail pages. "left" puts the photo before the list on mobile.
 const SERVICE_PHOTOS = {
   "electrical-engineering-work": [
-    { src: "/gallery/electrical.jpg", alt: "Electrical wiring work", side: "left", height: "h-[500px]" },
+    { src: "/gallery/electrical-work.jpg", alt: "Electrician working on a distribution panel", side: "left", height: "h-[500px]" },
   ],
   "civil-engineering-work": [
     { src: "/gallery/re1.jpeg", alt: "Civil renovation work", side: "right", height: "h-[320px]" },
     { src: "/gallery/re2.jpeg", alt: "Interior renovation work", side: "right", height: "h-[320px]" },
   ],
   "mechanical-engineering-work": [
-    { src: "/gallery/ps2.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
-    { src: "/gallery/ps3.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
+    { src: "/gallery/mechanical-hvac.jpg", alt: "Air conditioning units on a rooftop", side: "right", height: "h-[320px]" },
+    { src: "/gallery/mechanical-pump.jpg", alt: "Pump and motor maintenance", side: "right", height: "h-[320px]" },
   ],
   supply: [
-    { src: "/gallery/ac1.jpeg", alt: "Supply - air conditioning", side: "right", height: "h-[320px]" },
-    { src: "/gallery/electrical assessories.jpeg", alt: "Electrical accessories supply", side: "right", height: "h-[320px]" },
+    { src: "/gallery/electrical-supplies.jpg", alt: "Electrical supplies: cables, breakers, switches and sockets", side: "right", height: "h-[320px]" },
   ],
   "cleaning-services": [
-    { src: "/gallery/cl1.jpeg", alt: "Cleaning services work", side: "right", height: "h-[320px]" },
-    { src: "/gallery/cl2.jpeg", alt: "Cleaning services work", side: "right", height: "h-[320px]" },
+    { src: "/gallery/cleaning-office.jpg", alt: "Office glass cleaning", side: "right", height: "h-[320px]" },
+    { src: "/gallery/cleaning-facility.jpg", alt: "Warehouse floor cleaning", side: "right", height: "h-[320px]" },
   ],
 };
 
