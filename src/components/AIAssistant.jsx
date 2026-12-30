@@ -4,12 +4,12 @@ import { useLanguage } from "../context/LanguageContext";
 import ChatMessage from "./ChatMessage";
 
 // -------------------------------------------------------------
-// Knowledge base — bilingual keyword → answer engine
+// Offline fallback — used when the server-side AI endpoint is unavailable
 // -------------------------------------------------------------
 const KNOWLEDGE = {
   services: {
-    en: "We offer 5 core services:\n? Electrical Engineering Work\n? Civil Engineering Work\n? Mechanical Engineering Work\n? Supply (electrical equipment, cables, accessories & related materials)\n? Cleaning Services\n\nVisit the Services section for full details.",
-    bm: "Kami menawarkan 5 perkhidmatan utama:\n? Kerja Kejuruteraan Elektrik\n? Kerja Kejuruteraan Awam\n? Kerja Kejuruteraan Mekanikal\n? Pembekalan (peralatan elektrik, kabel, aksesori & bahan berkaitan)\n? Perkhidmatan Pembersihan\n\nLihat bahagian Perkhidmatan untuk butiran penuh.",
+    en: "We offer 5 core services:\n• Electrical Engineering Work\n• Civil Engineering Work\n• Mechanical Engineering Work\n• Supply (electrical equipment, cables, accessories & related materials)\n• Cleaning Services\n\nVisit the Services section for full details.",
+    bm: "Kami menawarkan 5 perkhidmatan utama:\n• Kerja Kejuruteraan Elektrik\n• Kerja Kejuruteraan Awam\n• Kerja Kejuruteraan Mekanikal\n• Pembekalan (peralatan elektrik, kabel, aksesori & bahan berkaitan)\n• Perkhidmatan Pembersihan\n\nLihat bahagian Perkhidmatan untuk butiran penuh.",
     keywords: ["service", "services", "what do you do", "offer", "perkhidmatan", "buat apa", "tawarkan", "kerja apa"],
   },
   cidb: {
@@ -146,6 +146,9 @@ export default function AIAssistant() {
   const listRef = useRef(null);
   const inputRef = useRef(null);
   const greetingRef = useRef(a.greeting);
+  const abortRef = useRef(null);
+
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   // Reset greeting when language changes
   useEffect(() => {
@@ -174,24 +177,46 @@ export default function AIAssistant() {
     });
   }, [messages, typing, open]);
 
-  const sendMessage = (text) => {
-    const trimmed = text.trim();
+  const sendMessage = async (text) => {
+    const trimmed = text.trim().slice(0, 600);
     if (!trimmed || typing) return;
 
-    // Add user message
     const userMsg = { role: "user", content: trimmed };
+    const conversation = [...messages, userMsg].slice(-8).map(({ role, content }) => ({ role, content }));
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
     setShowQuick(false);
-
-    // Simulate typing delay
     setTyping(true);
-    const delay = 500 + Math.random() * 700;
-    setTimeout(() => {
-      const reply = getAnswer(trimmed, lang);
-      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
-      setTyping(false);
-    }, delay);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const minWait = new Promise((resolve) => setTimeout(resolve, 350));
+
+    let reply = null;
+    try {
+      const [res] = await Promise.all([
+        fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lang, messages: conversation }),
+          signal: controller.signal,
+        }),
+        minWait,
+      ]);
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data?.reply === "string" && data.reply.trim()) reply = data.reply.trim();
+      }
+    } catch {
+      // Offline or request aborted — fall back to the built-in knowledge base
+    } finally {
+      abortRef.current = null;
+    }
+
+    if (controller.signal.aborted) return;
+
+    setMessages((prev) => [...prev, { role: "assistant", content: reply || getAnswer(trimmed, lang) }]);
+    setTyping(false);
   };
 
   const handleSubmit = (e) => {
@@ -204,6 +229,9 @@ export default function AIAssistant() {
   };
 
   const handleReset = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setTyping(false);
     setMessages([{ role: "assistant", content: a.greeting }]);
     greetingRef.current = a.greeting;
     setShowQuick(true);
