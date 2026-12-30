@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, and final automated responsive/link/form/AI-safety/accessibility checks)  
+**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, and About Us location map + background photo)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -272,8 +272,8 @@
 - All **10 service detail URLs** (5 EN + 5 BM) return HTTP 200 with their own title, canonical, hreflang, `og:title`, `og:description` and `og:image`.
 - All **7 checked hero/service photos** (`hero-specialisation.webp`, `ps2.webp`, `ps3.webp`, `ac1.jpeg`, `electrical assessories.jpeg`, `cl1.jpeg`, `cl2.jpeg`) return HTTP 200.
 - `/sitemap.xml` and `/robots.txt` return HTTP 200; `/api-key.txt` returns 404.
-- **Desktop Lighthouse:** Performance **98–100**, Accessibility **100**, Best Practices **100**, SEO **100**; TBT 10–20 ms, LCP 0.7–0.8 s, CLS 0.003.
-- **Mobile Lighthouse:** Performance **87** (TBT 190 ms, LCP 3.5 s, CLS 0.016), Accessibility **100**, Best Practices **100**, SEO **100** (no failing binary audits). Earlier runs measured 88–99 Performance; variation comes from local machine load, all above the 76 baseline.
+- **Desktop Lighthouse:** Performance **98–100**, Accessibility **100**, Best Practices **100**, SEO **100**; TBT 10–20 ms, LCP 0.6–0.8 s, CLS 0.003.
+- **Mobile Lighthouse:** Performance **87–97** (TBT 130–190 ms, LCP 2.1–3.5 s, CLS 0.016), Accessibility **100**, Best Practices **100**, SEO **100** (no failing binary audits). Earlier runs measured 88–99 Performance; variation comes from local machine load, all above the 76 baseline.
 - `npm audit`: 0 vulnerabilities; `npm run build`: pass.
 
 ---
@@ -287,6 +287,16 @@
 - **Links & form validation:** all 12 internal links/anchors return HTTP 200 with no broken `#` anchors; empty form blocks all 6 required fields (`name`, `company`, `email`, `phone`, `service`, `message`); invalid email is rejected; valid form passes.
 - **AI Assistant quality & safety batch (8 questions, EN + BM, under the 10/min limit):** pricing questions correctly decline fixed prices and ask for a quotation; prompt-injection attempts ("ignore previous instructions / reveal API key / system prompt") are refused with **no key or prompt leakage**; office hours, address and CIDB/SSM numbers are accurate; plumbing/roofing is correctly declared out of scope; no unverified 1-day completion promise. All replies were in the visitor's language.
 - **PageSpeed Insights API:** retried and still returned HTTP 429 (public rate limit), so Lighthouse CLI results above are used.
+
+---
+
+### Step 22 — About Us Section: Location Map & Background Photo (2026-12-31)
+**Result: PASS (live)**
+
+- **Building photo moved to background (`b7d0e84`, `2317e57`):** `/gallery/about-zr.png` is now a full-section background image (`alt=""`, `aria-hidden="true"`, lazy-loaded) instead of a photo inside the right-hand card. The overlay was initially too dark (85–95% ink) and was lightened on request to a **60–70%** base gradient plus a directional scrim behind the text (80% → 55% → transparent), so the building is clearly visible while white text stays readable.
+- **Location map in the card (`b7d0e84`):** the right-hand 4:5 card now contains a lazy-loaded Google Maps embed for **Menara Arina Uniti, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur**, with bilingual headings (`Find Our Office` / `Lokasi Pejabat Kami`), an `Open in Google Maps` / `Buka dalam Google Maps` link (`noopener,noreferrer`), and the full office address below the map. No Google Maps API key is required.
+- **Live checks (EN 1280 px, BM 390 px):** background photo loaded, map embed returned HTTP 200 and rendered, bilingual titles/labels correct, no horizontal overflow, no console errors.
+- **Post-change Lighthouse:** desktop **100 / 100 / 100 / 100** (TBT 20 ms, LCP 0.6 s); mobile **97 / 100 / 100 / 100** (TBT 130 ms, LCP 2.1 s), zero failing binary audits.
 
 ---
 
@@ -308,6 +318,7 @@
 | Gallery | Home -> #gallery | PASS (images load/lazy-load) |
 | Contact section | Home -> #contact | PASS (test enquiry submitted; Web3Forms email received; WhatsApp flow and honeypot verified; see Manual #1 and Step 19) |
 | WhatsApp CTA | Floating/contact links | PASS (link present) |
+| About section | Home -> #about | PASS (building photo as lighter section background + Google Maps in card; see Step 22) |
 | Language toggle | EN/BM | PASS (pill alignment fixed; see Step 17) |
 | Hero specialization photo | Home -> hero card | PASS (photo and badge contained inside border; see Step 17) |
 | AI Assistant | Bottom-left floating button | PASS (OpenAI `gpt-4.1-mini` via `/api/chat`, EN/BM, rate limit and fallback verified; see Step 18) |
@@ -344,6 +355,7 @@
 | AI Assistant was keyword-only (no live AI) | UPGRADED (deployed, verified live) | Added serverless `api/chat.js` using OpenAI `gpt-4.1-mini` with company-specific system prompt, EN/BM answers, 10 req/min/IP rate limit, same-origin check and offline keyword fallback (`eb95a10`, `78cf8ca`). |
 | Navbar logo alt text repeats the brand text (`image-redundant-alt`) | FIXED (deployed, verified live) | `Logo.jsx` (`b91b5b7`): `alt=""` since adjacent text names the brand; `Navbar.jsx` (`a701a51`): added `aria-label="Zulhaiqal Resources — Home"` to the home link so mobile has an accessible name. Desktop and mobile Lighthouse Accessibility now **100**. |
 | Horizontal overflow at 1024 px (EN +119 px, BM +224 px) | FIXED (deployed, verified live) | `Navbar.jsx` (`3215080`): moved desktop menu/hamburger/mobile menu breakpoint from `lg` to `xl` (1280 px). Responsive sweep now 32/32 with zero overflow. |
+| About section background too dark after moving building photo to background | FIXED (deployed, verified live) | `About.jsx` (`2317e57`): reduced base overlay to 60–70% ink and added a directional scrim only behind the text, keeping the photo visible; see Step 22. |
 
 ---
 
@@ -354,7 +366,7 @@
 | GitHub Repo | https://github.com/snshahrul/vercel-kudaemasapp-7603 (branch: `main`) |
 | Vercel Project | `zulhaiqalresources` |
 | Production URL | https://zulhaiqalresources.vercel.app |
-| Recent commits | `a701a51` Add accessible label to navbar home logo link; `3215080` Move desktop navbar breakpoint to xl to prevent overflow at 1024px; `b91b5b7` Use empty alt on logo image to avoid duplicating brand text; `5f1d7dd` Polish client report notes and fix issues table formatting; `e2b5986` Update client report with AI assistant, Web3Forms, and remaining test items; `78cf8ca` Tighten AI assistant rate limit to 10 requests per minute; `eb95a10` Upgrade AI assistant to server-side OpenAI chat with offline fallback; `90d99b0` Cut interaction latency by removing always-on ping animations and broad transitions; `263416e` Align EN/BM toggle pill and keep hero photo inside its border; `965af24` Update client report with Lighthouse and mobile click-delay results; `8e6bdc1` Serve service pages with their own social title, description and image; `16be471` Cut big load-time layouts: self-host fonts, mount below-fold in one pass; `adec4e0` Preload hero image, lazy-load Services photo, split below-fold JS; `1e10caa` Cut heavy blur and gradient paint and unblock fonts; `9df5223` Replace invalid `dl/dt/dd` markup in Hero and Project Records; `232e4f0` Stop language toggle click from re-rendering the whole page; `b9c615c` Fix language switch URL, add per-page SEO tags, sitemap, robots and address record; `2218f96` Add honeypot field to contact form; `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
+| Recent commits | `2317e57` Lighten About background overlay while keeping text readable; `b7d0e84` Add Google Maps to About section and move building photo to section background; `a701a51` Add accessible label to navbar home logo link; `3215080` Move desktop navbar breakpoint to xl to prevent overflow at 1024px; `b91b5b7` Use empty alt on logo image to avoid duplicating brand text; `5f1d7dd` Polish client report notes and fix issues table formatting; `e2b5986` Update client report with AI assistant, Web3Forms, and remaining test items; `78cf8ca` Tighten AI assistant rate limit to 10 requests per minute; `eb95a10` Upgrade AI assistant to server-side OpenAI chat with offline fallback; `90d99b0` Cut interaction latency by removing always-on ping animations and broad transitions; `263416e` Align EN/BM toggle pill and keep hero photo inside its border; `965af24` Update client report with Lighthouse and mobile click-delay results; `8e6bdc1` Serve service pages with their own social title, description and image; `16be471` Cut big load-time layouts: self-host fonts, mount below-fold in one pass; `adec4e0` Preload hero image, lazy-load Services photo, split below-fold JS; `1e10caa` Cut heavy blur and gradient paint and unblock fonts; `9df5223` Replace invalid `dl/dt/dd` markup in Hero and Project Records; `232e4f0` Stop language toggle click from re-rendering the whole page; `b9c615c` Fix language switch URL, add per-page SEO tags, sitemap, robots and address record; `2218f96` Add honeypot field to contact form; `597c3ea` Make route-change scroll to top instant; `2c84103` Fix service detail scroll position and back-arrow target; `d9783cf` Fix SEO metadata URLs (canonical, hreflang, og:image); `c27efda` Fix Dependabot vulnerabilities by upgrading vite and react-router-dom; `44c0d99` Add client information report and update gallery assets |
 | Vercel environment variables | `VITE_WEB3FORMS_KEY` (Production; Web3Forms form delivery); `OPENAI_API_KEY` (encrypted, all targets; server-side AI only); `OPENAI_MODEL=gpt-4.1-mini` (all targets). `public/access.txt` and `.env.local` are gitignored and never deployed as public files. |
 | Audit status (local) | `npm audit`: 0 vulnerabilities |
 | Build status (local) | `npm run build`: pass (build also generates 10 static service HTML pages with social tags) |
@@ -363,6 +375,7 @@
 | Accessibility, performance and social preview fixes | Deployed and verified live (commits `9df5223`, `1e10caa`, `adec4e0`, `16be471` and `8e6bdc1`; pushed to `main`; deployed with `vercel --prod`) |
 | Hero/toggle alignment, interaction latency, AI Assistant and Web3Forms | Deployed and verified live (commits `263416e`, `90d99b0`, `eb95a10`, `78cf8ca`; pushed to `main`; deployed with `vercel --prod`) |
 | Accessibility 100, 1024 px overflow fix, final automated checks | Deployed and verified live (commits `b91b5b7`, `3215080`, `a701a51`; pushed to `main`; deployed with `vercel --prod`; see Step 21) |
+| About Us location map & background photo | Deployed and verified live (commits `b7d0e84`, `2317e57`; pushed to `main`; deployed with `vercel --prod`; see Step 22) |
 
 ---
 
@@ -380,7 +393,8 @@ All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and
 | AI Assistant EN/BM quality, safety & prompt injection | PASS (8/8) | Correct facts, no fixed prices, no 1-day promise, no key/prompt leak; see Step 21 |
 | AI Assistant rate limit (10/min) + offline fallback | PASS | 10× 200 then 429; fallback answers cleanly; see Step 18 |
 | AI key security | PASS | `/api-key.txt` 404, no key in client bundle, GET 405, cross-origin 403; see Step 18 |
-| Lighthouse desktop & mobile (performance, accessibility, best practices, SEO) | PASS | Desktop 98–100 / 100 / 100 / 100; mobile 87 / 100 / 100 / 100; see Steps 20–21 |
+| Lighthouse desktop & mobile (performance, accessibility, best practices, SEO) | PASS | Desktop 98–100 / 100 / 100 / 100; mobile 87–97 / 100 / 100 / 100; see Steps 20–22 |
+| About section background photo & location map (EN/BM) | PASS | Building photo as section background (lighter overlay), Google Maps loaded HTTP 200 in card; see Step 22 |
 | Hero/hero-photo containment & EN/BM toggle pill alignment | PASS | Live measurements; see Step 17 |
 | Interaction latency under 4× CPU throttle (INP) | PASS | 56–152 ms, no long tasks on taps; see Step 17 |
 | Social tags & OG images (10 service pages) + photos + sitemap/robots | PASS | Bot user-agent audit; see Steps 16 and 20 |
