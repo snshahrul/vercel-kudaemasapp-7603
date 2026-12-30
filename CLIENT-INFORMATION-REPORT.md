@@ -373,7 +373,26 @@
 | AI Assistant open (worst) | 56 ms | **64–88 ms** |
 
   - All taps stay under 200 ms, the "good" line for INP. No regression.
-- **Note from the test:** when the automated test pressed the Escape key with the mobile menu open, the next tap took 320–416 ms. A phone has no Escape key, so this is not counted as a site problem.
+- **Note from the test:** when the automated test pressed the Escape key with the mobile menu open, the next tap took 320–416 ms. A phone has no Escape key, so this is not counted as a site problem. The Escape key now closes the mobile menu too; see Step 27.
+
+---
+
+### Step 27 — Escape Key Closes the Mobile Menu (2026-12-31)
+**Result: FIXED, deployed to Vercel and the Sites preview, live phone-width check PASS**
+
+- **Problem:** on the live site, the Escape key closed only the desktop dropdown. The mobile menu stayed open.
+- **Fix (`src/components/Navbar.jsx`):** the existing Escape key handler now also calls `setOpen(false)`. One key press now closes the desktop dropdown and the mobile menu.
+- **Commit:** `dcddccf` "Close the mobile menu when Escape is pressed", pushed to `main`. `npm run build` passed (new bundle `index-CJCW6L26.js`).
+- **Deploy:** `vercel --prod --yes` succeeded. The Sites preview was deployed with `sites.manifest.json` and shows as published.
+- **Live bundle check:** `zulhaiqalresources.vercel.app`, `www.zulhaiqalresources.online` and the Sites preview all serve `index-CJCW6L26.js`.
+- **Live phone-width check** (headless Chrome, 390 × 844, touch mode; this is an emulated phone, not a real phone):
+
+| Site | Menu before tap | After tapping Menu | After Escape | Console errors |
+|---|---|---|---|---|
+| Vercel live | closed | open | **closed** | 0 |
+| Sites preview | closed | open | **closed** | 0 |
+
+  - After Escape, the menu button reads `aria-expanded="false"` and the menu panel is 1 px high. This shows the menu is closed.
 
 ---
 
