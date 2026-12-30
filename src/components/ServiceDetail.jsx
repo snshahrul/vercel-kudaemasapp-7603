@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import Reveal from "./Reveal";
-import { ArrowLeft, Zap, HardHat, Wrench, Package, Sparkles, Cable } from "lucide-react";
+import { ArrowLeft, Zap, HardHat, Wrench, Package, Sparkles, Cable, MessageCircle } from "lucide-react";
 
 const icons = [Zap, HardHat, Wrench, Package, Sparkles, Cable];
 
@@ -220,9 +220,11 @@ const SERVICE_PHOTOS = {
   ],
 };
 
+const WHATSAPP_NUMBER = "60173670403";
+
 export default function ServiceDetail() {
   const { service } = useParams();
-  const { lang } = useLanguage();
+  const { t, lang } = useLanguage();
   const base = lang === "bm" ? "/bm" : "/en";
   const data = SCOPE_DATA[service];
   const Icon = icons[Math.max(0, SERVICE_KEYS.indexOf(service))];
@@ -244,6 +246,8 @@ export default function ServiceDetail() {
   const photos = SERVICE_PHOTOS[service] || [];
   const leftPhotos = photos.filter((p) => p.side === "left");
   const rightPhotos = photos.filter((p) => p.side === "right");
+  const waMessage = encodeURIComponent(t.whatsapp.serviceMessage.replace("{service}", c.title));
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
 
   const renderPhotos = (list) =>
     list.length > 0 && (
@@ -300,6 +304,14 @@ export default function ServiceDetail() {
                 </li>
               ))}
             </ul>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary mt-6 w-full sm:w-auto"
+            >
+              <MessageCircle size={18} /> {t.whatsapp.serviceLabel}
+            </a>
           </div>
           {renderPhotos(rightPhotos)}
         </div>

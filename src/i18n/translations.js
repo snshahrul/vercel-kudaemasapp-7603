@@ -134,6 +134,8 @@ export const translations = {
     whatsapp: {
       label: "Chat with us",
       message: "Hi ZULHAIQAL RESOURCES, I'd like to enquire about your services.",
+      serviceLabel: "Chat on WhatsApp about this service",
+      serviceMessage: "Hi ZULHAIQAL RESOURCES, I'd like to enquire about {service}.",
     },
     assistant: {
       title: "ZR Assistant",
@@ -336,6 +338,8 @@ export const translations = {
     whatsapp: {
       label: "Sembang dengan kami",
       message: "Hai ZULHAIQAL RESOURCES, saya ingin bertanya tentang perkhidmatan anda.",
+      serviceLabel: "Sembang di WhatsApp tentang perkhidmatan ini",
+      serviceMessage: "Hai ZULHAIQAL RESOURCES, saya ingin bertanya tentang {service}.",
     },
     assistant: {
       title: "ZR Assistant",
