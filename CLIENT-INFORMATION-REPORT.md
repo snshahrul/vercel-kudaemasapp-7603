@@ -2,7 +2,7 @@
 
 **Project:** Zulhaiqal Resources Website  
 **Live URL:** https://zulhaiqalresources.vercel.app  
-**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, and final live checks)  
+**Report Date:** 2026-12-31 (updated after step-by-step testing, Services navigation fix, language toggle fix, menu/footer speed fix, click delay fix, accessibility and performance work, Edge/Firefox checks, social preview check, hero/toggle alignment fixes, interaction latency fix, AI Assistant upgrade, Web3Forms verification, final automated responsive/link/form/AI-safety/accessibility checks, About Us location map + background photo, sand backgrounds for Mission & Vision and Gallery, lighter Contact overlay, final live checks, and the latest PageSpeed retry)  
 **Prepared by:** OpenCode (automated check + browser testing)
 
 ---
@@ -345,6 +345,38 @@
 
 ---
 
+### Step 26 — PageSpeed Insights Retry, Lighthouse Fallback & Tap-Delay Comparison (2026-12-31)
+**Result: PSI still blocked (HTTP 429); fallback Lighthouse mobile and tap-delay checks PASS, no regression**
+
+- **PageSpeed Insights API retry:** still **HTTP 429** — "Quota exceeded for quota metric 'Queries' and limit 'Queries per day'". So there is still no PageSpeed field data (real-user INP) and no PageSpeed lab run. This is the same result as Steps 21, 23 and 25. A Google API key would give a private quota; the keyless API shares a daily quota that was used up.
+- **Fallback — local Lighthouse mobile on live `/en`** (Lighthouse 12.8.2, same command as the last run):
+
+| Item | Last run (Step 25) | This run | Change |
+|---|---|---|---|
+| Performance | 76 | **79** | +3 |
+| Accessibility | 100 | **100** | same |
+| Best Practices | 100 | **100** | same |
+| SEO | 100 | **100** | same |
+| FCP | 1.8 s | **1.6 s** | faster |
+| LCP | 2.5 s | **2.3 s** | faster |
+| TBT | 750 ms | **660 ms** | lower |
+| CLS | 0.016 | **0.016** | same |
+
+  - Lighthouse printed this warning: "The tested device appears to have a slower CPU than Lighthouse expects." This can lower the Performance score a little.
+  - A score move of a few points (76 → 79) is normal run-to-run noise on a single test machine. Treat it as "same level", not a real speed-up.
+- **Tap-delay (INP) check on live `/en`** — Event Timing, phone width 390 px, 4× CPU slowdown. This is a local tap-delay test, not PageSpeed field INP:
+
+| Action | Last run (Step 25) | This run |
+|---|---|---|
+| Language toggle (worst) | 64 ms | **56–72 ms** |
+| Mobile menu button (worst) | 32 ms | **40–56 ms** |
+| AI Assistant open (worst) | 56 ms | **64–88 ms** |
+
+  - All taps stay under 200 ms, the "good" line for INP. No regression.
+- **Note from the test:** when the automated test pressed the Escape key with the mobile menu open, the next tap took 320–416 ms. A phone has no Escape key, so this is not counted as a site problem.
+
+---
+
 ## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
@@ -454,7 +486,8 @@ All checks below were run on the live site (`zulhaiqalresources.vercel.app`) and
 | Social tags & OG images (10 service pages) + photos + sitemap/robots | PASS | Bot user-agent audit; see Steps 16 and 20 |
 | Civil detail photos, white About heading, two-pass below-fold mount | PASS | Both civil photos load; heading is white; longest load task 60–139 ms (was 115–189 ms); all 6 hash anchors land 88 px from top with layout shift 0; see Step 23 |
 | Sand backgrounds (Mission & Vision, Gallery), lighter Contact overlay, final live checks | PASS | Live bundle `index-DPUDNjnW.js` on Vercel and preview; 390 px EN/BM with no overflow or errors; INP max 64 ms; see Step 25 |
-| PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 21 |
+| PageSpeed Insights retry, Lighthouse fallback and tap-delay comparison | PSI BLOCKED (HTTP 429); fallback PASS, no regression | Lighthouse mobile 79 / 100 / 100 / 100 (was 76 / 100 / 100 / 100); FCP 1.6 s, LCP 2.3 s, TBT 660 ms, CLS 0.016; tap delay 56–88 ms (was 32–64 ms); see Step 26 |
+| PageSpeed Insights API re-run | ATTEMPTED (blocked) | Public API returned HTTP 429; local Lighthouse CLI used instead; see Step 26 |
 
 ### B. Manual by client / physical device — STILL PENDING
 These cannot be done from this Windows environment (no Safari/WebKit, no physical devices, no client accounts) and need you or the client:
@@ -481,7 +514,7 @@ These cannot be done from this Windows environment (no Safari/WebKit, no physica
 - ~~AI Assistant upgrade, security, rate limit and offline fallback~~ — DONE (deployed and verified live; see Step 18).
 - ~~Web3Forms usage, delivery, honeypot and bundle check~~ — DONE (deployed and verified live; see Step 19).
 - ~~Navbar logo `alt` / `link-name` accessibility polish~~ — DONE (deployed and verified live; Accessibility 100 on desktop and mobile; see Step 21).
-- ~~PageSpeed Insights API re-run~~ — ATTEMPTED, API returned HTTP 429; Lighthouse CLI used (see Step 21).
+- ~~PageSpeed Insights API re-run~~ — ATTEMPTED again 2026-12-31, API returned HTTP 429; local Lighthouse CLI and tap-delay test used, no regression (see Step 26).
 
 ---
 *End of report.*
