@@ -1,23 +1,39 @@
-import { Building2, MapPin, BadgeCheck } from "lucide-react";
+import { Building2, MapPin, BadgeCheck, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import Reveal from "./Reveal";
 
+const ADDRESS_QUERY =
+  "Menara Arina Uniti, Jalan Raja Muda Abdul Aziz, Kampung Bharu, 50300 Kuala Lumpur";
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(ADDRESS_QUERY)}&output=embed`;
+const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS_QUERY)}`;
+
 export default function About() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const a = t.about;
 
   return (
-    <section id="about" className="relative overflow-hidden bg-brand-cream section-pad">
+    <section id="about" className="relative overflow-hidden bg-brand-ink section-pad">
+      {/* Building photo as the section background */}
+      <img
+        src="/gallery/about-zr.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/95 via-brand-ink/85 to-brand-ink/95" />
+
       <div className="container-x relative grid gap-12 md:grid-cols-2 md:items-center">
         <div>
           <Reveal>
             <p className="eyebrow">{a.eyebrow}</p>
-            <h2 className="section-title">{a.title}</h2>
+            <h2 className="section-title-light">{a.title}</h2>
           </Reveal>
 
           <Reveal delay={80}>
-            <p className="mt-6 text-lg leading-relaxed text-gray-700">{a.p1}</p>
-            <p className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg">
+            <p className="mt-6 text-lg leading-relaxed text-gray-200">{a.p1}</p>
+            <p className="mt-4 text-base leading-relaxed text-gray-300 md:text-lg">
               {a.p2}
             </p>
           </Reveal>
@@ -57,33 +73,45 @@ export default function About() {
 
         <Reveal delay={120} className="relative">
           <div className="relative">
-            {/* Offset frame */}
-            <div className="absolute -bottom-5 -right-5 hidden h-full w-full rounded-4xl border border-brand-sand md:block" />
+            {/* Location map card */}
+            <div className="relative aspect-[4/5] overflow-hidden rounded-4xl bg-white shadow-lift ring-1 ring-white/15">
+              <div className="flex h-full flex-col">
+                <div className="flex items-center justify-between gap-2 bg-white px-4 py-3.5 sm:px-5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-red/10 text-brand-red">
+                      <MapPin size={17} />
+                    </span>
+                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-black">
+                      {a.mapTitle}
+                    </p>
+                  </div>
+                  <a
+                    href={MAP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-bold text-brand-red hover:underline"
+                  >
+                    {a.mapOpen} <ArrowUpRight size={14} />
+                  </a>
+                </div>
 
-            <div className="relative aspect-[4/5] overflow-hidden rounded-4xl shadow-lift">
-              <img
-                src="/gallery/about-zr.png"
-                alt="Zulhaiqal Resources team at work"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-               decoding="async" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                <div className="relative flex-1 bg-brand-cream">
+                  <iframe
+                    title={a.mapTitle}
+                    src={`${MAP_EMBED}&hl=${lang === "bm" ? "ms" : "en"}`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
 
-              <div className="relative flex h-full w-full flex-col items-center justify-end p-8 text-center text-white">
-                <img
-                  src="/logo.png"
-                  alt="Zulhaiqal Resources logo"
-                  className="mb-2 h-12 w-auto drop-shadow-lg"
-                 decoding="async" />
-                <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.3em] drop-shadow">
-                  Zulhaiqal Resources
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-gray-200">
+                <div className="bg-brand-ink px-5 py-4 text-center text-xs leading-relaxed text-gray-200">
                   Menara Arina Uniti, Unit 12-01A, Tingkat 12,
                   <br />
                   Jalan Raja Muda Abdul Aziz, Kampung Bharu,
                   <br />
                   50300 Kuala Lumpur
-                </p>
+                </div>
               </div>
             </div>
 

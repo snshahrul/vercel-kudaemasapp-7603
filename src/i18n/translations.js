@@ -43,6 +43,8 @@ export const translations = {
       hqValue: "Menara Arina Uniti, KL",
       registered: "Registered with",
       registeredValue: "CIDB • KKM • SSM",
+      mapTitle: "Find Our Office",
+      mapOpen: "Open in Google Maps",
     },
     services: {
       eyebrow: "Services",
@@ -243,6 +245,8 @@ export const translations = {
       hqValue: "Menara Arina Uniti, KL",
       registered: "Berdaftar",
       registeredValue: "CIDB • KKM • SSM",
+      mapTitle: "Lokasi Pejabat Kami",
+      mapOpen: "Buka dalam Google Maps",
     },
     services: {
       eyebrow: "Perkhidmatan",
