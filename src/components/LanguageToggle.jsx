@@ -11,15 +11,14 @@ export default function LanguageToggle({ className = "" }) {
     >
       {/* sliding pill */}
       <span
-        className={`absolute inset-y-1 w-[calc(50%-0.25rem)] rounded-full bg-brand-red shadow transition-transform duration-300 ease-out ${
-          lang === "bm" ? "translate-x-[calc(100%+0.25rem)]" : "translate-x-0"
+        className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-brand-red shadow transition-transform duration-300 ease-out ${
+          lang === "bm" ? "translate-x-full" : "translate-x-0"
         }`}
-        style={{ left: "0.25rem" }}
         aria-hidden="true"
       />
       <button
         onClick={() => setLang("en")}
-        className={`relative z-10 rounded-full px-3 py-1 transition-colors ${
+        className={`relative z-10 w-12 rounded-full py-1 transition-colors ${
           lang === "en" ? "text-white" : "text-gray-600 hover:text-brand-red"
         }`}
         aria-pressed={lang === "en"}
@@ -28,7 +27,7 @@ export default function LanguageToggle({ className = "" }) {
       </button>
       <button
         onClick={() => setLang("bm")}
-        className={`relative z-10 rounded-full px-3 py-1 transition-colors ${
+        className={`relative z-10 w-12 rounded-full py-1 transition-colors ${
           lang === "bm" ? "text-white" : "text-gray-600 hover:text-brand-red"
         }`}
         aria-pressed={lang === "bm"}

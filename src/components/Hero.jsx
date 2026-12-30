@@ -111,11 +111,8 @@ export default function Hero() {
 
         {/* Visual */}
         <Reveal delay={180} className="relative hidden md:block">
-          <div className="relative pl-6 pr-5 pt-5">
-            {/* Offset red frame */}
-            <div className="absolute bottom-5 left-10 right-0 top-0 rounded-4xl border border-brand-red/50" />
-
-            <div className="relative overflow-hidden rounded-4xl shadow-lift ring-1 ring-white/10">
+          <div className="relative">
+            <div className="relative overflow-hidden rounded-4xl border border-brand-red/60 shadow-lift ring-1 ring-white/10">
               <img
                 src="/gallery/hero-specialisation.webp"
                 alt={h.feature.title}
@@ -141,8 +138,8 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating badge */}
-            <div className="absolute left-0 top-12 z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-brand-red px-4 py-3 shadow-glow">
+            {/* G1 badge inside the photo frame */}
+            <div className="absolute left-4 top-4 z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-brand-red px-4 py-3 shadow-glow">
               <ShieldCheck size={22} />
               <div className="leading-tight">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-red-100">
@@ -156,7 +153,7 @@ export default function Hero() {
 
         {/* Mobile image */}
         <Reveal delay={120} className="relative md:hidden">
-          <div className="relative overflow-hidden rounded-3xl shadow-lift ring-1 ring-white/10">
+          <div className="relative overflow-hidden rounded-3xl border border-brand-red/60 shadow-lift ring-1 ring-white/10">
             <img
               src="/gallery/hero-specialisation.webp"
               alt={h.feature.title}
