@@ -315,6 +315,22 @@
 
 ---
 
+### Step 24 — Freebuff Sites Preview & Security Clean-up (2026-12-31)
+**Result: PASS (preview live; one manual security item still pending)**
+
+- **Freebuff Sites preview:** new site `zulhaiqal-resources` (ID `f5e0b755-2bce-45e1-ba2d-737400bf88de`, kept in `SITE.md`) at **https://zulhaiqal-resources-vbg8l8-preview.freebuff.site**. It was checked against the existing sites first; only an unrelated site existed, so a new site was made.
+- **PDF size fix:** the first Publish attempt failed with “Each site file may be at most 25 MiB”. The cause was `public/PROFIL SYARIKAT ZULHAIQAL RESOURCES_20260123_034918_0000 (edited).pdf` (69.7 MB), which Vite copied into `dist/`. The PDF was moved to `docs/` (still in the repo, still in git history) and is no longer in `dist/`. `dist/` is now 3.7 MB. The PDF returns HTTP 404 on the live Vercel site.
+- **Cloudflare Workers compatibility:** the site is a Vite React single-page app. `sites-worker/index.mjs` serves `dist/` and handles `POST /api/chat` with the same origin check, rate limit and 10-message cap as the Vercel function. `/en`, `/bm` and the 10 static service pages return HTTP 200 with their own titles. `sites.manifest.json` at the repo root lets the Publish button use the same Worker.
+- **Secrets (preview):** `OPENAI_API_KEY` (copied from the local `.env.local`, never printed) and `OPENAI_MODEL=gpt-4.1-mini` were added to the preview environment.
+- **Preview checks:** home (EN/BM), service detail pages, robots, sitemap, images and CSS return 200; no failed requests on `/en` (all 11 images load); `/access.txt` and the PDF return 404. Chat test: EN (CIDB question) and BM (services question) gave live OpenAI answers in the browser at phone width, and in direct `POST /api/chat` calls (HTTP 200). Other origin returns 403, GET returns 405, 10 requests per minute limit active.
+- **Security finding — `/access.txt` was public:** `public/access.txt` held a Vercel token and a GitHub personal access token. Vite copied it into `dist/`, so the live Vercel site served it at `/access.txt` (HTTP 200). The file was deleted from `public/` and from `dist/`.
+  - **Vercel token:** revoked (token named `opend-zr`); the old token now returns HTTP 403. Other Vercel tokens, including the CLI login, were kept.
+  - **Vercel site:** rebuilt and redeployed; `/access.txt` now returns HTTP 404 on both `zulhaiqalresources.vercel.app` and `www.zulhaiqalresources.online`.
+  - **GitHub token:** still valid at the time of this note. GitHub has no API to revoke a classic `ghp_` token from a script, so it must be deleted by hand at https://github.com/settings/tokens (classic token starting `ghp_4awN`). The next `git push` may ask to sign in again after that.
+- **Note:** `public/access.txt` was gitignored and never in git, so no commit records its removal. Put credentials only in env files or secret stores, never in `public/`.
+
+---
+
 ## 4. Website Pages / Sections Checked (Summary)
 
 | Item | URL / Section | Result |
