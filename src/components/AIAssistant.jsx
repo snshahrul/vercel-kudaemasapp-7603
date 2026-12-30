@@ -138,21 +138,18 @@ export default function AIAssistant() {
   const a = t.assistant;
 
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(() => [{ role: "assistant", content: a.greeting }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [showQuick, setShowQuick] = useState(true);
 
   const listRef = useRef(null);
   const inputRef = useRef(null);
-  const greetingRef = useRef(null);
+  const greetingRef = useRef(a.greeting);
 
   // Reset greeting when language changes
   useEffect(() => {
-    if (messages.length === 0) {
-      setMessages([{ role: "assistant", content: a.greeting }]);
-      greetingRef.current = a.greeting;
-    } else if (greetingRef.current && messages[0].role === "assistant" && messages[0].content === greetingRef.current) {
+    if (greetingRef.current && messages[0].role === "assistant" && messages[0].content === greetingRef.current) {
       // Update the very first greeting if the user hasn't chatted yet
       setMessages((prev) => [{ role: "assistant", content: a.greeting }, ...prev.slice(1)]);
       greetingRef.current = a.greeting;
@@ -160,23 +157,20 @@ export default function AIAssistant() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
-  // On first open, ensure greeting exists
+  // Focus the input on desktop only; mobile keyboards add paint work to the tap
   useEffect(() => {
-    if (open && messages.length === 0) {
-      setMessages([{ role: "assistant", content: a.greeting }]);
-      greetingRef.current = a.greeting;
+    if (open && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const id = requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+      return () => cancelAnimationFrame(id);
     }
-    if (open) {
-      setTimeout(() => inputRef.current?.focus(), 300);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   // Auto-scroll to bottom when messages change or typing state changes
   useEffect(() => {
-    listRef.current?.scrollTo({
+    if (!open || !listRef.current) return;
+    listRef.current.scrollTo({
       top: listRef.current.scrollHeight,
-      behavior: "smooth",
+      behavior: messages.length <= 1 || typing ? "auto" : "smooth",
     });
   }, [messages, typing, open]);
 
@@ -222,23 +216,20 @@ export default function AIAssistant() {
       <button
         onClick={() => setOpen(!open)}
         aria-label={open ? a.close : a.open}
-        className={`fixed bottom-5 left-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-black text-white shadow-2xl transition-all hover:scale-105 hover:bg-brand-red ${
+        className={`fixed bottom-5 left-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-black text-white shadow-2xl ring-4 ring-brand-red/20 transition-[transform,opacity,background-color] duration-200 hover:scale-105 hover:bg-brand-red ${
           open ? "rotate-90 scale-0 opacity-0" : "scale-100 opacity-100"
         }`}
       >
         <Sparkles size={24} />
-        {/* pulse ring */}
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-20" />
       </button>
 
       {/* Chat panel */}
       <div
-        className={`fixed bottom-5 left-5 z-50 flex w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 transition-all duration-300 ${
+        className={`fixed bottom-5 left-5 z-50 flex h-[min(560px,calc(100vh-2.5rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 transition-[opacity,transform] duration-200 ${
           open
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-4 scale-95 opacity-0"
         }`}
-        style={{ height: "min(560px, calc(100vh - 2.5rem))" }}
         role="dialog"
         aria-label={a.title}
       >

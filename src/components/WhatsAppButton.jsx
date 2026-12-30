@@ -45,12 +45,11 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         onMouseEnter={() => setExpanded(true)}
-        className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl transition hover:scale-105 hover:shadow-[0_8px_30px_rgba(37,211,102,0.5)]"
+        className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-2xl ring-4 ring-[#25D366]/25 transition-transform duration-200 hover:scale-105"
         aria-label={t.whatsapp.label}
         title={t.whatsapp.label}
       >
         <MessageCircle size={26} fill="white" className="text-white" />
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-20" />
       </a>
     </div>
   );
