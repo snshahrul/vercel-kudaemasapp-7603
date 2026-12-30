@@ -28,7 +28,7 @@ export default function About() {
         <div className="rounded-4xl bg-brand-cream/0 p-6 shadow-lift ring-1 ring-white/0 backdrop-blur-sm sm:p-8">
           <Reveal>
             <p className="eyebrow">{a.eyebrow}</p>
-            <h2 className="section-title">{a.title}</h2>
+            <h2 className="section-title text-white">{a.title}</h2>
           </Reveal>
 
           <Reveal delay={80}>

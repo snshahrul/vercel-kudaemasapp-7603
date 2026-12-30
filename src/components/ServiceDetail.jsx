@@ -202,6 +202,10 @@ const SERVICE_PHOTOS = {
   "electrical-engineering-work": [
     { src: "/gallery/electrical.jpg", alt: "Electrical wiring work", side: "left", height: "h-[500px]" },
   ],
+  "civil-engineering-work": [
+    { src: "/gallery/re1.jpeg", alt: "Civil renovation work", side: "right", height: "h-[320px]" },
+    { src: "/gallery/re2.jpeg", alt: "Interior renovation work", side: "right", height: "h-[320px]" },
+  ],
   "mechanical-engineering-work": [
     { src: "/gallery/ps2.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
     { src: "/gallery/ps3.webp", alt: "Mechanical engineering work", side: "right", height: "h-[320px]" },
