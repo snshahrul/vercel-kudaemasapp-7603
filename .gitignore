@@ -7,3 +7,6 @@ public/api-key.txt
 
 .vercel
 .env*
+/freebuff-sites-build/
+
+sites-worker/.wrangler/

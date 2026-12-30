@@ -212,6 +212,7 @@ const SERVICE_PHOTOS = {
   ],
   supply: [
     { src: "/gallery/electrical-supplies.jpg", alt: "Electrical supplies: cables, breakers, switches and sockets", side: "right", height: "h-[320px]" },
+    { src: "/gallery/electrical-tools.jpg", alt: "Electrical supply: multimeter, cable and distribution board", side: "right", height: "h-[320px]" },
   ],
   "cleaning-services": [
     { src: "/gallery/cleaning-office.jpg", alt: "Office glass cleaning", side: "right", height: "h-[320px]" },
