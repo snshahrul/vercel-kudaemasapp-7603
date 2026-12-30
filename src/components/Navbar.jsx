@@ -126,7 +126,7 @@ export default function Navbar() {
     >
       <nav className="container-x flex items-center justify-between gap-4 py-3.5">
         {/* Logo */}
-        <Link to={base} className="group flex shrink-0 items-center gap-2.5">
+        <Link to={base} aria-label="Zulhaiqal Resources — Home" className="group flex shrink-0 items-center gap-2.5">
           <Logo className="h-10 w-auto transition-transform duration-300 group-hover:scale-105" />
           <span className="hidden text-[13px] font-extrabold leading-[1.15] tracking-wide sm:block">
             ZULHAIQAL
