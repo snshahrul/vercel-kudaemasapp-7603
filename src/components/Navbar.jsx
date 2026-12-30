@@ -136,7 +136,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop menu */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 xl:flex">
           {links.map((l) => {
             const hasMenu = Boolean(dropdowns[l.key]);
             const isOpen = openMenu === l.key;
@@ -222,7 +222,7 @@ export default function Navbar() {
           </Link>
 
           <button
-            className="rounded-xl border border-black/10 bg-white p-2 text-brand-black transition hover:border-brand-red/30 hover:text-brand-red lg:hidden"
+            className="rounded-xl border border-black/10 bg-white p-2 text-brand-black transition hover:border-brand-red/30 hover:text-brand-red xl:hidden"
             onClick={() => setOpen(!open)}
             aria-label="Menu"
             aria-expanded={open}
@@ -234,7 +234,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-t border-black/5 bg-white transition-[max-height,opacity] duration-200 lg:hidden ${
+        className={`overflow-hidden border-t border-black/5 bg-white transition-[max-height,opacity] duration-200 xl:hidden ${
           open ? "max-h-[85vh] overflow-y-auto opacity-100" : "max-h-0 opacity-0"
         }`}
       >
