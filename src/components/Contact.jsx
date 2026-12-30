@@ -103,13 +103,13 @@ export default function Contact() {
         decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/90 via-brand-ink/85 to-brand-dark/90" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-brand-ink/65 via-brand-ink/55 to-brand-dark/65" />
       <div className="pointer-events-none absolute inset-0 bg-grid-dark opacity-60" aria-hidden="true" />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow-center text-red-300">{c.eyebrow}</p>
           <h2 className="section-title-light">{c.title}</h2>
-          <p className="section-lead text-gray-300">{c.subtitle}</p>
+          <p className="section-lead text-gray-100">{c.subtitle}</p>
         </Reveal>
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
