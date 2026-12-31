@@ -132,7 +132,7 @@ export default function Contact() {
 
           <Reveal delay={120}>
             <form
-              className="relative space-y-5 overflow-hidden rounded-4xl border border-brand-sand bg-white/95 p-6 shadow-lift md:p-8"
+              className="relative space-y-5 overflow-hidden rounded-4xl border border-brand-sand/70 bg-brand-cream/95 p-6 shadow-lift md:p-8"
               onSubmit={handleSubmit}
             >
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-red via-brand-dark to-transparent" />
@@ -224,7 +224,7 @@ export default function Contact() {
 
 function InfoCard({ icon: Icon, title, lines, href }) {
   const Content = (
-    <div className="group flex items-start gap-4 rounded-3xl border border-brand-sand bg-white/95 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-red/30 hover:bg-white hover:shadow-soft">
+    <div className="group flex items-start gap-4 rounded-3xl border border-brand-sand/70 bg-brand-cream/95 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-red/30 hover:bg-brand-cream hover:shadow-soft">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-brand-red shadow-soft ring-1 ring-black/5 transition-all duration-300 group-hover:bg-brand-red group-hover:text-white group-hover:ring-brand-red">
         <Icon size={20} />
       </div>
